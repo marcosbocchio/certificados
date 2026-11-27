@@ -72,6 +72,16 @@
                        <li class="list-group-item pointer">
                             <input type="text"  v-model="elemento" class="form-control" id="elemento" placeholder="Elemento" maxlength="10">
                        </li>
+                       <li class="list-fecha list-group-item pointer">
+                           <div class="row">
+                               <div class="col-sm-12 col-md-12 col-lg-6">
+                                   <date-picker v-model="fecha_desde" value-type="YYYY-MM-DD" format="DD-MM-YYYY" placeholder="Desde" ></date-picker>
+                               </div>
+                               <div class="col-sm-12 col-md-12 col-lg-6">
+                                   <date-picker v-model="fecha_hasta" value-type="YYYY-MM-DD" format="DD-MM-YYYY" placeholder="Hasta" ></date-picker>
+                               </div>
+                           </div>
+                       </li>
                    </ul>
 
                    <a  @click="Buscar()">
@@ -93,6 +103,16 @@
                            <div class="box box-primary">
                                <div class="box-header with-border">
                                    <h3 class="box-title">Detalle</h3>
+                                   <div class="box-tools pull-right">
+                                       <download-excel
+                                           :fetch  = "getElementosExcel"
+                                           :fields = "elementos_json_fields"
+                                           :title  = "excel_titulo"
+                                           worksheet = "Elementos"
+                                           name    = "elementos.xls">
+                                           <button class="btn btn-sm btn-default" title="Exportar a Excel"><i class="fas fa-lg fa-file-excel"></i></button>
+                                       </download-excel>
+                                   </div>
                                </div>
 
                                <div class="box-body">
@@ -159,12 +179,15 @@ import {mapState} from 'vuex';
 import Loading from 'vue-loading-overlay';
 import Tabs from 'vue-tabs-component';
 import Vuetable from 'vuetable-2'
+import DatePicker from 'vue2-datepicker';
+import moment from 'moment';
 
 export default {
 
    components: {
      Loading,
-     Vuetable
+     Vuetable,
+     DatePicker
    },
 
    props: {
@@ -196,6 +219,22 @@ export default {
            componentesSeleccionado: [],
            componenteSeleccionado: '',
            selComponenteSeleccionado: false,
+           fecha_desde: null,
+           fecha_hasta: null,
+           excel_titulo: [],
+           elementos_json_fields: {
+               'Fecha'            : 'fecha_formateada',
+               'Informe Nº'       : 'nro_informe_formateado',
+               'Elemento'         : 'pieza',
+               'Línea'            : 'linea',
+               'Detalle'          : 'detalle',
+               'CM'               : 'cm',
+               'Plano Isométrico' : 'plano_isom',
+               'Acept.'           : {
+                   field: 'aceptable_sn',
+                   callback: (value) => value ? 'SI' : 'NO'
+               },
+           },
        }
    },
 
@@ -231,26 +270,47 @@ export default {
 
 methods : {
 
+    urlElementos() {
+        return 'elementos/ot/' + this.ot.id +
+               '/plano/' + (this.plano ? this.plano.replace('/','--') : 'null') +
+               '/elemento/' + (this.elemento ? this.elemento.replace('/','--') : 'null') +
+               '/obra/' + (this.obra && this.obra.obra ? this.obra.obra.replace('/','--') : 'null') +
+               '/componente/' +
+               ((this.componenteSeleccionado && this.componenteSeleccionado.componente)
+                 ? this.componenteSeleccionado.componente.replace('/','--')
+                 : 'null') +
+               '?api_token=' + Laravel.user.api_token +
+               (this.fecha_desde ? '&fecha_desde=' + this.fecha_desde : '') +
+               (this.fecha_hasta ? '&fecha_hasta=' + this.fecha_hasta : '');
+    },
+
+    async getElementosExcel() {
+        this.excel_titulo = [
+            "Cliente: " + (this.cliente ? this.cliente.nombre_fantasia : '') + "&nbsp;&nbsp;&nbsp;&nbsp;" +
+            "OT Nº: " + this.ot.numero + "&nbsp;&nbsp;&nbsp;&nbsp;" +
+            "Obra Nº: " + (this.obra && this.obra.obra ? this.obra.obra : '-') + "&nbsp;&nbsp;&nbsp;&nbsp;" +
+            "Componente: " + (this.componenteSeleccionado ? this.componenteSeleccionado.componente : '-'),
+            "Desde: " + (this.fecha_desde ? moment(this.fecha_desde).format("DD/MM/YYYY") : '-'),
+            "Hasta: " + (this.fecha_hasta ? moment(this.fecha_hasta).format("DD/MM/YYYY") : '-'),
+        ];
+        this.$store.commit('loading', true);
+        try {
+            let res = await axios.get(this.urlElementos() + '&todos=1');
+            return res.data;
+        } catch (error) {
+            console.error('Error al exportar elementos:', error);
+            return [];
+        } finally {
+            this.$store.commit('loading', false);
+        }
+    },
+
     async Buscar(page = 1) {
     this.$store.commit('loading', true);
     this.TablaElementos = {};
 
-    console.log("Elemento:", this.elemento);
-    console.log("Plano:", this.plano);
-    console.log("ComponenteSeleccionado:", this.componenteSeleccionado);
-
     try {
-        let url = 'elementos/ot/' + this.ot.id + 
-                  '/plano/' + (this.plano ? this.plano.replace('/','--') : 'null') + 
-                  '/elemento/' + (this.elemento ? this.elemento.replace('/','--') : 'null') + 
-                  '/obra/' + (this.obra && this.obra.obra ? this.obra.obra.replace('/','--') : 'null') + 
-                  '/componente/' + 
-                  ((this.componenteSeleccionado && this.componenteSeleccionado.componente) 
-                    ? this.componenteSeleccionado.componente.replace('/','--') 
-                    : 'null') + 
-                  '?page=' + page + '&api_token=' + Laravel.user.api_token;
-
-        console.log('Request URL:', url); // Log para la URL de la solicitud
+        let url = this.urlElementos() + '&page=' + page;
 
         let res = await axios.get(url);
         this.TablaElementos = res.data;
