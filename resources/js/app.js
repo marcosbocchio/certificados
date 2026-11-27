@@ -89,8 +89,8 @@ import VueLazyLoad from 'vue-lazyload'
 import JsonCSV from 'vue-json-csv'
 Vue.component('downloadCsv', JsonCSV)
 
-import JsonExcel from 'vue-json-excel'
-Vue.component('downloadExcel', JsonExcel)
+// Genera .xlsx real (vue-json-excel generaba HTML con extension .xls)
+Vue.component('downloadExcel', require('./components/exportar-excel.vue').default)
 
 import VueClipboard from 'vue-clipboard2'
 Vue.use(VueClipboard)

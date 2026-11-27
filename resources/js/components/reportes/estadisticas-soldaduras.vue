@@ -164,7 +164,7 @@
                                                             :meta   = "json_meta"
                                                             :title = "excel_titulo"
                                                             worksheet = "Indices de rechazos"
-                                                            name    = "filename.xls">
+                                                            name    = "indices-rechazos-diametro.xlsx">
                                                             <button class="btn btn-sm btn-default"><i class="fas fa-lg fa-file-excel"></i></button>
 
                                                         </download-excel>
@@ -225,7 +225,7 @@
                                                             :meta   = "json_meta"
                                                             :title = "excel_titulo"
                                                              worksheet = "Indices de rechazos"
-                                                             name    = "filename.xls">
+                                                             name    = "indices-rechazos-espesor.xlsx">
                                                             <button class="btn btn-sm btn-default"><i class="fas fa-lg fa-file-excel"></i></button>
 
                                                         </download-excel>
@@ -295,7 +295,7 @@
                                                             :meta   = "json_meta"
                                                             :title = "excel_titulo"
                                                              worksheet = "Defectología"
-                                                             name    = "filename.xls">
+                                                             name    = "defectologia.xlsx">
                                                             <button class="btn btn-sm btn-default"><i class="fas fa-lg fa-file-excel"></i></button>
 
                                                         </download-excel>
@@ -382,7 +382,7 @@
                                                         :meta   = "json_meta"
                                                         :title = "excel_titulo"
                                                         worksheet = "Defectología - Producción"
-                                                        name    = "filename.xls">
+                                                        name    = "defectologia-produccion.xlsx">
                                                         <button class="btn btn-sm btn-default"><i class="fas fa-lg fa-file-excel"></i></button>
                                                     </download-excel>
                                                 </div>
@@ -456,7 +456,7 @@
                                                         :meta   = "json_meta"
                                                         :title = "excel_titulo"
                                                         worksheet = "Indicaciones"
-                                                        name    = "filename.xls">
+                                                        name    = "indicaciones.xlsx">
                                                         <button class="btn btn-sm btn-default"><i class="fas fa-lg fa-file-excel"></i></button>
 
                                                     </download-excel>

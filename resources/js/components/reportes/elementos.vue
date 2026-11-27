@@ -109,7 +109,7 @@
                                            :fields = "elementos_json_fields"
                                            :title  = "excel_titulo"
                                            worksheet = "Elementos"
-                                           name    = "elementos.xls">
+                                           name    = "elementos.xlsx">
                                            <button class="btn btn-sm btn-default" title="Exportar a Excel"><i class="fas fa-lg fa-file-excel"></i></button>
                                        </download-excel>
                                    </div>
