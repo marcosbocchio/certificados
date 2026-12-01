@@ -271,7 +271,12 @@ class VencimientosDocumentaciones extends Command
     {
         $this->cantidadMails++;
         if (!$this->simular) {
-            Mail::to($email)->send($mailable);
+            $envio = Mail::to($email);
+            $copia = config('cron.mail_copia_vencimientos');
+            if ($copia && strcasecmp(trim($copia), trim($email)) !== 0) {
+                $envio->bcc(trim($copia));
+            }
+            $envio->send($mailable);
             sleep(10);
         }
     }
