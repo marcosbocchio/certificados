@@ -91,18 +91,22 @@
             <p>Como usuario Cliente, el sistema usa siempre su empresa: no hace falta elegirla.</p>
             @endif
 
+            <ayuda-demo-partes-filtros></ayuda-demo-partes-filtros>
+
             <h3>2. Presionar Buscar</h3>
             <p>El sistema arma el listado y lo muestra paginado de a 10 filas.</p>
 
             <h3>3. Seleccionar partes</h3>
             <ul>
-                <li>La casilla <strong>Seleccionar todos</strong> (arriba de la tabla) marca todos los resultados de la busqueda, en todas las paginas.</li>
+                <li>La casilla de la izquierda del titulo <strong>Detalle</strong> (seleccionar todos) marca todos los resultados de la busqueda, en todas las paginas.</li>
                 <li>Las casillas de cada fila permiten elegir los partes de a uno.</li>
                 <li>La seleccion se mantiene al cambiar de pagina y se borra al hacer una busqueda nueva.</li>
                 <li>Si destildas una fila, la casilla "todos" queda a medias.</li>
+                <li>Al lado del titulo se muestra cuantos partes hay seleccionados sobre el total de resultados.</li>
             </ul>
 
             <h3>4. Exportar</h3>
+            <p>Los botones de exportar estan arriba a la derecha del box <strong>Detalle</strong>.</p>
             <ul>
                 <li><strong>PDF:</strong> exporta todos los resultados de la busqueda.</li>
                 <li>
@@ -128,6 +132,9 @@
                     no fue certificado.
                 </li>
             </ul>
+            <p>El paginado queda debajo de la tabla.</p>
+
+            <ayuda-demo-tabla-reporte-partes></ayuda-demo-tabla-reporte-partes>
         </div>
     </section>
 

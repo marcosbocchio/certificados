@@ -323,6 +323,8 @@ Vue.component('ayuda-demo-grafico-barras',   require('./components/ayuda/ayuda-d
 Vue.component('ayuda-demo-pestanas',         require('./components/ayuda/ayuda-demo-pestanas.vue').default);
 Vue.component('ayuda-demo-costuras-filtros', require('./components/ayuda/ayuda-demo-costuras-filtros.vue').default);
 Vue.component('ayuda-demo-tabla-costuras',   require('./components/ayuda/ayuda-demo-tabla-costuras.vue').default);
+Vue.component('ayuda-demo-partes-filtros',   require('./components/ayuda/ayuda-demo-partes-filtros.vue').default);
+Vue.component('ayuda-demo-tabla-reporte-partes', require('./components/ayuda/ayuda-demo-tabla-reporte-partes.vue').default);
 /* Ayuda - Indice y Bloque 1 (OT y Parte diario) */
 Vue.component('ayuda-indice',                     require('./components/ayuda/ayuda-indice.vue').default);
 Vue.component('ayuda-demo-wizard-pasos',          require('./components/ayuda/ayuda-demo-wizard-pasos.vue').default);
