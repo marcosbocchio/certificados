@@ -1907,6 +1907,11 @@ tabClicked (selectedTab) {
     margin-top: 0;
 }
 
+/* La libreria pone padding 4em (56px) abajo del panel; en reportes alcanza con 30px */
+.reporte-tabs .tabs-component-panels {
+    padding-bottom: 30px;
+}
+
 .tabs-component-tabs {
 
     padding-left: 0;
