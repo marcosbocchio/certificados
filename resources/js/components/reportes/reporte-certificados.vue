@@ -112,11 +112,10 @@
                                       <td style="text-align:center"> {{ item.ot}}</td>
                                       <td style="text-align:center"> {{ item.fst}}</td>
                                       <td style="text-align:center">
-                                        <span>{{ item.facturado }}</span>
-                                        <button v-if="item.firmado && puedeEditar" @click="abrirFacturacion(item)" class="btn btn-default btn-sm" title="Gestionar facturación" style="margin-left:6px">
+                                        <button v-if="item.firmado && puedeEditar" @click="abrirFacturacion(item)" class="btn btn-default btn-sm" :title="'Gestionar facturación (' + item.facturado + ')'">
                                             <span class="fa fa-file-text-o"></span>
                                         </button>
-                                        <div v-if="item.facturas" class="facturas-numeros text-muted" :title="item.facturas"><small>{{ item.facturas }}</small></div>
+                                        <span v-else>{{ item.firmado ? item.facturado : '-' }}</span>
                                       </td>
                                   </tr>
                               </tbody>
@@ -413,7 +412,6 @@ methods :{
     aplicarResumen(item, resumen) {
         item.facturado = resumen.facturado;
         item.factura_estado_id = resumen.factura_estado_id;
-        item.facturas = resumen.facturas;
         this.facturasCertificado = resumen.lista;
     },
 

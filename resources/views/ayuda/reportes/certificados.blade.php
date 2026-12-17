@@ -92,8 +92,9 @@
                 <li><strong>Certificado:</strong> numero del certificado. Es un <strong>link</strong> que abre el PDF.</li>
                 <li><strong>Cliente, Obra, Ot, Fst:</strong> datos de la orden de trabajo.</li>
                 <li>
-                    <strong>Facturado:</strong> estado de facturacion del certificado. Los certificados sin firmar muestran un guion
-                    porque todavia no estan cerrados.
+                    <strong>Facturado:</strong> en los certificados firmados muestra solo un boton para gestionar la facturacion
+                    (el estado y los numeros de factura se consultan en la ventana que abre). Los certificados sin firmar muestran
+                    un guion porque todavia no estan cerrados.
                 </li>
             </ul>
 
@@ -105,9 +106,9 @@
         <div class="ayuda_panel">
             <h2>Facturacion de certificados</h2>
             <p>
-                La columna Facturado muestra el estado de la ultima factura cargada (<strong>No</strong>, <strong>Total</strong> o
-                <strong>Parcial</strong>) y los numeros de factura. En los certificados <strong>firmados</strong> hay un boton
-                (<em>Gestionar facturacion</em>) que abre una ventana desde donde se gestiona todo.
+                En los certificados <strong>firmados</strong> la columna Facturado tiene un boton
+                (<em>Gestionar facturacion</em>) que abre una ventana donde se ve el estado (<strong>No</strong>, <strong>Total</strong> o
+                <strong>Parcial</strong>), los numeros de factura cargados y se gestiona todo. La tabla no muestra el estado ni los numeros.
             </p>
             <ul>
                 <li>La ventana muestra el estado actual y permite elegir otro estado.</li>

@@ -27,11 +27,10 @@
                             <td style="text-align:center">{{ row.ot }}</td>
                             <td style="text-align:center">{{ row.fst }}</td>
                             <td style="text-align:center">
-                                <span>{{ row.facturado }}</span>
-                                <button v-if="row.firmado" class="btn btn-default btn-sm" title="Gestionar facturación" style="margin-left:6px" @click="abrir(row)">
+                                <button v-if="row.firmado" class="btn btn-default btn-sm" :title="'Gestionar facturación (' + row.facturado + ')'" @click="abrir(row)">
                                     <span class="fa fa-file-text-o"></span>
                                 </button>
-                                <div v-if="row.facturas" class="text-muted"><small>{{ row.facturas }}</small></div>
+                                <span v-else>-</span>
                             </td>
                         </tr>
                     </tbody>
