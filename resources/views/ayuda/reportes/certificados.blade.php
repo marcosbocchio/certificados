@@ -117,8 +117,8 @@
                     Podes sumar otra factura aunque el estado no cambie.
                 </li>
                 <li>La ventana lista las facturas ya cargadas, con su numero, estado y fecha, y permite borrar una.</li>
-                <li><strong>No:</strong> pide confirmacion y borra todas las facturas cargadas del certificado.</li>
-                <li>Si cerras o cancelas la ventana o la confirmacion, no se cambia nada.</li>
+                <li><strong>No:</strong> al elegirlo, la ventana avisa cuantas facturas se van a eliminar; al tocar Guardar se borran todas las facturas cargadas del certificado.</li>
+                <li>Si cerras o cancelas la ventana, no se cambia nada.</li>
             </ul>
             <p>
                 Solo los usuarios con el permiso <em>T_certif_edita</em> pueden gestionar la facturacion. Sin ese permiso se ve el estado

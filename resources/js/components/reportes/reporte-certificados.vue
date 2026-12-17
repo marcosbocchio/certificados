@@ -136,8 +136,6 @@
             <span slot="next-nav">Next &gt;</span> </pagination>
         </div>
 
-        <confirmar-modal></confirmar-modal>
-
         <div class="modal fade" id="modal-factura" tabindex="-1" role="dialog" data-backdrop="static">
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
@@ -155,6 +153,9 @@
                         <div class="form-group">
                             <label>Estado</label>
                             <v-select v-model="estadoFactura" label="nombre" :options="opcionesFacturado" :clearable="false" :searchable="false"></v-select>
+                        </div>
+                        <div class="alert alert-warning" v-if="estadoFactura && estadoFactura.id === 0 && facturasCertificado.length">
+                            Al guardar se {{ facturasCertificado.length === 1 ? 'va a eliminar la factura cargada' : 'van a eliminar las ' + facturasCertificado.length + ' facturas cargadas' }} de este certificado.
                         </div>
                         <div class="form-group" v-if="estadoFactura && estadoFactura.id !== 0">
                             <label for="numero_factura">Número de factura *</label>
@@ -214,7 +215,6 @@ import DoughnutChart from '../chart.js/DoughnutChart.js'
 import BarChart from '../chart.js/BarChart.js'
 import PieChart from '../chart.js/PieChart.js'
 import html2canvas from 'html2canvas-render-offscreen';
-import { eventModal } from '../event-bus';
 export default {
 
     components: {
@@ -279,12 +279,6 @@ export default {
         this.$store.dispatch('loadClientesOperador',this.user.id);
         this.getUsersEmpresa();
         this.getEstadosFactura();
-
-        eventModal.$on('confirmar_accion', (accion) => {
-            if (accion === 'quitar_facturas') {
-                this.quitarFacturas();
-            }
-        });
 
         $('#modal-factura').on('hidden.bs.modal', () => {
             this.cerrarModalFactura();
@@ -443,10 +437,7 @@ methods :{
         }
         let item = this.certificadoFactura;
         if (this.estadoFactura.id === 0) {
-            $('#modal-factura').one('hidden.bs.modal', () => {
-                eventModal.$emit('abrir_confirmar_accion', 'Está seguro de quitar todas las facturas del certificado N° ' + item.numero_formateado + ' ?', 'quitar_facturas');
-            });
-            $('#modal-factura').modal('hide');
+            await this.quitarFacturas();
             return;
         }
         try {
@@ -477,6 +468,8 @@ methods :{
         try {
             let res = await axios.delete('reporte-certificados/' + item.numero + '/facturas?api_token=' + Laravel.user.api_token);
             this.aplicarResumen(item, res.data);
+            this.$showMessages('success', ['Facturas eliminadas']);
+            $('#modal-factura').modal('hide');
         } catch (error) {
             this.mostrarErrorFactura(error);
         }

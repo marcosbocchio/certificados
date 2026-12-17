@@ -61,6 +61,9 @@
                         <option>Parcial</option>
                     </select>
                 </div>
+                <div class="alert alert-warning" v-if="estado === 'No' && fila.facturas">
+                    Al guardar se van a eliminar las facturas cargadas de este certificado.
+                </div>
                 <div class="form-group" v-if="estado !== 'No'">
                     <label>Número de factura *</label>
                     <input type="text" class="form-control input-sm" maxlength="14" v-model="numero" placeholder="00001-00012345">
@@ -78,7 +81,7 @@
         <div class="ayuda_demo_caption">
             Datos de ejemplo — el certificado sin firmar no tiene botón. En los firmados, el botón abre la ventana de facturación:
             ahí se ve el estado actual, se cambia el estado, se carga el número de factura (Total y Parcial) y se ven las facturas cargadas.
-            Pasar a No quita las facturas cargadas (en el reporte real se pide confirmación).
+            Al elegir No aparece un aviso de que, al guardar, se quitan las facturas cargadas.
         </div>
     </div>
 </template>
