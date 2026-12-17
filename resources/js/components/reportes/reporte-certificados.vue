@@ -445,8 +445,10 @@ methods :{
         }
         let item = this.certificadoFactura;
         if (this.estadoFactura.id === 0) {
+            $('#modal-factura').one('hidden.bs.modal', () => {
+                eventModal.$emit('abrir_confirmar_accion', 'Está seguro de quitar todas las facturas del certificado N° ' + item.numero_formateado + ' ?', 'quitar_facturas');
+            });
             $('#modal-factura').modal('hide');
-            eventModal.$emit('abrir_confirmar_accion', 'Está seguro de quitar todas las facturas del certificado N° ' + item.numero_formateado + ' ?', 'quitar_facturas');
             return;
         }
         try {

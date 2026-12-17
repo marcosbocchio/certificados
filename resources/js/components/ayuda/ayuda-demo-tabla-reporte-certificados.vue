@@ -72,8 +72,8 @@
                 </div>
             </div>
             <div class="ayuda_demo_modal_footer">
-                <button class="btn btn-default btn-sm" @click="fila = null">Cancelar</button>
-                <button class="btn btn-default btn-sm" :disabled="estado !== 'No' && !numero.trim()" @click="guardar">Guardar</button>
+                <button class="btn btn-default btn-sm pull-left" @click="fila = null">Cancelar</button>
+                <button class="btn btn-enod btn-sm" :disabled="estado !== 'No' && !numero.trim()" @click="guardar">Guardar</button>
             </div>
         </div>
         <div class="ayuda_demo_caption">
@@ -236,6 +236,7 @@ export default {
     padding: 15px;
 }
 .ayuda_demo_modal_footer {
+    overflow: hidden;
     padding: 10px 15px;
     text-align: right;
     border-top: 1px solid #e5e5e5;
