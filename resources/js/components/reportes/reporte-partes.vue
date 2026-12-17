@@ -91,30 +91,32 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-9 reporte-partes-wrap">
+        <div class="col-md-9 reporte-tabs">
 
             <tabs :options="{ useUrlFragment: false }">
                 <tab name="Partes">
                     <div v-if="(tablaPartes.data && tablaPartes.data.length)">
+                        <div class="row">
+                            <div class="col-lg-4">
+                                <button class="btn btn-enod" @click="exportarPdf">Exportar PDF</button>
+                                <button class="btn btn-enod" :disabled="!seleccionados.length" @click="exportarExcel">Exportar Excel</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top: 25px;">
+                        <div class="col-lg-12">
+                    <div v-if="(tablaPartes.data && tablaPartes.data.length)">
                         <div class="box box-primary">
                             <div class="box-header with-border">
-                                <input type="checkbox" ref="chkTodos" :checked="todosSeleccionados"
-                                    title="Selecciona todos los resultados de la búsqueda, de todas las páginas"
-                                    @change="toggleTodos($event.target.checked)">
                                 <h3 class="box-title">Detalle</h3>
-                                <small class="text-muted">{{ seleccionados.length }} de {{ tablaPartes.total }} seleccionados</small>
-                                <div class="box-tools pull-right">
-                                    <button class="btn btn-sm btn-default" title="Exportar a PDF" @click="exportarPdf"><i class="fas fa-lg fa-file-pdf"></i></button>
-                                    <button class="btn btn-sm btn-default" :title="seleccionados.length ? 'Exportar a Excel' : 'Seleccioná al menos un parte'"
-                                        :disabled="!seleccionados.length" @click="exportarExcel"><i class="fas fa-lg fa-file-excel"></i></button>
-                                </div>
                             </div>
                             <div class="box-body">
                                 <div class="table-responsive">
-                                    <table class="table table-striped table-condensed">
+                                    <table class="table table-hover table-striped table-condensed">
                                         <tbody>
                                             <tr>
-                                                <th style="width:30px"></th>
+                                                <th><input type="checkbox" ref="chkTodos" :checked="todosSeleccionados"
+                                                        @change="toggleTodos($event.target.checked)"></th>
                                                 <th style="min-width:90px">Fecha</th>
                                                 <th style="min-width:100px">Parte</th>
                                                 <th style="min-width:160px">Cliente</th>
@@ -150,6 +152,8 @@
                     </div>
                     <div v-else>
                         <h4>No hay datos para mostrar</h4>
+                    </div>
+                        </div>
                     </div>
                 </tab>
             </tabs>
@@ -578,16 +582,5 @@ export default {
 
     float: right;
     margin-right: 15px;
-}
-</style>
-
-<style>
-/* Sin el margen superior grande que el componente tabs pone por defecto */
-.reporte-partes-wrap .tabs-component {
-    margin-top: 0;
-}
-
-.reporte-partes-wrap .tabs-component-panels {
-    padding: 1.2em 1.5em;
 }
 </style>

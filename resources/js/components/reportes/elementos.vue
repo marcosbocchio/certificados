@@ -94,7 +94,7 @@
            </div>
        </div>
 
-       <div class="col-md-9">
+       <div class="col-md-9 reporte-tabs">
            <tabs :options="{ useUrlFragment: false }" @clicked="tabClicked" @changed="tabChanged">
                <tab name="Elementos/Plano Isom">
                    <div class="row">

@@ -78,7 +78,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-9">
+        <div class="col-md-9 reporte-tabs">
 
             <tabs :options="{ useUrlFragment: false }">
                 <tab name="Certificados">

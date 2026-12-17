@@ -53,7 +53,7 @@
             </div> 
         </div>
 
-        <div class="col-md-9">
+        <div class="col-md-9 reporte-tabs">
             <tabs :options="{ useUrlFragment: false }" @clicked="tabClicked" @changed="tabChanged">
                 <tab name="Interno Equipos">  
                     <div  v-if="(TablaInternoEquipos.data && TablaInternoEquipos.data.length)">

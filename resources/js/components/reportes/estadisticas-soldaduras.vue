@@ -129,7 +129,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-9">
+        <div class="col-md-9 reporte-tabs">
 
                   <div class="estadisticas-soldaduras">
                     <tabs :options="{ useUrlFragment: false }" @clicked="tabClicked" @changed="tabChanged">
@@ -1903,9 +1903,8 @@ tabClicked (selectedTab) {
 
 /* Page styles */
 
-.tabs-component {
-    margin: 1;
-
+.reporte-tabs .tabs-component {
+    margin-top: 0;
 }
 
 .tabs-component-tabs {

@@ -1,23 +1,20 @@
 <template>
     <div class="ayuda_demo_block">
         <div class="ayuda_demo_label">Ejemplo: detalle del reporte de partes con selección y exportación</div>
+        <div class="ayuda_demo_acciones">
+            <button class="ayuda_demo_btn">Exportar PDF</button>
+            <button class="ayuda_demo_btn" :disabled="!seleccionados.length">Exportar Excel</button>
+        </div>
         <div class="ayuda_demo_box">
             <div class="ayuda_demo_box_header">
-                <input type="checkbox" ref="chkTodos" :checked="todos" @change="toggleTodos($event.target.checked)"
-                    title="Selecciona todos los resultados de la búsqueda" />
                 <span class="ayuda_demo_box_title">Detalle</span>
-                <small class="ayuda_demo_muted">{{ seleccionados.length }} de {{ filas.length }} seleccionados</small>
-                <div class="ayuda_demo_tools">
-                    <button class="ayuda_demo_btn" title="Exportar a PDF (todos los resultados)"><i class="fas fa-lg fa-file-pdf"></i></button>
-                    <button class="ayuda_demo_btn" :disabled="!seleccionados.length"
-                        :title="seleccionados.length ? 'Exportar a Excel' : 'Seleccioná al menos un parte'"><i class="fas fa-lg fa-file-excel"></i></button>
-                </div>
             </div>
             <div class="ayuda_demo_box_body">
-                <table class="ayuda_demo_table table table-striped table-condensed">
+                <table class="ayuda_demo_table table table-hover table-striped table-condensed">
                     <thead>
                         <tr>
-                            <th style="width:30px"></th>
+                            <th><input type="checkbox" ref="chkTodos" :checked="todos" @change="toggleTodos($event.target.checked)"
+                                    title="Selecciona todos los resultados de la búsqueda" /></th>
                             <th>Fecha</th>
                             <th>Parte</th>
                             <th>Cliente</th>
@@ -51,8 +48,8 @@
             <li><span>Next &gt;</span></li>
         </ul>
         <div class="ayuda_demo_caption">
-            Datos de ejemplo — probá tildar las casillas: la de arriba selecciona todos y el botón de Excel se habilita
-            cuando hay al menos un parte elegido. El PDF exporta siempre todos los resultados. El paginado queda debajo del
+            Datos de ejemplo — probá tildar las casillas: la del encabezado de la tabla selecciona todos y el botón Exportar Excel
+            se habilita cuando hay al menos un parte elegido. El PDF exporta siempre todos los resultados. El paginado queda debajo del
             box y la selección se mantiene al cambiar de página.
         </div>
     </div>
@@ -133,17 +130,17 @@ export default {
 .ayuda_demo_muted {
     color: #777;
 }
-.ayuda_demo_tools {
-    margin-left: auto;
+.ayuda_demo_acciones {
     display: flex;
     gap: 4px;
+    margin-bottom: 10px;
 }
 .ayuda_demo_btn {
-    background: #f4f4f4;
-    border: 1px solid #ddd;
+    background: #d99000;
+    border: 1px solid #b57400;
     border-radius: 3px;
-    color: #444;
-    padding: 4px 9px;
+    color: #fff;
+    padding: 6px 12px;
 }
 .ayuda_demo_btn[disabled] {
     opacity: 0.5;

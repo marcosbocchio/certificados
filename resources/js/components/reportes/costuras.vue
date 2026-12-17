@@ -102,7 +102,7 @@
            </div>
        </div>
 
-       <div class="col-md-9 ayuda-btn-anchor">
+       <div class="col-md-9 ayuda-btn-anchor reporte-tabs">
            <tabs :options="{ useUrlFragment: false }" @clicked="tabClicked" @changed="tabChanged">
                <tab name="Costuras/Plano Isom">
                    <div class="row">

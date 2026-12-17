@@ -98,15 +98,14 @@
 
             <h3>3. Seleccionar partes</h3>
             <ul>
-                <li>La casilla de la izquierda del titulo <strong>Detalle</strong> (seleccionar todos) marca todos los resultados de la busqueda, en todas las paginas.</li>
+                <li>La casilla del encabezado de la tabla (primera columna, seleccionar todos) marca todos los resultados de la busqueda, en todas las paginas.</li>
                 <li>Las casillas de cada fila permiten elegir los partes de a uno.</li>
                 <li>La seleccion se mantiene al cambiar de pagina y se borra al hacer una busqueda nueva.</li>
                 <li>Si destildas una fila, la casilla "todos" queda a medias.</li>
-                <li>Al lado del titulo se muestra cuantos partes hay seleccionados sobre el total de resultados.</li>
             </ul>
 
             <h3>4. Exportar</h3>
-            <p>Los botones de exportar estan arriba a la derecha del box <strong>Detalle</strong>.</p>
+            <p>Los botones <strong>Exportar PDF</strong> y <strong>Exportar Excel</strong> estan arriba del box <strong>Detalle</strong>.</p>
             <ul>
                 <li><strong>PDF:</strong> exporta todos los resultados de la busqueda.</li>
                 <li>
