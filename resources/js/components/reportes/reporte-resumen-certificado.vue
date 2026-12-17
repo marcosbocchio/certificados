@@ -133,7 +133,7 @@
                                                         <td style="text-align:center">{{ item.nro_ot }}</td>
                                                         <td style="text-align:center">{{ item.provincia }}</td>
                                                         <td style="text-align:center">
-                                                        <a :href="'/pdf/certificado/' + item.certificado_id + '/final' " target="_blank" title="Informe"><span>{{ formatearCertificado(item.certificado) }}</span></a></td>
+                                                        <a :href="'/pdf/certificado/' + item.certificado_id + '/final/normal' " target="_blank" title="Informe"><span>{{ formatearCertificado(item.certificado) }}</span></a></td>
                                                         <td style="text-align:center">{{ item.RI }}</td>
                                                         <td style="text-align:center">{{ item.LP }}</td>
                                                         <td style="text-align:center">{{ item.PM }}</td>
@@ -234,7 +234,7 @@
                                                         <td style="text-align:center">{{ item.nro_ot }}</td>
                                                         <td style="text-align:center">{{ item.provincia}}</td>
                                                         <td style="text-align:center">
-                                                        <a :href="'/pdf/certificado/' + item.certificado_id + '/final' " target="_blank" title="Informe"><span>{{ formatearCertificado(item.certificado) }}</span></a></td>
+                                                        <a :href="'/pdf/certificado/' + item.certificado_id + '/final/normal' " target="_blank" title="Informe"><span>{{ formatearCertificado(item.certificado) }}</span></a></td>
                                                          <td style="text-align:center" v-for="(item2,l) in tablaMedidasCertificados" :key="l">{{item.medidas[`${item2.medida}`]}}</td>
                                                     </tr>
                                                     <tr>

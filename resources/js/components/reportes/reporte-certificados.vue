@@ -105,7 +105,7 @@
                                   <tr v-for="(item,k) in tablaCertificados.data" :key="k">
                                       <td> {{ item.fecha}}</td>
                                       <td style="text-align:center">
-                                        <a :href="'/pdf/certificado/' + item.numero + '/final' " target="_blank" title="Informe"><span>{{ item.numero_formateado }}</span></a>
+                                        <a :href="'/pdf/certificado/' + item.numero + '/final/normal' " target="_blank" title="Informe"><span>{{ item.numero_formateado }}</span></a>
                                       </td>
                                       <td style="text-align:center"> {{ item.cliente}}</td>
                                       <td style="text-align:center"> {{ item.obra}}</td>

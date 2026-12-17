@@ -140,7 +140,7 @@
                                                 <td>{{ item.obra }}</td>
                                                 <td>{{ item.ot }}</td>
                                                 <td>
-                                                    <a :href="'/pdf/certificado/' + item.certificado + '/final'"
+                                                    <a :href="'/pdf/certificado/' + item.certificado + '/final/normal'"
                                                         target="_blank" title="Ver certificado">{{ item.certificado_formateado }}</a>
                                                 </td>
                                             </tr>
