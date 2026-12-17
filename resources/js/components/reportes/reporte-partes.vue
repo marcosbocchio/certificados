@@ -98,8 +98,8 @@
                     <div v-if="(tablaPartes.data && tablaPartes.data.length)">
                         <div class="row">
                             <div class="col-lg-6">
-                                <button class="btn btn-enod" @click="exportarPdf">Exportar PDF</button>
-                                <button class="btn btn-enod" :disabled="!seleccionados.length" @click="exportarExcel">Exportar Excel</button>
+                                <button @click="exportarPdf">Exportar PDF</button>
+                                <button :disabled="!seleccionados.length" @click="exportarExcel">Exportar Excel</button>
                             </div>
                         </div>
                     </div>

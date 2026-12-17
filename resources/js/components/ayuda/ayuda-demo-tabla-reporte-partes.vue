@@ -136,10 +136,10 @@ export default {
     margin-bottom: 10px;
 }
 .ayuda_demo_btn {
-    background: #d99000;
-    border: 1px solid #b57400;
+    background: #f4f4f4;
+    border: 1px solid #ddd;
     border-radius: 3px;
-    color: #fff;
+    color: #444;
     padding: 6px 12px;
 }
 .ayuda_demo_btn[disabled] {
