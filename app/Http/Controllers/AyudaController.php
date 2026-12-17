@@ -3144,6 +3144,11 @@ public function __construct()
       return $this->returnAyudaView('ayuda.reportes.partes', "", "");
   }
 
+  public function reportesCertificados()
+  {
+      return $this->returnAyudaView('ayuda.reportes.certificados', "", "");
+  }
+
   public function qr()
   {
       return $this->returnAyudaIntroView(
