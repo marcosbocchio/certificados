@@ -112,16 +112,10 @@
                                       <td style="text-align:center"> {{ item.ot}}</td>
                                       <td style="text-align:center"> {{ item.fst}}</td>
                                       <td style="text-align:center">
-                                        <div v-if="item.firmado && puedeEditar" class="facturado-select" :title="item.facturas">
-                                            <v-select :key="'fac-' + k + '-' + (item.vsKey || 0)"
-                                                :value="valorFacturado(item)"
-                                                label="nombre"
-                                                :options="opcionesFacturado"
-                                                :clearable="false"
-                                                :searchable="false"
-                                                @input="CambioFacturado(item, $event)"></v-select>
-                                        </div>
-                                        <span v-else>{{ item.facturado }}</span>
+                                        <span>{{ item.facturado }}</span>
+                                        <button v-if="item.firmado && puedeEditar" @click="abrirFacturacion(item)" class="btn btn-default btn-sm" title="Gestionar facturación" style="margin-left:6px">
+                                            <span class="fa fa-file-text-o"></span>
+                                        </button>
                                         <div v-if="item.facturas" class="facturas-numeros text-muted" :title="item.facturas"><small>{{ item.facturas }}</small></div>
                                       </td>
                                   </tr>
@@ -156,11 +150,15 @@
                     </div>
                     <div class="modal-body">
                         <div class="form-group">
-                            <label>Estado</label>
-                            <div>{{ estadoFactura ? estadoFactura.nombre : '' }}</div>
+                            <label>Estado actual</label>
+                            <div>{{ certificadoFactura ? certificadoFactura.facturado : '' }}</div>
                         </div>
                         <div class="form-group">
-                            <label for="numero_factura">Número de factura</label>
+                            <label>Estado</label>
+                            <v-select v-model="estadoFactura" label="nombre" :options="opcionesFacturado" :clearable="false" :searchable="false"></v-select>
+                        </div>
+                        <div class="form-group" v-if="estadoFactura && estadoFactura.id !== 0">
+                            <label for="numero_factura">Número de factura *</label>
                             <input type="text" id="numero_factura" class="form-control" maxlength="14"
                                 v-model="numeroFactura" @keyup.enter="guardarFactura()" placeholder="00001-00012345">
                         </div>
@@ -191,7 +189,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Cancelar</button>
-                        <button type="button" class="btn btn-enod" :disabled="!numeroFactura.trim()" @click="guardarFactura()">Guardar</button>
+                        <button type="button" class="btn btn-enod" :disabled="!puedeGuardar" @click="guardarFactura()">Guardar</button>
                     </div>
                 </div>
             </div>
@@ -272,7 +270,6 @@ export default {
         estadoFactura: null,
         numeroFactura: '',
         facturasCertificado: [],
-        confirmadoQuitar: false,
 
      }
 
@@ -286,7 +283,6 @@ export default {
 
         eventModal.$on('confirmar_accion', (accion) => {
             if (accion === 'quitar_facturas') {
-                this.confirmadoQuitar = true;
                 this.quitarFacturas();
             }
         });
@@ -307,6 +303,12 @@ export default {
         },
         opcionesFacturado : function(){
             return [{ id: 0, nombre: 'No' }].concat(this.estadosFactura);
+        },
+        puedeGuardar : function(){
+            if (!this.estadoFactura || !this.certificadoFactura) {
+                return false;
+            }
+            return this.estadoFactura.id === 0 ? this.facturasCertificado.length > 0 : !!this.numeroFactura.trim();
         },
         mostrar_tabla : function(){
             return (this.tablaCertificados.lenght) ? (this.tablaCertificados.data.lenght > 0 ? true : false) : false;
@@ -408,36 +410,16 @@ methods :{
         return this.opcionesFacturado.find(o => o.id === (item.factura_estado_id || 0)) || this.opcionesFacturado[0];
     },
 
-    /* Refresca la vista del select de la fila (vuelve al valor guardado) */
-    refrescarSelect(item) {
-        this.$set(item, 'vsKey', (item.vsKey || 0) + 1);
-    },
-
     aplicarResumen(item, resumen) {
         item.facturado = resumen.facturado;
         item.factura_estado_id = resumen.factura_estado_id;
         item.facturas = resumen.facturas;
         this.facturasCertificado = resumen.lista;
-        this.refrescarSelect(item);
     },
 
-    CambioFacturado(item, opcion) {
-        if (!opcion || opcion.id === (item.factura_estado_id || 0)) {
-            this.refrescarSelect(item);
-            return;
-        }
+    abrirFacturacion(item) {
         this.certificadoFactura = item;
-        this.confirmadoQuitar = false;
-        if (opcion.id === 0) {
-            eventModal.$emit('abrir_confirmar_accion', 'Está seguro de quitar todas las facturas del certificado N° ' + item.numero_formateado + ' ?', 'quitar_facturas');
-            $('#confirm').one('hidden.bs.modal', () => {
-                if (!this.confirmadoQuitar) {
-                    this.refrescarSelect(item);
-                }
-            });
-            return;
-        }
-        this.estadoFactura = opcion;
+        this.estadoFactura = this.valorFacturado(item);
         this.numeroFactura = '';
         this.facturasCertificado = [];
         this.getFacturas(item);
@@ -454,17 +436,19 @@ methods :{
     },
 
     cerrarModalFactura() {
-        if (this.certificadoFactura) {
-            this.refrescarSelect(this.certificadoFactura);
-        }
         this.numeroFactura = '';
     },
 
     async guardarFactura() {
-        if (!this.numeroFactura.trim() || !this.certificadoFactura) {
+        if (!this.puedeGuardar) {
             return;
         }
         let item = this.certificadoFactura;
+        if (this.estadoFactura.id === 0) {
+            $('#modal-factura').modal('hide');
+            eventModal.$emit('abrir_confirmar_accion', 'Está seguro de quitar todas las facturas del certificado N° ' + item.numero_formateado + ' ?', 'quitar_facturas');
+            return;
+        }
         try {
             let res = await axios.post('reporte-certificados/' + item.numero + '/facturas?api_token=' + Laravel.user.api_token, {
                 factura_estado_id: this.estadoFactura.id,
@@ -494,7 +478,6 @@ methods :{
             let res = await axios.delete('reporte-certificados/' + item.numero + '/facturas?api_token=' + Laravel.user.api_token);
             this.aplicarResumen(item, res.data);
         } catch (error) {
-            this.refrescarSelect(item);
             this.mostrarErrorFactura(error);
         }
     },
@@ -526,10 +509,6 @@ methods :{
 </script>
 <style scoped>
 
- .facturado-select {
-    min-width: 120px;
-    text-align: left;
-  }
 
  .checkbox-right {
 

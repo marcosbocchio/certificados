@@ -27,12 +27,10 @@
                             <td style="text-align:center">{{ row.ot }}</td>
                             <td style="text-align:center">{{ row.fst }}</td>
                             <td style="text-align:center">
-                                <span v-if="!row.firmado">-</span>
-                                <select v-else class="form-control input-sm ayuda_demo_select" v-model="row.facturado" @change="cambio(row)">
-                                    <option>No</option>
-                                    <option>Total</option>
-                                    <option>Parcial</option>
-                                </select>
+                                <span>{{ row.facturado }}</span>
+                                <button v-if="row.firmado" class="btn btn-default btn-sm" title="Gestionar facturación" style="margin-left:6px" @click="abrir(row)">
+                                    <span class="fa fa-file-text-o"></span>
+                                </button>
                                 <div v-if="row.facturas" class="text-muted"><small>{{ row.facturas }}</small></div>
                             </td>
                         </tr>
@@ -46,9 +44,42 @@
             <li><span>2</span></li>
             <li><span>Next &gt;</span></li>
         </ul>
+        <div v-if="fila" class="ayuda_demo_modal">
+            <div class="ayuda_demo_modal_header">
+                <strong>Factura del certificado {{ fila.cert }}</strong>
+                <span class="ayuda_demo_modal_close" @click="fila = null">&times;</span>
+            </div>
+            <div class="ayuda_demo_modal_body">
+                <div class="form-group">
+                    <label>Estado actual</label>
+                    <div>{{ fila.facturado }}</div>
+                </div>
+                <div class="form-group">
+                    <label>Estado</label>
+                    <select class="form-control input-sm" v-model="estado">
+                        <option>No</option>
+                        <option>Total</option>
+                        <option>Parcial</option>
+                    </select>
+                </div>
+                <div class="form-group" v-if="estado !== 'No'">
+                    <label>Número de factura *</label>
+                    <input type="text" class="form-control input-sm" maxlength="14" v-model="numero" placeholder="00001-00012345">
+                </div>
+                <div v-if="fila.facturas">
+                    <label>Facturas cargadas</label>
+                    <div class="text-muted"><small>{{ fila.facturas }}</small></div>
+                </div>
+            </div>
+            <div class="ayuda_demo_modal_footer">
+                <button class="btn btn-default btn-sm" @click="fila = null">Cancelar</button>
+                <button class="btn btn-default btn-sm" :disabled="estado !== 'No' && !numero.trim()" @click="guardar">Guardar</button>
+            </div>
+        </div>
         <div class="ayuda_demo_caption">
-            Datos de ejemplo — el certificado sin firmar muestra un guion. En los firmados podés cambiar el estado: Total y Parcial
-            piden el número de factura y No quita las facturas cargadas (en el reporte real se pide confirmación).
+            Datos de ejemplo — el certificado sin firmar no tiene botón. En los firmados, el botón abre la ventana de facturación:
+            ahí se ve el estado actual, se cambia el estado, se carga el número de factura (Total y Parcial) y se ven las facturas cargadas.
+            Pasar a No quita las facturas cargadas (en el reporte real se pide confirmación).
         </div>
     </div>
 </template>
@@ -58,6 +89,9 @@ export default {
     name: 'ayuda-demo-tabla-reporte-certificados',
     data() {
         return {
+            fila: null,
+            estado: 'No',
+            numero: '',
             filas: [
                 { fecha: '20/05/2026', cert: '00000045', cliente: 'Cliente Demo SA', obra: 'Gasoducto Norte', ot: '2026-001', fst: 'FST-120', firmado: true, facturado: 'Total', facturas: '00001-00012345' },
                 { fecha: '15/05/2026', cert: '00000044', cliente: 'Cliente Demo SA', obra: 'Gasoducto Norte', ot: '2026-001', fst: 'FST-120', firmado: true, facturado: 'Parcial', facturas: '00001-00012301, 00001-00012340' },
@@ -67,8 +101,20 @@ export default {
         };
     },
     methods: {
-        cambio(row) {
-            if (row.facturado === 'No') row.facturas = '';
+        abrir(row) {
+            this.fila = row;
+            this.estado = row.facturado;
+            this.numero = '';
+        },
+        guardar() {
+            let row = this.fila;
+            if (this.estado === 'No') {
+                row.facturas = '';
+            } else {
+                row.facturas = row.facturas ? row.facturas + ', ' + this.numero.trim() : this.numero.trim();
+            }
+            row.facturado = this.estado;
+            this.fila = null;
         },
     },
 };
@@ -167,10 +213,32 @@ export default {
 .ayuda_demo_pag li.disabled span {
     color: #999;
 }
-.ayuda_demo_select {
-    min-width: 100px;
-    display: inline-block;
-    width: auto;
+.ayuda_demo_modal {
+    max-width: 420px;
+    margin-top: 10px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    box-shadow: 0 3px 9px rgba(0, 0, 0, 0.3);
+}
+.ayuda_demo_modal_header {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 15px;
+    border-bottom: 1px solid #e5e5e5;
+}
+.ayuda_demo_modal_close {
+    cursor: pointer;
+    font-size: 20px;
+    line-height: 1;
+}
+.ayuda_demo_modal_body {
+    padding: 15px;
+}
+.ayuda_demo_modal_footer {
+    padding: 10px 15px;
+    text-align: right;
+    border-top: 1px solid #e5e5e5;
 }
 .ayuda_demo_caption {
     margin-top: 6px;

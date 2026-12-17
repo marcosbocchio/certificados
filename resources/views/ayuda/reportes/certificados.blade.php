@@ -105,23 +105,23 @@
         <div class="ayuda_panel">
             <h2>Facturacion de certificados</h2>
             <p>
-                En los certificados <strong>firmados</strong> la columna Facturado es un selector con las opciones
-                <strong>No</strong>, <strong>Total</strong> y <strong>Parcial</strong>. Muestra el estado de la ultima factura cargada,
-                o No si el certificado no tiene facturas.
+                La columna Facturado muestra el estado de la ultima factura cargada (<strong>No</strong>, <strong>Total</strong> o
+                <strong>Parcial</strong>) y los numeros de factura. En los certificados <strong>firmados</strong> hay un boton
+                (<em>Gestionar facturacion</em>) que abre una ventana desde donde se gestiona todo.
             </p>
             <ul>
+                <li>La ventana muestra el estado actual y permite elegir otro estado.</li>
                 <li>
-                    <strong>Total o Parcial:</strong> se abre una ventana para cargar el numero de factura (hasta 14 caracteres, por
-                    ejemplo 00001-00012345). La ventana tambien lista las facturas ya cargadas de ese certificado, con su numero, estado
-                    y fecha, y permite borrar una.
+                    <strong>Total o Parcial:</strong> pide el numero de factura (hasta 14 caracteres, por ejemplo 00001-00012345).
+                    Podes sumar otra factura aunque el estado no cambie.
                 </li>
+                <li>La ventana lista las facturas ya cargadas, con su numero, estado y fecha, y permite borrar una.</li>
                 <li><strong>No:</strong> pide confirmacion y borra todas las facturas cargadas del certificado.</li>
-                <li>Si cancelas la ventana o la confirmacion, el selector vuelve al valor anterior.</li>
-                <li>Un certificado puede tener varias facturas. Los numeros se ven debajo del selector.</li>
+                <li>Si cerras o cancelas la ventana o la confirmacion, no se cambia nada.</li>
             </ul>
             <p>
-                Solo los usuarios con el permiso <em>T_certif_edita</em> pueden cambiar el estado. Sin ese permiso se ve el estado
-                como texto.
+                Solo los usuarios con el permiso <em>T_certif_edita</em> pueden gestionar la facturacion. Sin ese permiso se ve el estado
+                como texto, sin el boton.
             </p>
         </div>
     </section>
