@@ -240,6 +240,7 @@ export default {
             /* Selección: claves (item.numero) de los partes elegidos, en todas las páginas */
             seleccionados: [],
             totalResultados: 0,
+            totalClaves: 0, // cantidad de claves únicas cuando se seleccionó todo
 
             /* Tabla CERTIFICADOS */
             tablaCertificados: {},
@@ -261,7 +262,8 @@ export default {
             return (this.filtrado === true) ? 1 : 0
         },
         todosSeleccionados: function () {
-            return this.totalResultados > 0 && this.seleccionados.length >= this.totalResultados;
+            const total = this.totalClaves || this.totalResultados;
+            return total > 0 && this.seleccionados.length >= total;
         },
     },
 
@@ -300,7 +302,8 @@ export default {
             this.$store.commit('loading', true);
             try {
                 let res = await axios.get(this.urlPartes(0));
-                this.seleccionados = res.data.map(i => i.numero);
+                this.seleccionados = res.data.map(i => i.numero).filter((n, i, a) => a.indexOf(n) === i);
+                this.totalClaves = this.seleccionados.length;
             } catch (error) {
             } finally { this.$store.commit('loading', false); }
         },
@@ -542,6 +545,7 @@ export default {
             if (nueva) {
                 this.seleccionados = [];
                 this.totalResultados = 0;
+                this.totalClaves = 0;
             }
 
             try {
