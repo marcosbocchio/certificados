@@ -341,7 +341,7 @@ export default {
                 ws.getRow(1).height = 36;
 
                 // Línea amarilla
-                for (let c = 1; c <= 7; c++) ws.getCell(2, c).border = { top: amarillo };
+                for (let c = 1; c <= 8; c++) ws.getCell(2, c).border = { top: amarillo };
 
                 // Filtros (mismos valores que el PDF)
                 const etiqueta = (celda, texto) => { ws.getCell(celda).value = texto; ws.getCell(celda).font = { bold: true }; };
@@ -355,7 +355,7 @@ export default {
                 etiqueta('E4', 'Solo sin certificado:'); valor('F4', this.filtrado_sn ? 'SI' : 'NO');
                 ws.getColumn(8).width = 14;
                 ws.getColumn(5).width = 28;
-                for (let c = 1; c <= 7; c++) ws.getCell(5, c).border = { top: amarillo };
+                for (let c = 1; c <= 8; c++) ws.getCell(5, c).border = { top: amarillo };
 
                 // Tabla
                 const cab = ws.getRow(6);
