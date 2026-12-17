@@ -22,6 +22,7 @@
             <ul class="ayuda_links">
                 <li><a href="{{ route('ayuda-reportes-estadisticas-soldaduras') }}">Estadisticas de soldaduras</a></li>
                 <li><a href="{{ route('ayuda-reportes-costuras') }}">Seguimiento de costuras / Plano-isometrico</a></li>
+                <li><a href="{{ route('ayuda-reportes-partes') }}">Partes</a></li>
             </ul>
         </div>
     </section>

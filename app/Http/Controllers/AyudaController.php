@@ -3139,6 +3139,11 @@ public function __construct()
       return $this->returnAyudaView('ayuda.reportes.costuras', "", "");
   }
 
+  public function reportesPartes()
+  {
+      return $this->returnAyudaView('ayuda.reportes.partes', "", "");
+  }
+
   public function qr()
   {
       return $this->returnAyudaIntroView(

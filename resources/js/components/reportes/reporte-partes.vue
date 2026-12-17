@@ -91,84 +91,86 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-9">
+        <div class="col-md-9 reporte-partes-wrap">
 
             <tabs :options="{ useUrlFragment: false }">
                 <tab name="Partes">
                     <div v-if="(tablaPartes.data && tablaPartes.data.length)">
-                        <div class="row">
-                            <div class="col-lg-8">
-                                <button @click="exportarPdf">Exportar PDF</button>
-                                <button @click="exportarExcel" :disabled="!seleccionados.length"
-                                    style="margin-left:8px">Exportar Excel</button>
-                                <span style="margin-left:12px">{{ seleccionados.length }} seleccionados</span>
+                        <!-- Barra: seleccionar todos + exportar -->
+                        <div class="partes-toolbar">
+                            <label class="partes-chk-todos" title="Selecciona todos los resultados de la búsqueda, de todas las páginas">
+                                <input type="checkbox" ref="chkTodos" :checked="todosSeleccionados"
+                                    @change="toggleTodos($event.target.checked)">
+                                Seleccionar todos ({{ tablaPartes.total }})
+                            </label>
+                            <span class="partes-contador">{{ seleccionados.length }} seleccionados</span>
+                            <div class="partes-acciones">
+                                <button class="btn btn-default btn-sm" @click="exportarPdf">
+                                    <span class="fa fa-file-pdf-o"></span> Exportar PDF
+                                </button>
+                                <button class="btn btn-default btn-sm" @click="exportarExcel" :disabled="!seleccionados.length"
+                                    :title="seleccionados.length ? '' : 'Seleccioná al menos un parte'">
+                                    <span class="fa fa-file-excel-o"></span> Exportar Excel
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="box box-primary partes-box">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">Detalle</h3>
+                            </div>
+                            <div class="box-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-condensed partes-tabla">
+                                        <thead>
+                                            <tr>
+                                                <th class="col-chk"></th>
+                                                <th class="col-fecha">Fecha</th>
+                                                <th class="col-parte">Parte</th>
+                                                <th class="col-cliente">Cliente</th>
+                                                <th class="col-generador">Generador</th>
+                                                <th class="col-obra">Obra</th>
+                                                <th class="col-ot">Ot</th>
+                                                <th class="col-cert">N°Certificado</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr v-for="(item, k) in tablaPartes.data" :key="k">
+                                                <td class="col-chk">
+                                                    <input type="checkbox" :checked="seleccionados.indexOf(item.numero) !== -1"
+                                                        @change="toggleFila(item.numero, $event.target.checked)">
+                                                </td>
+                                                <td class="col-fecha">{{ item.fecha }}</td>
+                                                <td class="col-parte">
+                                                    <a :href="'/pdf/parte/' + item.numero + '/final'"
+                                                        target="_blank" title="Ver parte">{{ item.numero_formateado }}</a>
+                                                </td>
+                                                <td class="col-cliente">{{ item.cliente }}</td>
+                                                <td class="col-generador">{{ item.generador }}</td>
+                                                <td class="col-obra">{{ item.obra }}</td>
+                                                <td class="col-ot">{{ item.ot }}</td>
+                                                <td class="col-cert">
+                                                    <a :href="'/pdf/certificado/' + item.certificado + '/final'"
+                                                        target="_blank" title="Ver certificado">{{ item.certificado_formateado }}</a>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="partes-paginado">
+                                    <pagination :data="tablaPartes" @pagination-change-page="Buscar" :limit="3">
+                                        <span slot="prev-nav">&lt; Anterior</span>
+                                        <span slot="next-nav">Siguiente &gt;</span>
+                                    </pagination>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <div class="row" style="margin-top: 25px;">
-                        <div class="col-lg-12">
-                            <div v-if="(tablaPartes.data && tablaPartes.data.length)">
-                                <div class="box box-primary">
-                                    <div class="box-header with-border">
-                                        <h3 class="box-title">Detalle</h3>
-                                    </div>
-                                    <div class="box-body">
-                                        <div class="table-responsive">
-                                            <table class="table table-striped table-condensed">
-                                                <tbody>
-                                                    <tr>
-                                                        <th style="width:30px">
-                                                            <input type="checkbox" ref="chkTodos" :checked="todosSeleccionados"
-                                                                @change="toggleTodos($event.target.checked)"
-                                                                title="Seleccionar todos los resultados">
-                                                        </th>
-                                                        <th class="col-md-1">Fecha</th>
-                                                        <th style="text-align:center" class="col-md-1">Parte</th>
-                                                        <th style="text-align:center" class="col-md-2">Cliente</th>
-                                                        <th style="text-align:center" class="col-md-2">Generador</th>
-                                                        <th style="text-align:center" class="col-md-1">Obra</th>
-                                                        <th style="text-align:center" class="col-md-1">Ot</th>
-                                                        <th style="text-align:center" class="col-md-1">N°Certificado
-                                                        </th>
-                                                    </tr>
-                                                    <tr v-for="(item, k) in tablaPartes.data" :key="k">
-                                                        <td>
-                                                            <input type="checkbox" :checked="seleccionados.indexOf(item.numero) !== -1"
-                                                                @change="toggleFila(item.numero, $event.target.checked)">
-                                                        </td>
-                                                        <td> {{ item.fecha }}</td>
-                                                        <td style="text-align:center">
-                                                            <a :href="'/pdf/parte/' + item.numero + '/final'"
-                                                                target="_blank" title="Informe"><span>{{
-                                                                    item.numero_formateado }}</span></a>
-                                                        </td>
-                                                        <td style="text-align:center"> {{ item.cliente }}</td>
-                                                        <td style="text-align:center"> {{ item.generador }}</td>
-                                                        <td style="text-align:center"> {{ item.obra }}</td>
-                                                        <td style="text-align:center"> {{ item.ot }}</td>
-                                                        <td style="text-align:center">
-                                                            <a :href="'/pdf/certificado/' + item.certificado + '/final'"
-                                                                target="_blank" title="Informe"><span>{{
-                                                                    item.certificado_formateado }}</span></a>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div v-else>
-                                <h4>No hay datos para mostrar</h4>
-                            </div>
-                        </div>
+                    <div v-else>
+                        <h4>No hay datos para mostrar</h4>
                     </div>
                 </tab>
             </tabs>
-            <pagination :data="tablaPartes" @pagination-change-page="Buscar" :limit="3"><span slot="prev-nav">&lt;
-                    Previous</span>
-                <span slot="next-nav">Next &gt;</span>
-            </pagination>
         </div>
 
         <loading :active.sync="isLoading" :loader="'bars'" :color="'red'">
@@ -592,5 +594,71 @@ export default {
 
     float: right;
     margin-right: 15px;
+}
+
+.partes-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-bottom: 10px;
+}
+
+.partes-chk-todos {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.partes-contador {
+    color: #777;
+}
+
+.partes-acciones {
+    margin-left: auto;
+    display: flex;
+    gap: 6px;
+}
+
+.partes-box {
+    margin-bottom: 0;
+}
+
+/* Columnas: arrancan de un ancho mínimo fijo y crecen con la pantalla; debajo de eso, scroll horizontal */
+.partes-tabla {
+    min-width: 760px;
+    margin-bottom: 0;
+}
+
+.partes-tabla th,
+.partes-tabla td {
+    vertical-align: middle;
+}
+
+.partes-tabla .col-chk { width: 36px; text-align: center; }
+.partes-tabla .col-fecha { min-width: 90px; white-space: nowrap; }
+.partes-tabla .col-parte { min-width: 90px; white-space: nowrap; text-align: center; }
+.partes-tabla .col-cliente { min-width: 160px; }
+.partes-tabla .col-generador { min-width: 140px; }
+.partes-tabla .col-obra { min-width: 80px; text-align: center; }
+.partes-tabla .col-ot { min-width: 60px; text-align: center; }
+.partes-tabla .col-cert { min-width: 110px; white-space: nowrap; text-align: center; }
+
+.partes-paginado {
+    margin-top: 10px;
+}
+
+.partes-paginado .pagination {
+    margin: 0;
+}
+</style>
+
+<style>
+/* Sin el margen superior grande que el componente tabs pone por defecto */
+.reporte-partes-wrap .tabs-component-panels {
+    padding: 1.2em 1.5em;
 }
 </style>
