@@ -83,7 +83,7 @@
                         </li>
                     </ul>
 
-                    <a @click="Buscar()">
+                    <a @click="Buscar(1, true)">
                         <button class="btn btn-enod  btn-block"><span class="fa fa-search"></span>
                             Buscar
                         </button>
@@ -97,8 +97,11 @@
                 <tab name="Partes">
                     <div v-if="(tablaPartes.data && tablaPartes.data.length)">
                         <div class="row">
-                            <div class="col-lg-4">
+                            <div class="col-lg-8">
                                 <button @click="exportarPdf">Exportar PDF</button>
+                                <button @click="exportarExcel" :disabled="!seleccionados.length"
+                                    style="margin-left:8px">Exportar Excel</button>
+                                <span style="margin-left:12px">{{ seleccionados.length }} seleccionados</span>
                             </div>
                         </div>
                     </div>
@@ -114,6 +117,11 @@
                                             <table class="table table-striped table-condensed">
                                                 <tbody>
                                                     <tr>
+                                                        <th style="width:30px">
+                                                            <input type="checkbox" ref="chkTodos" :checked="todosSeleccionados"
+                                                                @change="toggleTodos($event.target.checked)"
+                                                                title="Seleccionar todos los resultados">
+                                                        </th>
                                                         <th class="col-md-1">Fecha</th>
                                                         <th style="text-align:center" class="col-md-1">Parte</th>
                                                         <th style="text-align:center" class="col-md-2">Cliente</th>
@@ -124,6 +132,10 @@
                                                         </th>
                                                     </tr>
                                                     <tr v-for="(item, k) in tablaPartes.data" :key="k">
+                                                        <td>
+                                                            <input type="checkbox" :checked="seleccionados.indexOf(item.numero) !== -1"
+                                                                @change="toggleFila(item.numero, $event.target.checked)">
+                                                        </td>
                                                         <td> {{ item.fecha }}</td>
                                                         <td style="text-align:center">
                                                             <a :href="'/pdf/parte/' + item.numero + '/final'"
@@ -179,6 +191,7 @@ import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import PieChart from '../chart.js/PieChart.js'
 import html2canvas from 'html2canvas-render-offscreen';
+import ExcelJS from 'exceljs';
 export default {
 
     components: {
@@ -224,6 +237,10 @@ export default {
             /* Tabla PARTES */
             tablaPartes: {},
 
+            /* Selección: claves (item.numero) de los partes elegidos, en todas las páginas */
+            seleccionados: [],
+            totalResultados: 0,
+
             /* Tabla CERTIFICADOS */
             tablaCertificados: {},
 
@@ -243,9 +260,133 @@ export default {
         filtrado_sn: function () {
             return (this.filtrado === true) ? 1 : 0
         },
+        todosSeleccionados: function () {
+            return this.totalResultados > 0 && this.seleccionados.length >= this.totalResultados;
+        },
+    },
+
+    watch: {
+        // Estado indeterminate del encabezado cuando hay selección parcial
+        seleccionados() {
+            this.$nextTick(() => {
+                if (this.$refs.chkTodos) {
+                    this.$refs.chkTodos.indeterminate = this.seleccionados.length > 0 && !this.todosSeleccionados;
+                }
+            });
+        },
     },
 
     methods: {
+
+        urlPartes(paginado, page) {
+            return 'reporte-partes' + '/cliente/' + (this.cliente ? this.cliente.id : 'null') + '/user/' + (this.generador ? this.generador.id : 'null') + '/ot/' + (this.ot ? this.ot.id : 'null') + '/obra/' + (this.obra ? this.obra.obra.replace('/', '--') : 'null') + '/fecha_desde/' + this.fecha_desde + '/fecha_hasta/' + this.fecha_hasta + '/filtrado/' + this.filtrado_sn + '/paginado_sn/' + paginado + '?' + (page ? 'page=' + page + '&' : '') + 'api_token=' + Laravel.user.api_token;
+        },
+
+        toggleFila(numero, marcado) {
+            const idx = this.seleccionados.indexOf(numero);
+            if (marcado && idx === -1) {
+                this.seleccionados.push(numero);
+            } else if (!marcado && idx !== -1) {
+                this.seleccionados.splice(idx, 1);
+            }
+        },
+
+        async toggleTodos(marcado) {
+            if (!marcado) {
+                this.seleccionados = [];
+                return;
+            }
+            // Todos los resultados de la búsqueda, no solo la página visible
+            this.$store.commit('loading', true);
+            try {
+                let res = await axios.get(this.urlPartes(0));
+                this.seleccionados = res.data.map(i => i.numero);
+            } catch (error) {
+            } finally { this.$store.commit('loading', false); }
+        },
+
+        async exportarExcel() {
+            if (!this.seleccionados.length) return;
+            this.$store.commit('loading', true);
+            try {
+                let res = await axios.get(this.urlPartes(0));
+                const filas = res.data.filter(i => this.seleccionados.indexOf(i.numero) !== -1);
+
+                const amarillo = { style: 'medium', color: { argb: 'FFFFCC00' } };
+                const fino = { style: 'thin', color: { argb: 'FF000000' } };
+                const wb = new ExcelJS.Workbook();
+                const ws = wb.addWorksheet('Partes');
+                ws.columns = [
+                    { width: 14 }, { width: 18 }, { width: 32 }, { width: 28 },
+                    { width: 28 }, { width: 14 }, { width: 18 },
+                ];
+
+                // Encabezado: logo, título y fecha
+                ws.getRow(1).height = 30;
+                ws.mergeCells('C1:E1');
+                ws.getCell('C1').value = 'Reporte Partes';
+                ws.getCell('C1').font = { bold: true, size: 18 };
+                ws.getCell('C1').alignment = { horizontal: 'center', vertical: 'middle' };
+                ws.getCell('F1').value = 'FECHA:';
+                ws.getCell('F1').font = { bold: true };
+                ws.getCell('F1').alignment = { horizontal: 'right', vertical: 'middle' };
+                ws.getCell('G1').value = this.fecha_actual;
+                ws.getCell('G1').font = { italic: true };
+                ws.getCell('G1').alignment = { vertical: 'middle' };
+                const idLogo = wb.addImage({ base64: imgDataLogo.replace(/^data:image\/\w+;base64,/, ''), extension: 'jpeg' });
+                ws.addImage(idLogo, { tl: { col: 0.1, row: 0.1 }, ext: { width: 130, height: 40 } });
+                ws.getRow(1).height = 36;
+
+                // Línea amarilla
+                for (let c = 1; c <= 7; c++) ws.getCell(2, c).border = { top: amarillo };
+
+                // Filtros (mismos valores que el PDF)
+                const etiqueta = (celda, texto) => { ws.getCell(celda).value = texto; ws.getCell(celda).font = { bold: true }; };
+                const valor = (celda, texto) => { ws.getCell(celda).value = texto; ws.getCell(celda).font = { italic: true }; };
+                etiqueta('A3', 'Cliente:'); valor('B3', this.cliente ? this.cliente.nombre_fantasia : '');
+                etiqueta('C3', 'OT Nº:'); valor('D3', this.ot ? this.ot.numero.toString() : '');
+                etiqueta('E3', 'Desde:'); valor('F3', this.fecha_desde ? moment(this.fecha_desde).format('DD/MM/YYYY') : '');
+                etiqueta('G3', 'Hasta:'); valor('H3', this.fecha_hasta ? moment(this.fecha_hasta).format('DD/MM/YYYY') : '');
+                etiqueta('A4', 'Generador:'); valor('B4', this.generador ? this.generador.name : '');
+                etiqueta('C4', 'Obra:'); valor('D4', this.obra ? this.obra.obra : '');
+                etiqueta('E4', 'Solo sin certificado:'); valor('F4', this.filtrado_sn ? 'SI' : 'NO');
+                ws.getColumn(8).width = 14;
+                ws.getColumn(5).width = 28;
+                for (let c = 1; c <= 7; c++) ws.getCell(5, c).border = { top: amarillo };
+
+                // Tabla
+                const cab = ws.getRow(6);
+                ['Fecha', 'Parte', 'Cliente', 'Generador', 'Obra', 'Ot', 'N°Certificado'].forEach((t, i) => {
+                    const cel = cab.getCell(i + 1);
+                    cel.value = t;
+                    cel.font = { bold: true };
+                    cel.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE7E6E6' } };
+                    cel.border = { top: fino, left: fino, bottom: fino, right: fino };
+                    cel.alignment = { horizontal: 'center', vertical: 'middle' };
+                });
+                filas.forEach((f, n) => {
+                    const fila = ws.getRow(7 + n);
+                    [f.fecha, f.numero_formateado, f.cliente, f.generador, f.obra, f.ot, f.certificado_formateado].forEach((v, i) => {
+                        const cel = fila.getCell(i + 1);
+                        cel.value = v === null || v === undefined ? '' : v;
+                        cel.border = { top: fino, left: fino, bottom: fino, right: fino };
+                        cel.alignment = { horizontal: 'left', vertical: 'middle' };
+                    });
+                });
+
+                const buffer = await wb.xlsx.writeBuffer();
+                const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = 'reporte-partes-' + this.fecha_actual + '.xlsx';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(link.href);
+            } catch (error) {
+                console.error(error);
+            } finally { this.$store.commit('loading', false); }
+        },
 
         async exportarPdf() {
             console.log('entra')
@@ -395,14 +536,19 @@ export default {
             }
         },
 
-        async Buscar(page = 1) {
+        async Buscar(page = 1, nueva = false) {
             this.$store.commit('loading', true);
             this.tablaPartes = {};
+            if (nueva) {
+                this.seleccionados = [];
+                this.totalResultados = 0;
+            }
 
             try {
                 let url4 = 'reporte-partes' + '/cliente/' + (this.cliente ? this.cliente.id : 'null') + '/user/' + (this.generador ? this.generador.id : 'null') + '/ot/' + (this.ot ? this.ot.id : 'null') + '/obra/' + (this.obra ? this.obra.obra.replace('/', '--') : 'null') + '/fecha_desde/' + this.fecha_desde + '/fecha_hasta/' + this.fecha_hasta + '/filtrado/' + this.filtrado_sn + '/paginado_sn/' + 1 + '?page=' + page + '&api_token=' + Laravel.user.api_token;
                 let res4 = await axios.get(url4);
                 this.tablaPartes = res4.data;
+                this.totalResultados = res4.data.total || 0;
 
             } catch (error) {
 
