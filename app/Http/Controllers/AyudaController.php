@@ -2203,45 +2203,7 @@ public function __construct()
 
   public function gestionFrentes()
   {
-      return $this->returnAyudaIntroView(
-          'Gestionar frentes',
-          [
-              'Esta seccion administra los frentes que se usan como origen, destino o ubicacion operativa de recursos y movimientos.',
-              'La pantalla permite consultar frentes cargados, crear nuevos, editar referencias visibles y eliminar registros cuando ya no deben usarse.',
-          ],
-          $this->functionalSections(
-              [
-                  'Nombre o identificacion del frente.',
-                  'Referencia operativa para ubicar recursos, remitos o movimientos.',
-                  'Dato organizador para trazabilidad interna.',
-              ],
-              [
-                  'Consultar frentes existentes.',
-                  'Crear frentes nuevos.',
-                  'Editar referencias visibles del frente.',
-                  'Eliminar registros cuando no deben seguir disponibles.',
-              ],
-              [
-                  'Se usa este maestro para dejar definido el destino u origen antes de registrar movimientos.',
-                  'Tambien sirve para ordenar consultas internas cuando hace falta saber donde quedo un recurso o desde donde salio.',
-              ],
-              'Cada frente queda disponible como referencia estable para evitar movimientos ambiguos y asignaciones sin ubicacion clara.',
-              [],
-              [
-                  'Nuevo: crea un frente nuevo.',
-                  'Editar: modifica la referencia visible del frente.',
-                  'Eliminar: quita frentes que ya no deben usarse.',
-              ]
-          ),
-          [
-              ['href' => route('ayuda-creacion-remito'), 'label' => 'Remitos'],
-              ['href' => route('ayuda-stock'), 'label' => 'Gestion de stock'],
-              ['href' => route('ayuda-gestion-interno-equipos'), 'label' => 'Gestionar internos de equipos'],
-          ],
-          [
-              'Captura del listado de frentes y formulario de alta.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.gestion_frentes', "", "");
   }
 
   public function gestionVehiculos()
@@ -2377,86 +2339,7 @@ public function __construct()
 
   public function gestionStock()
   {
-      return $this->returnAyudaIntroView(
-          'Gestion de stock',
-          [
-              'Esta seccion administra disponibilidad, movimientos y ajustes de productos que participan del circuito operativo.',
-              'No es solo una consulta de cantidades: desde stock se revisan existencias, se registran movimientos, se corrigen valores y se exportan salidas cuando el modulo lo permite.',
-          ],
-          $this->functionalSections(
-              [
-                  'Productos stockeables y su cantidad disponible.',
-                  'Movimientos de ingreso, egreso o ajuste.',
-                  'Referencias de origen o destino como proveedores, frentes o remitos cuando aplican.',
-                  'Historial de movimientos por producto.',
-              ],
-              [
-                  'Consultar stock total y movimientos existentes.',
-                  'Crear movimientos o ajustes manuales segun el circuito habilitado.',
-                  'Editar o corregir datos del movimiento cuando la pantalla lo permite.',
-                  'Filtrar por producto, fecha o criterio disponible.',
-                  'Exportar PDF o consultar detalle historico en vistas relacionadas.',
-              ],
-              [
-                  'Se parte del listado general para revisar existencias antes de mover o asignar productos.',
-                  'Cuando hay un ingreso, egreso o correccion, se registra el movimiento para dejar trazabilidad.',
-                  'El historial se usa despues para entender de donde vino una diferencia o reconstruir el recorrido del producto.',
-              ],
-              'El sistema deja trazabilidad de cantidades y movimientos para que stock, remitos y otros modulos trabajen con informacion confiable.',
-              [
-                  'Que el producto sea el correcto y tenga configuracion stockeable.',
-                  'Que el tipo de movimiento refleje ingreso, egreso o ajuste real.',
-              ],
-              [
-                  'Nuevo movimiento o ajuste: registra ingresos, egresos o correcciones de stock.',
-                  'Editar: corrige un movimiento cuando el circuito lo permite.',
-                  'Eliminar: quita movimientos o registros si el perfil y la pantalla lo habilitan.',
-                  'Buscar y filtrar: localiza movimientos por producto, fecha u otros criterios.',
-                  'Exportar PDF: genera la salida documental del registro o historial cuando la vista lo ofrece.',
-              ],
-              [],
-              [
-                  'Que muestra la tabla' => [
-                      'caption' => 'Ejemplo de movimientos y disponibilidad en una vista de stock.',
-                      'columns' => ['Fecha', 'Producto', 'Tipo', 'Cantidad', 'Referencia', 'Acciones'],
-                      'rows' => [
-                          [
-                              '20/03/2026',
-                              'Placa 3/8',
-                              'Ingreso',
-                              '+50',
-                              'Proveedor Aceros',
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Exportar PDF', 'description' => '', 'icon' => 'fa fa-file-pdf-o', 'class' => 'btn btn-default btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                                  ['label' => 'Editar', 'description' => '', 'icon' => 'fa fa-edit', 'class' => 'btn btn-warning btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                              ]],
-                          ],
-                          [
-                              '19/03/2026',
-                              'Placa 3/8',
-                              'Egreso',
-                              '-12',
-                              'Remito R-104',
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Exportar PDF', 'description' => '', 'icon' => 'fa fa-file-pdf-o', 'class' => 'btn btn-default btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                                  ['label' => 'Eliminar', 'description' => '', 'icon' => 'fa fa-trash', 'class' => 'btn btn-enod-danger btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                              ]],
-                          ],
-                      ],
-                  ],
-              ]
-          ),
-          [
-              ['href' => route('ayuda-gestion-productos'), 'label' => 'Gestionar productos'],
-              ['href' => route('ayuda-gestion-proveedores'), 'label' => 'Gestionar proveedores'],
-              ['href' => route('ayuda-creacion-remito'), 'label' => 'Remitos'],
-              ['href' => route('ayuda-epp'), 'label' => 'Asignacion de EPP'],
-          ],
-          [
-              'GIF de consulta, ajuste y movimiento de stock.',
-              'Captura del historial o stock total.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.stock', "", "");
   }
 
   public function asistencia()
@@ -2779,43 +2662,7 @@ public function __construct()
 
   public function qr()
   {
-      return $this->returnAyudaIntroView(
-          'QR y documentacion asociada',
-          [
-              'Esta seccion concentra las consultas por QR para acceder rapido a informacion y documentacion asociada a equipos o vehiculos.',
-              'La funcionalidad apunta a abrir fichas o documentos desde una referencia fisica sin pasar por busquedas manuales largas.',
-          ],
-          $this->functionalSections(
-              [
-                  'QR de internos de equipos y vehiculos.',
-                  'Documentacion vinculada o historica que se abre desde la referencia fisica.',
-                  'Datos utiles para trazabilidad rapida.',
-              ],
-              [
-                  'Escanear o consultar un QR disponible.',
-                  'Abrir la ficha o documentacion asociada.',
-                  'Usar la pantalla como acceso rapido a informacion tecnica o documental.',
-              ],
-              [
-                  'Se usa en terreno o en controles rapidos donde conviene resolver una consulta desde la referencia fisica del equipo o vehiculo.',
-              ],
-              'La consulta devuelve informacion util y acorta el tiempo de acceso a documentos o referencias asociadas.',
-              [],
-              [
-                  'Consultar QR: abre la ficha asociada a la referencia fisica escaneada o seleccionada.',
-                  'Abrir documentacion: da acceso rapido a archivos o antecedentes vinculados.',
-              ]
-          ),
-          [
-              ['href' => route('ayuda-gestion-interno-equipos'), 'label' => 'Gestionar internos de equipos'],
-              ['href' => route('ayuda-gestion-vehiculos'), 'label' => 'Gestionar vehiculos'],
-              ['href' => route('ayuda-visualizar-vehiculos'), 'label' => 'Visualizar vehiculos y documentacion complementaria'],
-          ],
-          [
-              'GIF de consulta QR sobre equipo o vehiculo.',
-              'Captura del documento o ficha que se abre desde el QR.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.qr', "", "");
   }
 
   public function multimediaGestion()
