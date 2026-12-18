@@ -10,21 +10,31 @@ class OptimizeInformesRiElementosView extends Migration
      *
      * La definición anterior unía dos subconsultas agrupadas sobre las tablas completas (posicion y
      * pasadas_junta), que MySQL armaba enteras en cada consulta aunque se pidiera un solo informe.
-     * Ahora pos_final y cantidad_pasadas se calculan por junta, así al filtrar por informe_id solo
-     * se leen las juntas de ese informe. La usa el PDF de RI ducto (max de cantidad_pasadas) y los
-     * procedimientos AnalisisSoldadurasDefectosSoldador y AnalisisSoldadurasDetalleDefectosSoldador.
+     * Ahora pos_final y cantidad_pasadas se calculan por junta, así solo se leen las juntas pedidas.
+     *
+     * ALGORITHM=MERGE es necesario: sin él MySQL no fusiona una vista con subconsultas en el SELECT y
+     * la arma completa cuando se la une por informe_id/junta_id, que es como la usan los procedimientos
+     * AnalisisSoldadurasDefectosSoldador y AnalisisSoldadurasDetalleDefectosSoldador.
+     *
+     * pos_final tiene que conservar la collation utf8mb4_0900_ai_ci con prioridad de literal, como
+     * antes: esos procedimientos la comparan contra columnas utf8mb4_unicode_ci y, si no, MySQL
+     * corta con "Illegal mix of collations". Para eso están el CAST(... AS SIGNED) sobre la
+     * subconsulta (sin él la columna pasa a tener prioridad de columna) y el _utf8mb4 del literal
+     * (para no depender de la conexión con la que se corra la migración). No quitarlos.
+     *
+     * También la usa el PDF de RI ducto (PdfInformesRiController, max de cantidad_pasadas).
      */
     public function up()
     {
         DB::unprepared("
-CREATE OR REPLACE VIEW informes_ri_elementos_view AS
+CREATE OR REPLACE ALGORITHM=MERGE VIEW informes_ri_elementos_view AS
 SELECT informes.id   AS informe_id,
        juntas.id     AS junta_id,
        juntas.codigo AS junta_codigo,
-       COALESCE((SELECT MAX(EXTRAERENTERO(posicion.codigo, '-', 'DER'))
-                   FROM posicion
-                  WHERE posicion.junta_id = juntas.id
-                    AND LOCATE('-', posicion.codigo) > 0), 'INDEFINIDO') AS pos_final,
+       COALESCE(CAST((SELECT MAX(EXTRAERENTERO(posicion.codigo, '-', 'DER'))
+                        FROM posicion
+                       WHERE posicion.junta_id = juntas.id
+                         AND LOCATE('-', posicion.codigo) > 0) AS SIGNED), _utf8mb4'INDEFINIDO') AS pos_final,
        (SELECT COUNT(0)
           FROM pasadas_junta
          WHERE pasadas_junta.junta_id = juntas.id) AS cantidad_pasadas
