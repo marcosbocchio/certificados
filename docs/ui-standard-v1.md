@@ -33,6 +33,7 @@ Decisiones tomadas en Reporte Partes (2026-12-17). Regla general: copiar el patr
 - Tabla: `table table-striped table-condensed` (o `table-hover`) dentro de `table-responsive`. Para columnas responsive con base fija, usar `min-width` por columna.
 - Seleccion multiple: patron de `abm-maestro/documentaciones/table-documentaciones.vue`. La casilla "todos" va sola en el `<th>` de la primera columna y cada fila lleva su casilla en esa columna. Sin contador ni casilla en el header del box. La accion sobre lo seleccionado queda deshabilitada si no hay seleccion.
 - Ayuda de cada reporte: vista en `resources/views/ayuda/reportes/`, siguiendo el formato de `costuras.blade.php`, con componentes demo interactivos `ayuda-demo-*` que replican la pantalla real. Se abre con `<enod-help-button>` en la vista del reporte, ruta en `routes/ayuda.php` y link en el indice `ayuda/reportes.blade.php`.
+- Redaccion, estructura y revision de las ayudas (reportes y demas): ver `docs/estandar-ayudas-enod.md`.
 
 ## Checklist rapido por pantalla
 1. Guardar/Actualizar/Confirmar usa `btn-enod`.
