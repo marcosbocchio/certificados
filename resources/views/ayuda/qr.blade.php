@@ -110,7 +110,7 @@
                 <li>Se genera y descarga el PDF en tu equipo. No se guarda nada en el sistema.</li>
                 <li>El código QR contiene la dirección de la página de documentación de ese equipo o vehículo, armada con el sitio desde el que exportás.</li>
             </ul>
-            <ayuda-callout tipo="importante" titulo="Tildá antes de exportar">
+            <ayuda-callout tipo="warning" titulo="Tildá antes de exportar">
                 Si no tildás ninguna fila, el PDF se descarga igual pero sin etiquetas. Verificá la selección antes de hacer clic en <strong>Exportar QR</strong>.
             </ayuda-callout>
         </div>
@@ -120,14 +120,14 @@
             <h2>Mensajes y errores frecuentes</h2>
             <h3>No hay datos para mostrar</h3>
             <ul>
-                <li><strong>Por qué pasa:</strong> en Interno equipos, la búsqueda no encontró internos activos con ese tipo o texto.</li>
+                <li><strong>Por qué pasa:</strong> en Interno equipos, la búsqueda no encontró internos activos con ese tipo o texto. En Vehiculos aparece si no hay vehículos cargados.</li>
                 <li><strong>Qué hacer:</strong> probá sin el tipo de equipamiento o con otro texto.</li>
             </ul>
 
-            <h3>No se encontró documentación para el equipo</h3>
+            <h3>No se encontró documentación para el equipo (en vehículos: «No se encontro documentacion para el vehiculo»)</h3>
             <ul>
                 <li><strong>Por qué pasa:</strong> el equipo o el vehículo no tiene documentos vinculados.</li>
-                <li><strong>Qué hacer:</strong> pedile a quien administra los maestros que los cargue.</li>
+                <li><strong>Qué hacer:</strong> pedile a quien administra el sistema que los cargue.</li>
             </ul>
         </div>
     </section>

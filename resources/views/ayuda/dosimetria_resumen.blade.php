@@ -95,7 +95,7 @@
 
             <h3>3. Exportar a PDF</h3>
             <ul>
-                <li>Tildá los operadores que querés incluir con la casilla de cada fila. La casilla de la cabecera tilda o destilda a todos.</li>
+                <li>Al cargarse la tabla, todos los operadores quedan incluidos para exportar. Con la casilla de cada fila elegís cuáles incluir. La casilla de la cabecera tilda o destilda a todos.</li>
                 <li>Si querés elegir qué meses salen, tildá <strong>Exportar resumen cliente</strong>. Entonces se habilitan las casillas que están junto al nombre de cada mes, y podés destildar los que no querés.</li>
                 <li>Hacé clic en <strong>Exportar PDF</strong>. El archivo se abre en una pestaña nueva del navegador.</li>
             </ul>

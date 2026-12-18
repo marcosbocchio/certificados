@@ -179,7 +179,7 @@
             <p>No. Esta pantalla no tiene esa opción.</p>
 
             <h3>¿Para qué sirve el botón Usuarios?</h3>
-            <p>Para dejar indicado qué usuarios están asociados al frente. Lo que cada persona ve después en las demás pantallas depende de esa asociación.</p>
+            <p>Para ver y modificar qué usuarios están asociados al frente.</p>
 
             <h3>¿Puede haber más de un Centro de Distribución?</h3>
             <p>No. Cuando ya hay uno cargado, la casilla queda desactivada en los demás frentes.</p>

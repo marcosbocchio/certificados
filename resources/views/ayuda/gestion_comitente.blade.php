@@ -84,7 +84,7 @@
             <ul>
                 <li>Hacé clic en <strong>Nuevo</strong>. Se abre la ventana <strong>Crear</strong>.</li>
                 <li><strong>Nombre *:</strong> obligatorio, hasta 15 caracteres. Es el nombre corto que vas a ver al elegir el comitente en la OT y el que sale en los PDF.</li>
-                <li><strong>Razon Social*:</strong> el campo lleva asterisco, pero el sistema solo exige el nombre. Conviene completarlo igual.</li>
+                <li><strong>Razón Social*:</strong> el campo lleva asterisco, pero el sistema solo exige el nombre. Conviene completarlo igual.</li>
                 <li><strong>Logo:</strong> opcional. Elegí un archivo de imagen en formato JPG, PNG o BMP, de hasta 150 KB. Mientras se sube se ve una barra de avance y, al terminar, una vista previa del logo.</li>
                 <li>Hacé clic en <strong>Guardar</strong>. La ventana se cierra, la lista se actualiza y aparece el aviso «Contratista creado con éxito». Para salir sin guardar, usá <strong>Cancelar</strong>.</li>
             </ul>
@@ -123,8 +123,7 @@
                     <a href="{{ route('ayuda-crear-ot') }}">Ver cómo se crea una OT</a>.
                 </li>
                 <li>En los PDF de la OT, de los partes, de los certificados y de los informes figura <strong>COMITENTE:</strong> con el nombre elegido. En general, el logo sale solo si en la OT se tildó <strong>Mostrar logo</strong> y el comitente tiene uno cargado.</li>
-                <li>No tiene relación con el control de asistencia: en esa pantalla las empresas se eligen entre los clientes.</li>
-            </ul>
+                            </ul>
         </div>
     </section>
 
