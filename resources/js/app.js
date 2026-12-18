@@ -330,7 +330,6 @@ Vue.component('ayuda-demo-tabla-reporte-certificados', require('./components/ayu
 /* Ayuda - Indice y Bloque 1 (OT y Parte diario) */
 Vue.component('ayuda-indice',                     require('./components/ayuda/ayuda-indice.vue').default);
 Vue.component('ayuda-demo-wizard-pasos',          require('./components/ayuda/ayuda-demo-wizard-pasos.vue').default);
-Vue.component('ayuda-demo-form-ot',               require('./components/ayuda/ayuda-demo-form-ot.vue').default);
 Vue.component('ayuda-demo-filtros-ot',            require('./components/ayuda/ayuda-demo-filtros-ot.vue').default);
 Vue.component('ayuda-demo-tabla-ots',             require('./components/ayuda/ayuda-demo-tabla-ots.vue').default);
 Vue.component('ayuda-demo-form-parte',            require('./components/ayuda/ayuda-demo-form-parte.vue').default);

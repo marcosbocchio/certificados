@@ -488,51 +488,9 @@ public function __construct()
 
   }
 
-  public function crearOt(){
-
-    return $this->returnAyudaView('ayuda.crear_ot', 'Ayuda', '', [
-        'functionalSummaryTitle' => 'Resumen funcional',
-        'functionalSummarySections' => $this->legacyFunctionalSummary(
-            [],
-            [
-                'Proyecto, FST, numero de OT, fecha, obra u OC, fecha estimada y hora.',
-                'Cliente, comitente, contactos, responsable OT y lugar de ensayo.',
-                'Servicios con normas, productos con medida, EPP, riesgos y observaciones.',
-            ],
-            [
-                'Crear una OT nueva.',
-                'Cargar cabecera, servicios, productos y contexto operativo del trabajo.',
-                'Dejar lista la base para asignaciones, informes, partes, certificados y remitos.',
-            ],
-            [
-                'Guardar: crea la OT.',
-                'Agregar servicio: suma una fila de servicio con norma de ensayo y evaluacion.',
-                'Agregar producto: suma una fila de producto y medida.',
-            ],
-            [
-                'Se completa primero la cabecera y despues se cargan servicios, productos y contexto operativo para dejar preparada la OT.',
-            ],
-            [
-                'Depende de clientes, comitentes, servicios, productos, medidas y usuarios previamente cargados.',
-            ],
-            [
-                'Que cliente, comitente, responsable y servicios reflejen el trabajo real.',
-            ],
-            'La orden de trabajo queda creada y lista para iniciar el resto del circuito operativo.',
-            [],
-            [
-                'Tablero ENOD > Ordenes de trabajo > Nuevo.',
-            ],
-            [
-                'Numero de OT, fecha, cliente/comitente y al menos un servicio o producto segun el alcance del trabajo.',
-            ],
-            [
-                'No deja guardar si faltan datos centrales de cabecera o si la configuracion base de maestros no permite completar el formulario.',
-                'Algunas acciones posteriores de asignacion o informes no aparecen hasta que la OT esta creada correctamente.',
-            ]
-        )
-    ]);
-
+  public function crearOt()
+  {
+      return $this->returnAyudaView('ayuda.crear_ot', "", "");
   }
 
   public function asignarOperadores(){
@@ -2146,75 +2104,7 @@ public function __construct()
 
   public function visualizarParteDiario()
   {
-      return $this->returnAyudaView('ayuda.visualizar_parte_diario', 'Ayuda', '', [
-          'functionalSummaryTitle' => 'Resumen funcional',
-          'functionalSummarySections' => $this->legacyFunctionalSummary(
-              [
-                  'Muestra numero, fecha, tipo de servicio, usuario alta y estado de firma de cada parte de la OT.',
-              ],
-              [],
-              [
-                  'Consultar partes ya registrados para una OT.',
-                  'Abrir el PDF correcto y editar el parte cuando el estado y permiso lo permiten.',
-                  'Firmar el parte o revisar sus adjuntos cuando el circuito documental lo habilita.',
-              ],
-              [
-                  'Nuevo: crea un parte diario o parte manual desde la cabecera del modulo.',
-                  'PDF: abre el parte diario.',
-                  'PDF original: consulta la salida original del parte.',
-                  'Editar: permite corregir el registro cuando sigue habilitado.',
-                  'Escaneados: abre adjuntos o documentacion complementaria.',
-                  'Firmar: confirma documentalmente el parte.',
-              ],
-              [
-                  'Se usa para revisar si una jornada ya quedo consolidada y si esta disponible para certificados o reportes.',
-              ],
-              [
-                  'Depende de partes diarios previamente cargados en la OT.',
-              ],
-              [],
-              'La OT queda con consulta clara de jornadas consolidadas y listas para cierre documental.',
-              [
-                  'Que muestra la tabla' => [
-                      'caption' => 'Ejemplo del listado de partes diarios de una OT.',
-                      'columns' => ['Numero', 'Fecha', 'Tipo de servicio', 'Usuario alta', 'Firma', 'Acciones'],
-                      'rows' => [
-                          [
-                              'PD-00124',
-                              '18/03/2026',
-                              'END',
-                              'sgquinteros',
-                              ['type' => 'badge', 'text' => 'Pendiente', 'class' => 'ayuda_demo_badge--warning'],
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Editar', 'style' => 'warning', 'icon' => 'fa fa-edit'],
-                                  ['label' => 'PDF', 'style' => 'default', 'icon' => 'fa fa-file-pdf-o'],
-                                  ['label' => 'Adjuntos', 'style' => 'default', 'icon' => 'fa fa-cloud-upload'],
-                                  ['label' => 'Firmar', 'style' => 'default', 'icon' => 'glyphicon glyphicon-pencil'],
-                              ]],
-                          ],
-                          [
-                              'PD-00125',
-                              '19/03/2026',
-                              'PM',
-                              'sgquinteros',
-                              ['type' => 'badge', 'text' => 'Firmado', 'class' => 'ayuda_demo_badge--success'],
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'PDF', 'style' => 'default', 'icon' => 'fa fa-file-pdf-o'],
-                                  ['label' => 'Final', 'style' => 'default', 'icon' => 'fa fa-file-pdf-o'],
-                              ]],
-                          ],
-                      ],
-                  ],
-              ],
-              [
-                  'OT > Partes > Listado.',
-              ],
-              [],
-              [
-                  'Editar o firmar puede quedar bloqueado cuando el parte ya esta firmado o cuando el perfil no tiene permiso de modificacion.',
-              ]
-          )
-      ]);
+      return $this->returnAyudaView('ayuda.visualizar_parte_diario', "", "");
   }
 
   public function crearCertificados()
@@ -2290,73 +2180,7 @@ public function __construct()
 
   public function visualizarCertificados()
   {
-      return $this->returnAyudaView('ayuda.visualizar_certificados', 'Ayuda', '', [
-          'functionalSummaryTitle' => 'Resumen funcional',
-          'functionalSummarySections' => $this->legacyFunctionalSummary(
-              [
-                  'Muestra numero, fecha y estado de firma de los certificados generados para la OT.',
-              ],
-              [],
-              [
-                  'Consultar certificados emitidos para una OT.',
-                  'Abrir el PDF correcto y revisar si un certificado ya fue emitido o todavia requiere ajuste.',
-                  'Firmar, revisar adjuntos o exportar salidas complementarias cuando el circuito lo permite.',
-              ],
-              [
-                  'Nuevo: inicia un certificado nuevo desde la OT.',
-                  'Editar: reabre el certificado cuando el circuito lo permite.',
-                  'PDF original: consulta la salida original.',
-                  'PDF final: abre la salida final del certificado.',
-                  'Escaneados: abre adjuntos o documentacion escaneada.',
-                  'Excel: exporta una salida complementaria.',
-                  'Firmar: confirma el certificado cuando corresponde.',
-              ],
-              [
-                  'Se usa para ubicar rapidamente la salida final de una OT y verificar si un conjunto de partes ya fue certificado.',
-              ],
-              [
-                  'Depende de certificados previamente generados a partir de partes diarios.',
-              ],
-              [],
-              'La OT queda con un punto final de consulta documental sobre certificados emitidos.',
-              [
-                  'Que muestra la tabla' => [
-                      'caption' => 'Ejemplo del listado de certificados emitidos para una OT.',
-                      'columns' => ['Numero', 'Fecha', 'Firma', 'Acciones'],
-                      'rows' => [
-                          [
-                              'C-00087',
-                              '18/03/2026',
-                              ['type' => 'badge', 'text' => 'Pendiente', 'class' => 'ayuda_demo_badge--warning'],
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Editar', 'style' => 'warning', 'icon' => 'fa fa-edit'],
-                                  ['label' => 'Original', 'style' => 'default', 'icon' => 'fa fa-file-pdf-o'],
-                                  ['label' => 'Final', 'style' => 'default', 'icon' => 'fa fa-file-pdf-o'],
-                                  ['label' => 'Firmar', 'style' => 'default', 'icon' => 'glyphicon glyphicon-pencil'],
-                              ]],
-                          ],
-                          [
-                              'C-00088',
-                              '19/03/2026',
-                              ['type' => 'badge', 'text' => 'Firmado', 'class' => 'ayuda_demo_badge--success'],
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Final', 'style' => 'default', 'icon' => 'fa fa-file-pdf-o'],
-                                  ['label' => 'Adjuntos', 'style' => 'default', 'icon' => 'fa fa-cloud-upload'],
-                                  ['label' => 'Excel', 'style' => 'default', 'icon' => 'fa fa-file-excel-o'],
-                              ]],
-                          ],
-                      ],
-                  ],
-              ],
-              [
-                  'OT > Certificados > Listado.',
-              ],
-              [],
-              [
-                  'Editar o firmar puede quedar bloqueado segun el estado documental del certificado y los permisos del usuario.',
-              ]
-          )
-      ]);
+      return $this->returnAyudaView('ayuda.visualizar_certificados', "", "");
   }
 
   public function perfil()

@@ -646,6 +646,14 @@ Esta lista no es una orden de corregirlas; sirve para comprobar que el estándar
 
 ## 11. Decisiones pendientes (para la persona responsable)
 
+### 11.0 Decisiones ya tomadas por el usuario el 2026-12-18
+
+- **Formato A confirmado** como base para las ayudas nuevas y para las que se corrigen (sección 3.2). Las ayudas que no se tocan no se migran. Responde al punto 1 de la lista de abajo.
+- **Las 13 ayudas en NO PUBLICAR se reescriben ya** (no quedan a la espera): `gestionPermisos`, `crearOt`, `visualizarParteDiario`, `visualizarCertificados`, `gestionComitente`, `gestionContratistas`, `gestionFrentes`, `gestionStock`, `qr`, `dosimetriaOperador`, `dosimetriaRx`, `dosimetriaEstados` y `dosimetriaResumen`. Responde al punto 8 de la lista de abajo.
+- **El glosario [VALIDAR] (sección 5.4) lo confirma el usuario más adelante.** Mientras tanto las ayudas no inventan definiciones para esos términos: los usan sin definir solo si son imprescindibles, o explican lo que el código confirma. Responde al punto 7 de la lista de abajo.
+
+### 11.1 Decisiones todavía abiertas
+
 Este estándar propone una opción para cada punto, pero ninguno se implementa sin una decisión.
 
 1. **Confirmar el formato A** como base para ayudas nuevas y corregidas (sección 3.2) y la regla de no migrar las que no se toquen.
