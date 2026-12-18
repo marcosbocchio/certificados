@@ -76,7 +76,7 @@ Pregunta guía (recomendada, no obligatoria): cerrar la bajada del hero con la p
 ### 2.3 Reglas de armado
 
 - Una ayuda por pantalla. Si una misma ayuda cubre varias pantallas (normas ×3, asistencia ×6; REL 8 punto 17), la página dice **al principio** cuáles son y qué diferencia hay entre ellas.
-- El título de la página (h1) es el nombre de la pantalla **como figura en el menú lateral** (`resources/views/layouts/enod/partials/sidebar-menu.blade.php`; por ejemplo `:295` "Certificados"), no un nombre inventado.
+- El título de la página (h1) es el nombre de la pantalla **como figura en el menú lateral** (`resources/views/layouts/enod/partials/sidebar-menu.blade.php`; por ejemplo `:295` "Certificados"), no un nombre inventado. Excepción que ya existe: las ayudas de reportes titulan "Reporte de …" (`certificados.blade.php:8` dice "Reporte de Certificados" y el menú dice "Certificados"); en reportes se conserva ese prefijo.
 - Los textos de ayuda no prometen funciones futuras ni dejan marcadores como "Captura pendiente" o "Imagen a agregar" (hoy invisibles por `show_visuals`, `intro_simple.blade.php:14`, y `estadisticas_soldaduras.blade.php:159,204`; REL 8 punto 26).
 - Cada sección debe poder entenderse sola: no usar "como vimos arriba".
 
@@ -205,11 +205,11 @@ Todo lo de esta tabla **ya existe**. Cada fila dice dónde está definido y dón
 
 - **Tildes y ñ siempre**, también en títulos y en `<h2>`. "¿Para qué sirve?", "Cómo entrar", "Artículos relacionados", "Contraseña", "Configuración". El controlador y las ayudas B, D y A casi no las tienen hoy (REL 6.3 punto 1); es parte de corregir cada ayuda.
 - Signos de apertura en preguntas y exclamaciones (¿ … ?).
-- Nombres de botones, campos, columnas y pestañas **tal como se ven en la pantalla**, en `<strong>` (`certificados.blade.php:73-77`). Si el botón tiene solo un ícono, decir cómo se ve y qué texto aparece al pasar el mouse (el botón de facturación se ve como un ícono de documento y al pasar el mouse dice "Gestionar facturación", `reporte-certificados.vue:115-117`; la ayuda actual lo llama "botón Gestionar facturación", `certificados.blade.php:114-115`).
+- Nombres de botones, campos, columnas y pestañas **tal como se ven en la pantalla**, en `<strong>` (`certificados.blade.php:73-77`). Si el botón tiene solo un ícono, decir cómo se ve y qué texto aparece al pasar el mouse (el botón de facturación se ve como un ícono de documento y al pasar el mouse dice "Gestionar facturación", `reportes/reporte-certificados.vue:115-117`; la ayuda actual lo llama "botón Gestionar facturación", `certificados.blade.php:114-115`).
 - Camino de menú con el signo `>` y los nombres exactos del menú: "Reportes > Certificados". Verificar contra `sidebar-menu.blade.php` (error conocido: "Configuración > Roles", cuando es "Maestros > Roles", `sidebar-menu.blade.php:132-134`; AUD 8.1).
 - Palabras: *clic* (no "click"), *enlace* (no "link"), *casilla* (no "checkbox"), *lista desplegable* (no "dropdown"), *ventana* (no "modal"), *número de* o *N°* (no "nro").
 - Fechas como en pantalla (dd/mm/aaaa). Valores de ejemplo en `<em>` (`certificados.blade.php:121`, "00001-00012345").
-- Si la pantalla real tiene una errata (por ejemplo "Certicado", `reporte-certificados.vue:98`), la ayuda **no la copia**: escribe bien la palabra y la errata se anota como defecto de la pantalla (AUD 9, Sistemas punto 10).
+- Si la pantalla real tiene una errata (por ejemplo "Certicado", `resources/js/components/reportes/reporte-certificados.vue:98`), la ayuda **no la copia**: escribe bien la palabra y la errata se anota como defecto de la pantalla (AUD 9, Sistemas punto 10).
 
 ### 5.3 Siglas y términos del negocio
 
@@ -295,7 +295,7 @@ La ayuda explica **qué ve cada perfil de usuario**, en palabras de la persona, 
 | Situación | Texto a usar |
 |---|---|
 | La opción de menú no aparece | "Si no ves Reportes > Certificados en el menú, tu usuario no tiene habilitado este reporte. Pedile a quien administra los accesos que lo revise." (en lugar de `certificados.blade.php:60-63`, que nombra `R_certificados_partes`) |
-| Solo algunos usuarios pueden modificar | "Quienes pueden modificar certificados ven el botón de facturación. El resto ve el estado como texto." (hecho verificado en `reporte-certificados.vue:24` y `:27`) |
+| Solo algunos usuarios pueden modificar | "Quienes pueden modificar certificados ven el botón de facturación. El resto ve el estado como texto." (hecho verificado en `resources/js/components/reportes/reporte-certificados.vue:115` y `:294`) |
 | El perfil Cliente ve otra cosa | Una bajada y una frase propias para Cliente, con `@if($user->hasRole('Cliente'))` (`partes.blade.php:9-22`, `:90-92`; `costuras.blade.php:9-28`). El reporte de Certificados todavía no la tiene (AUD 4 y 7) |
 | Un botón aparece gris | Una sección "Si no ves una opción" que diga que gris significa "tu usuario puede ver pero no modificar" (AUD 5.6) |
 | La pantalla muestra solo datos propios | Decirlo: "Solo ves las OT donde figurás como operador o ayudante" (hecho comprobado en `guia-no-veo.js:21`, `:33`) |
@@ -330,7 +330,7 @@ Esta es una **regla a cumplir al corregir ayudas**; no se implementa en esta eta
 
 ### 7.2 La demo replica la pantalla real
 
-- Mismos **nombres** de columnas, campos y botones, en el mismo **orden**, y la misma apariencia (por ejemplo `table table-striped table-condensed`, `ui-standard-v1.md:33`). Modelo: `ayuda-demo-tabla-reporte-certificados.vue:9-37` frente a la pantalla `reporte-certificados.vue:92-125` (mismas columnas Fecha, Certificado, Cliente, Obra, Ot, Fst, Facturado, mismo botón con ícono `fa-file-text-o`, mismo título al pasar el mouse).
+- Mismos **nombres** de columnas, campos y botones, en el mismo **orden**, y la misma apariencia (por ejemplo `table table-striped table-condensed`, `ui-standard-v1.md:33`). Modelo: `ayuda-demo-tabla-reporte-certificados.vue:9-37` frente a la pantalla `reportes/reporte-certificados.vue:92-125` (mismas columnas Fecha, Certificado, Cliente, Obra, Ot, Fst, Facturado, mismo botón con ícono `fa-file-text-o`, mismo título al pasar el mouse).
 - **Solo botones y columnas que existen.** No se dibujan Buscar, Nuevo, Eliminar, Cancelar, Clonar o Importar si la pantalla no los tiene (AUD 6 "Botones decorativos"; AUD 7 "Demos que no coinciden").
 - Si la pantalla cambia, **la demo se corrige en el mismo cambio**. Una demo desactualizada se trata como un error de exactitud (criterio 1).
 - Una demo no copia las erratas de la pantalla (sección 5.2).
