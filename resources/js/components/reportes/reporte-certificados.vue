@@ -111,7 +111,7 @@
                                       <td style="text-align:center"> {{ item.obra}}</td>
                                       <td style="text-align:center"> {{ item.ot}}</td>
                                       <td style="text-align:center"> {{ item.fst}}</td>
-                                      <td style="text-align:center">
+                                      <td style="text-align:center" :class="claseFacturado(item)">
                                         <button v-if="item.firmado && puedeEditar" @click="abrirFacturacion(item)" class="btn btn-default btn-sm" :title="'Gestionar facturación (' + item.facturado + ')'">
                                             <span class="fa fa-file-text-o"></span>
                                         </button>
@@ -397,6 +397,11 @@ methods :{
         } catch (error) {
             console.error(error);
         }
+    },
+
+    claseFacturado(item) {
+        if (!item.firmado) return '';
+        return { 'Total': 'success', 'Parcial': 'warning', 'No': 'danger' }[item.facturado] || '';
     },
 
     valorFacturado(item) {

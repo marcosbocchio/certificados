@@ -26,7 +26,7 @@
                             <td style="text-align:center">{{ row.obra }}</td>
                             <td style="text-align:center">{{ row.ot }}</td>
                             <td style="text-align:center">{{ row.fst }}</td>
-                            <td style="text-align:center">
+                            <td style="text-align:center" :class="claseFacturado(row)">
                                 <button v-if="row.firmado" class="btn btn-default btn-sm" :title="'Gestionar facturación (' + row.facturado + ')'" @click="abrir(row)">
                                     <span class="fa fa-file-text-o"></span>
                                 </button>
@@ -103,6 +103,10 @@ export default {
         };
     },
     methods: {
+        claseFacturado(row) {
+            if (!row.firmado) return '';
+            return { 'Total': 'success', 'Parcial': 'warning', 'No': 'danger' }[row.facturado] || '';
+        },
         abrir(row) {
             this.fila = row;
             this.estado = row.facturado;

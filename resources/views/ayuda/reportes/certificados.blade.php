@@ -96,6 +96,11 @@
                     (el estado y los numeros de factura se consultan en la ventana que abre). Los certificados sin firmar muestran
                     un guion porque todavia no estan cerrados.
                 </li>
+                <li>
+                    <strong>Colores de la celda Facturado:</strong> <strong>verde</strong> si esta facturado al 100% (Total),
+                    <strong>amarillo</strong> si esta facturado en forma parcial y <strong>rojo</strong> si todavia no se facturo.
+                    Cambia solo cuando guardas o borras una factura.
+                </li>
             </ul>
 
             <ayuda-demo-tabla-reporte-certificados></ayuda-demo-tabla-reporte-certificados>
