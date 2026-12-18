@@ -2435,165 +2435,22 @@ public function __construct()
 
   public function dosimetriaOperador()
   {
-      return $this->returnAyudaIntroView(
-          'Dosimetria de operador',
-          [
-              'Esta seccion administra la informacion dosimetrica asociada a cada operador.',
-              'La pantalla permite consultar historial, cargar o actualizar datos y sostener seguimiento individual dentro del circuito de dosimetria.',
-          ],
-          $this->functionalSections(
-              [
-                  'Registro dosimetrico por operador.',
-                  'Valores, estados o referencias asociadas al seguimiento individual.',
-                  'Base para historial y resumenes posteriores.',
-              ],
-              [
-                  'Consultar registros por operador.',
-                  'Cargar o actualizar informacion dosimetrica.',
-                  'Revisar el historial individual antes de consolidar reportes.',
-              ],
-              [
-                  'Se usa cuando hace falta cargar o corregir informacion de un operador puntual.',
-                  'Tambien sirve para revisar antecedentes sin pasar por el resumen general.',
-              ],
-              'El operador queda trazado con un historial consultable dentro del modulo de dosimetria.',
-              [],
-              [
-                  'Nuevo o cargar: registra informacion dosimetrica del operador cuando la pantalla lo permite.',
-                  'Editar: actualiza datos ya cargados.',
-                  'Buscar y filtrar: localiza rapidamente un operador o periodo.',
-              ]
-          ),
-          [
-              ['href' => route('ayuda-dosimetria-resumen'), 'label' => 'Resumen de dosimetria'],
-              ['href' => route('ayuda-historial-operadores'), 'label' => 'Historial de operadores'],
-              ['href' => route('ayuda-reportes'), 'label' => 'Reportes'],
-          ],
-          [
-              'GIF de carga o actualizacion por operador.',
-              'Captura del listado y filtros principales.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.dosimetria_operador', 'Ayuda', '');
   }
 
   public function dosimetriaRx()
   {
-      return $this->returnAyudaIntroView(
-          'Dosimetria RX',
-          [
-              'Esta seccion cubre la parte del seguimiento dosimetrico vinculada al circuito RX.',
-              'El modulo se usa para consultar datos, registrar resultados y cruzarlos con estados o resumenes del mismo circuito.',
-          ],
-          $this->functionalSections(
-              [
-                  'Resultados o datos RX asociados al circuito dosimetrico.',
-                  'Referencias por periodo, estado o criterio disponible.',
-                  'Informacion reutilizable en resumenes e historicos.',
-              ],
-              [
-                  'Consultar informacion RX cargada.',
-                  'Registrar o actualizar datos del periodo.',
-                  'Cruzar informacion con estados y resumenes relacionados.',
-              ],
-              [
-                  'Se usa durante la carga periodica o cuando hace falta revisar una situacion puntual del circuito RX.',
-                  'El listado y los filtros sirven para validar seguimiento, demoras o inconsistencias antes de reportar.',
-              ],
-              'La informacion RX queda integrada al resto del circuito dosimetrico y disponible para consulta.',
-              [],
-              [
-                  'Nuevo o cargar: registra informacion RX del periodo si la pantalla lo permite.',
-                  'Editar: corrige datos ya cargados.',
-                  'Buscar y filtrar: localiza resultados por criterio disponible.',
-              ]
-          ),
-          [
-              ['href' => route('ayuda-dosimetria-estados'), 'label' => 'Estados de film'],
-              ['href' => route('ayuda-dosimetria-resumen'), 'label' => 'Resumen de dosimetria'],
-              ['href' => route('ayuda-historial-operadores'), 'label' => 'Historial de operadores'],
-          ],
-          [
-              'GIF de carga o consulta RX.',
-              'Captura de filtros y resultados.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.dosimetria_rx', 'Ayuda', '');
   }
 
   public function dosimetriaEstados()
   {
-      return $this->returnAyudaIntroView(
-          'Estados de film',
-          [
-              'Esta seccion administra los estados que se usan para clasificar situaciones dentro del circuito de dosimetria.',
-              'Funciona como maestro de apoyo para que los registros y resumenes trabajen con estados consistentes.',
-          ],
-          $this->functionalSections(
-              [
-                  'Listado de estados disponibles para clasificar registros.',
-                  'Referencias comunes para resumenes y consultas.',
-                  'Base de apoyo para modulos de dosimetria.',
-              ],
-              [
-                  'Consultar estados existentes.',
-                  'Usar el maestro como referencia para interpretar listados y resumenes.',
-              ],
-              [
-                  'Se revisa este modulo cuando hace falta entender que significa un estado o mantener criterio comun en el circuito.',
-              ],
-              'Los estados quedan normalizados y reutilizables dentro del circuito dosimetrico.',
-              [],
-              [
-                  'Consultar listado: permite revisar estados disponibles dentro del circuito.',
-              ]
-          ),
-          [
-              ['href' => route('ayuda-dosimetria-rx'), 'label' => 'Dosimetria RX'],
-              ['href' => route('ayuda-dosimetria-resumen'), 'label' => 'Resumen de dosimetria'],
-          ],
-          [
-              'Captura del maestro de estados.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.dosimetria_estados', 'Ayuda', '');
   }
 
   public function dosimetriaResumen()
   {
-      return $this->returnAyudaIntroView(
-          'Resumen de dosimetria',
-          [
-              'Esta seccion consolida la informacion ya cargada para leer el estado general del modulo de dosimetria sin entrar registro por registro.',
-              'Es una pantalla de consulta y seguimiento: su valor esta en filtros, contexto y lectura operativa del resumen.',
-          ],
-          $this->functionalSections(
-              [
-                  'Situacion consolidada del modulo por operador, periodo o criterio disponible.',
-                  'Datos resumidos para control interno.',
-                  'Base para profundizar luego en historicos puntuales.',
-              ],
-              [
-                  'Consultar el estado general del circuito.',
-                  'Filtrar y revisar resumenes segun el criterio disponible.',
-                  'Usar la pantalla como punto de partida antes de entrar a un historial individual.',
-              ],
-              [
-                  'Se usa para cierres periodicos, controles internos y consultas que no requieren abrir cada registro individual.',
-              ],
-              'El usuario obtiene una lectura consolidada del estado dosimetrico y puede profundizar despues en historicos o registros puntuales.',
-              [],
-              [
-                  'Buscar y filtrar: permite consolidar la lectura del resumen por operador, periodo o criterio disponible.',
-                  'Ver detalle: sirve como paso previo para entrar a historiales o registros puntuales.',
-              ]
-          ),
-          [
-              ['href' => route('ayuda-dosimetria-operador'), 'label' => 'Dosimetria de operador'],
-              ['href' => route('ayuda-dosimetria-rx'), 'label' => 'Dosimetria RX'],
-              ['href' => route('ayuda-reportes'), 'label' => 'Reportes'],
-          ],
-          [
-              'GIF de uso de filtros y lectura del resumen.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.dosimetria_resumen', 'Ayuda', '');
   }
 
   public function historialOperadores()
