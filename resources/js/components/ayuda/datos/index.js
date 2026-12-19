@@ -2,7 +2,6 @@
  * Cada entidad expone { hero, acciones, dependencias, bloques, botones, errores, calculos, edicion, impacto, relacionados, demo, ir_a, variantes? }
  */
 
-import ot from './ot.js';
 import asignaciones from './asignaciones.js';
 import visualizarOt from './visualizar-ot.js';
 import visualizarDocOperadores from './visualizar-doc-operadores.js';
@@ -16,7 +15,6 @@ import guiaAccesoUsuario from './guia-acceso-usuario.js';
 import guiaNoVeo from './guia-no-veo.js';
 
 export default {
-    ot,
     asignaciones,
     'visualizar-ot': visualizarOt,
     'visualizar-doc-operadores': visualizarDocOperadores,

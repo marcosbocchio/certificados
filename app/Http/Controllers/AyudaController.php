@@ -488,51 +488,9 @@ public function __construct()
 
   }
 
-  public function crearOt(){
-
-    return $this->returnAyudaView('ayuda.crear_ot', 'Ayuda', '', [
-        'functionalSummaryTitle' => 'Resumen funcional',
-        'functionalSummarySections' => $this->legacyFunctionalSummary(
-            [],
-            [
-                'Proyecto, FST, numero de OT, fecha, obra u OC, fecha estimada y hora.',
-                'Cliente, comitente, contactos, responsable OT y lugar de ensayo.',
-                'Servicios con normas, productos con medida, EPP, riesgos y observaciones.',
-            ],
-            [
-                'Crear una OT nueva.',
-                'Cargar cabecera, servicios, productos y contexto operativo del trabajo.',
-                'Dejar lista la base para asignaciones, informes, partes, certificados y remitos.',
-            ],
-            [
-                'Guardar: crea la OT.',
-                'Agregar servicio: suma una fila de servicio con norma de ensayo y evaluacion.',
-                'Agregar producto: suma una fila de producto y medida.',
-            ],
-            [
-                'Se completa primero la cabecera y despues se cargan servicios, productos y contexto operativo para dejar preparada la OT.',
-            ],
-            [
-                'Depende de clientes, comitentes, servicios, productos, medidas y usuarios previamente cargados.',
-            ],
-            [
-                'Que cliente, comitente, responsable y servicios reflejen el trabajo real.',
-            ],
-            'La orden de trabajo queda creada y lista para iniciar el resto del circuito operativo.',
-            [],
-            [
-                'Tablero ENOD > Ordenes de trabajo > Nuevo.',
-            ],
-            [
-                'Numero de OT, fecha, cliente/comitente y al menos un servicio o producto segun el alcance del trabajo.',
-            ],
-            [
-                'No deja guardar si faltan datos centrales de cabecera o si la configuracion base de maestros no permite completar el formulario.',
-                'Algunas acciones posteriores de asignacion o informes no aparecen hasta que la OT esta creada correctamente.',
-            ]
-        )
-    ]);
-
+  public function crearOt()
+  {
+      return $this->returnAyudaView('ayuda.crear_ot', "", "");
   }
 
   public function asignarOperadores(){
@@ -1349,80 +1307,7 @@ public function __construct()
 
   public function gestionComitente()
   {
-      return $this->returnAyudaIntroView(
-          'Gestionar comitentes',
-          [
-              'Esta seccion administra los comitentes que se usan cuando la entidad contratante debe diferenciarse del cliente en OT, partes y certificados.',
-              'Funciona como maestro simple: muestra un listado con busqueda y permite altas, ediciones y bajas desde el mismo circuito ABM.',
-          ],
-          $this->functionalSections(
-              [
-                  'Codigo y descripcion visible del comitente dentro del listado.',
-                  'Referencia administrativa que despues puede aparecer en cabeceras o filtros documentales.',
-                  'Entidad separada del cliente cuando ambos roles no coinciden.',
-              ],
-              [
-                  'Consultar el listado de comitentes existentes y buscarlos por codigo o descripcion.',
-                  'Crear nuevos registros para que queden disponibles en futuras OT o certificados.',
-                  'Editar codigo o descripcion visible cuando la referencia cambia.',
-                  'Eliminar comitentes cuando ya no deben seguir activos y el circuito lo permite.',
-              ],
-              [
-                  'Antes de crear uno nuevo se revisa el listado para no duplicar referencias equivalentes.',
-                  'Cuando una OT o un certificado necesita distinguir cliente y comitente, la referencia debe quedar cargada aqui.',
-                  'Si cambia el nombre visible o el codigo, se corrige desde Editar para que los documentos siguientes tomen el dato correcto.',
-              ],
-              'El comitente queda disponible como referencia estable en OT, certificados y documentos relacionados, sin mezclarlo con el cliente cuando ambos roles son distintos.',
-              [
-                  'Que el comitente no este duplicado bajo otra razon social o nombre equivalente.',
-              ],
-              [
-                  'Nuevo: abre el modal para cargar codigo y descripcion del comitente.',
-                  'Editar: corrige codigo o descripcion visible del comitente.',
-                  'Eliminar: quita un comitente si no debe seguir disponible.',
-                  'Buscar: ayuda a localizar rapidamente un registro existente.',
-              ],
-              [
-                  'Se usa como dato complementario de cliente cuando el circuito documental necesita diferenciarlos.',
-                  'OT y certificados consumen este maestro una vez que el comitente esta dado de alta.',
-              ],
-              [
-                  'Que muestra la tabla' => [
-                      'caption' => 'Ejemplo del listado de comitentes.',
-                      'columns' => ['Codigo', 'Descripcion', 'Acciones'],
-                      'rows' => [
-                          [
-                              'COM-01',
-                              'Operadora principal',
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Editar', 'description' => '', 'icon' => 'fa fa-edit', 'class' => 'btn btn-warning btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                                  ['label' => 'Eliminar', 'description' => '', 'icon' => 'fa fa-trash', 'class' => 'btn btn-enod-danger btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                              ]],
-                          ],
-                          [
-                              'COM-07',
-                              'Inspeccion externa',
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Editar', 'description' => '', 'icon' => 'fa fa-edit', 'class' => 'btn btn-warning btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                              ]],
-                          ],
-                      ],
-                  ],
-              ]
-          ),
-          [
-              ['href' => route('ayuda-gestion-cliente'), 'label' => 'Gestionar clientes'],
-              ['href' => route('ayuda-crear-ot'), 'label' => 'Como crear una OT'],
-              ['href' => route('ayuda-crear-certificados'), 'label' => 'Creacion de certificados'],
-          ],
-          [
-              'Captura del listado de comitentes.',
-              'GIF de alta o edicion de comitente.',
-          ],
-          [
-              'audience' => 'Operacion comercial y documentacion',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.gestion_comitente', "", "");
   }
 
   public function gestionDocumentaciones()
@@ -2146,75 +2031,7 @@ public function __construct()
 
   public function visualizarParteDiario()
   {
-      return $this->returnAyudaView('ayuda.visualizar_parte_diario', 'Ayuda', '', [
-          'functionalSummaryTitle' => 'Resumen funcional',
-          'functionalSummarySections' => $this->legacyFunctionalSummary(
-              [
-                  'Muestra numero, fecha, tipo de servicio, usuario alta y estado de firma de cada parte de la OT.',
-              ],
-              [],
-              [
-                  'Consultar partes ya registrados para una OT.',
-                  'Abrir el PDF correcto y editar el parte cuando el estado y permiso lo permiten.',
-                  'Firmar el parte o revisar sus adjuntos cuando el circuito documental lo habilita.',
-              ],
-              [
-                  'Nuevo: crea un parte diario o parte manual desde la cabecera del modulo.',
-                  'PDF: abre el parte diario.',
-                  'PDF original: consulta la salida original del parte.',
-                  'Editar: permite corregir el registro cuando sigue habilitado.',
-                  'Escaneados: abre adjuntos o documentacion complementaria.',
-                  'Firmar: confirma documentalmente el parte.',
-              ],
-              [
-                  'Se usa para revisar si una jornada ya quedo consolidada y si esta disponible para certificados o reportes.',
-              ],
-              [
-                  'Depende de partes diarios previamente cargados en la OT.',
-              ],
-              [],
-              'La OT queda con consulta clara de jornadas consolidadas y listas para cierre documental.',
-              [
-                  'Que muestra la tabla' => [
-                      'caption' => 'Ejemplo del listado de partes diarios de una OT.',
-                      'columns' => ['Numero', 'Fecha', 'Tipo de servicio', 'Usuario alta', 'Firma', 'Acciones'],
-                      'rows' => [
-                          [
-                              'PD-00124',
-                              '18/03/2026',
-                              'END',
-                              'sgquinteros',
-                              ['type' => 'badge', 'text' => 'Pendiente', 'class' => 'ayuda_demo_badge--warning'],
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Editar', 'style' => 'warning', 'icon' => 'fa fa-edit'],
-                                  ['label' => 'PDF', 'style' => 'default', 'icon' => 'fa fa-file-pdf-o'],
-                                  ['label' => 'Adjuntos', 'style' => 'default', 'icon' => 'fa fa-cloud-upload'],
-                                  ['label' => 'Firmar', 'style' => 'default', 'icon' => 'glyphicon glyphicon-pencil'],
-                              ]],
-                          ],
-                          [
-                              'PD-00125',
-                              '19/03/2026',
-                              'PM',
-                              'sgquinteros',
-                              ['type' => 'badge', 'text' => 'Firmado', 'class' => 'ayuda_demo_badge--success'],
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'PDF', 'style' => 'default', 'icon' => 'fa fa-file-pdf-o'],
-                                  ['label' => 'Final', 'style' => 'default', 'icon' => 'fa fa-file-pdf-o'],
-                              ]],
-                          ],
-                      ],
-                  ],
-              ],
-              [
-                  'OT > Partes > Listado.',
-              ],
-              [],
-              [
-                  'Editar o firmar puede quedar bloqueado cuando el parte ya esta firmado o cuando el perfil no tiene permiso de modificacion.',
-              ]
-          )
-      ]);
+      return $this->returnAyudaView('ayuda.visualizar_parte_diario', "", "");
   }
 
   public function crearCertificados()
@@ -2290,73 +2107,7 @@ public function __construct()
 
   public function visualizarCertificados()
   {
-      return $this->returnAyudaView('ayuda.visualizar_certificados', 'Ayuda', '', [
-          'functionalSummaryTitle' => 'Resumen funcional',
-          'functionalSummarySections' => $this->legacyFunctionalSummary(
-              [
-                  'Muestra numero, fecha y estado de firma de los certificados generados para la OT.',
-              ],
-              [],
-              [
-                  'Consultar certificados emitidos para una OT.',
-                  'Abrir el PDF correcto y revisar si un certificado ya fue emitido o todavia requiere ajuste.',
-                  'Firmar, revisar adjuntos o exportar salidas complementarias cuando el circuito lo permite.',
-              ],
-              [
-                  'Nuevo: inicia un certificado nuevo desde la OT.',
-                  'Editar: reabre el certificado cuando el circuito lo permite.',
-                  'PDF original: consulta la salida original.',
-                  'PDF final: abre la salida final del certificado.',
-                  'Escaneados: abre adjuntos o documentacion escaneada.',
-                  'Excel: exporta una salida complementaria.',
-                  'Firmar: confirma el certificado cuando corresponde.',
-              ],
-              [
-                  'Se usa para ubicar rapidamente la salida final de una OT y verificar si un conjunto de partes ya fue certificado.',
-              ],
-              [
-                  'Depende de certificados previamente generados a partir de partes diarios.',
-              ],
-              [],
-              'La OT queda con un punto final de consulta documental sobre certificados emitidos.',
-              [
-                  'Que muestra la tabla' => [
-                      'caption' => 'Ejemplo del listado de certificados emitidos para una OT.',
-                      'columns' => ['Numero', 'Fecha', 'Firma', 'Acciones'],
-                      'rows' => [
-                          [
-                              'C-00087',
-                              '18/03/2026',
-                              ['type' => 'badge', 'text' => 'Pendiente', 'class' => 'ayuda_demo_badge--warning'],
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Editar', 'style' => 'warning', 'icon' => 'fa fa-edit'],
-                                  ['label' => 'Original', 'style' => 'default', 'icon' => 'fa fa-file-pdf-o'],
-                                  ['label' => 'Final', 'style' => 'default', 'icon' => 'fa fa-file-pdf-o'],
-                                  ['label' => 'Firmar', 'style' => 'default', 'icon' => 'glyphicon glyphicon-pencil'],
-                              ]],
-                          ],
-                          [
-                              'C-00088',
-                              '19/03/2026',
-                              ['type' => 'badge', 'text' => 'Firmado', 'class' => 'ayuda_demo_badge--success'],
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Final', 'style' => 'default', 'icon' => 'fa fa-file-pdf-o'],
-                                  ['label' => 'Adjuntos', 'style' => 'default', 'icon' => 'fa fa-cloud-upload'],
-                                  ['label' => 'Excel', 'style' => 'default', 'icon' => 'fa fa-file-excel-o'],
-                              ]],
-                          ],
-                      ],
-                  ],
-              ],
-              [
-                  'OT > Certificados > Listado.',
-              ],
-              [],
-              [
-                  'Editar o firmar puede quedar bloqueado segun el estado documental del certificado y los permisos del usuario.',
-              ]
-          )
-      ]);
+      return $this->returnAyudaView('ayuda.visualizar_certificados', "", "");
   }
 
   public function perfil()
@@ -2452,45 +2203,7 @@ public function __construct()
 
   public function gestionFrentes()
   {
-      return $this->returnAyudaIntroView(
-          'Gestionar frentes',
-          [
-              'Esta seccion administra los frentes que se usan como origen, destino o ubicacion operativa de recursos y movimientos.',
-              'La pantalla permite consultar frentes cargados, crear nuevos, editar referencias visibles y eliminar registros cuando ya no deben usarse.',
-          ],
-          $this->functionalSections(
-              [
-                  'Nombre o identificacion del frente.',
-                  'Referencia operativa para ubicar recursos, remitos o movimientos.',
-                  'Dato organizador para trazabilidad interna.',
-              ],
-              [
-                  'Consultar frentes existentes.',
-                  'Crear frentes nuevos.',
-                  'Editar referencias visibles del frente.',
-                  'Eliminar registros cuando no deben seguir disponibles.',
-              ],
-              [
-                  'Se usa este maestro para dejar definido el destino u origen antes de registrar movimientos.',
-                  'Tambien sirve para ordenar consultas internas cuando hace falta saber donde quedo un recurso o desde donde salio.',
-              ],
-              'Cada frente queda disponible como referencia estable para evitar movimientos ambiguos y asignaciones sin ubicacion clara.',
-              [],
-              [
-                  'Nuevo: crea un frente nuevo.',
-                  'Editar: modifica la referencia visible del frente.',
-                  'Eliminar: quita frentes que ya no deben usarse.',
-              ]
-          ),
-          [
-              ['href' => route('ayuda-creacion-remito'), 'label' => 'Remitos'],
-              ['href' => route('ayuda-stock'), 'label' => 'Gestion de stock'],
-              ['href' => route('ayuda-gestion-interno-equipos'), 'label' => 'Gestionar internos de equipos'],
-          ],
-          [
-              'Captura del listado de frentes y formulario de alta.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.gestion_frentes', "", "");
   }
 
   public function gestionVehiculos()
@@ -2616,219 +2329,17 @@ public function __construct()
 
   public function gestionContratistas()
   {
-      return $this->returnAyudaIntroView(
-          'Gestionar contratistas',
-          [
-              'Esta seccion administra los contratistas o terceros que participan en tareas operativas del sistema.',
-              'La pantalla permite consultar registros existentes, crear nuevos, editar datos visibles y eliminar contratistas cuando corresponde.',
-          ],
-          $this->functionalSections(
-              [
-                  'En la tabla se muestra nombre del contratista y desde el formulario se cargan nombre, razon social y logo.',
-                  'El registro funciona como referencia reutilizable para asistencia y otras cargas operativas con terceros.',
-                  'Tambien sirve para sostener trazabilidad de intervencion externa dentro de la operacion.',
-              ],
-              [
-                  'Consultar contratistas existentes.',
-                  'Crear nuevos registros.',
-                  'Editar datos administrativos o de contacto.',
-                  'Eliminar contratistas cuando ya no deben figurar en el maestro.',
-              ],
-              [
-                  'Se usa este maestro antes de registrar asistencia o tareas vinculadas a terceros.',
-                  'Cuando cambia la informacion visible de la empresa externa, se actualiza aqui para mantener las consultas consistentes.',
-              ],
-              'El contratista queda disponible como entidad reutilizable en los modulos donde interviene personal o servicio externo.',
-              [],
-              [
-                  'Nuevo: abre el modal para cargar nombre, razon social y logo del contratista.',
-                  'Editar: corrige datos administrativos o de contacto.',
-                  'Eliminar: quita contratistas que ya no deben seguir activos.',
-                  'Buscar: ayuda a localizar registros dentro del listado.',
-              ],
-              [
-                  'Asistencia y otros modulos con terceros dependen de este maestro para reutilizar contratistas ya definidos.',
-              ]
-          ),
-          [
-              ['href' => route('ayuda-asistencia'), 'label' => 'Control de asistencia'],
-              ['href' => route('ayuda-epp'), 'label' => 'Asignacion de EPP'],
-              ['href' => route('ayuda-visualizar-ot'), 'label' => 'Visualizacion general de la OT'],
-          ],
-          [
-              'Captura del maestro y GIF de alta/edicion.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.gestion_comitente', "", "");
   }
 
   public function gestionPermisos()
   {
-      return $this->returnAyudaIntroView(
-          'Gestionar permisos',
-          [
-              'Esta seccion administra los permisos puntuales del sistema, es decir, las acciones y pantallas a las que un rol o usuario puede acceder.',
-              'La UI actual no es solo de consulta: muestra un listado con nombre y guard, y permite crear, editar y eliminar permisos cuando el perfil tiene alcance para hacerlo.',
-          ],
-          $this->functionalSections(
-              [
-                  'En la tabla se muestran nombre del permiso y guard asociado.',
-                  'En el formulario se cargan nombre y guard como base del permiso puntual.',
-                  'Cada permiso representa una accion o acceso fino que despues se agrupa dentro de roles.',
-              ],
-              [
-                  'Consultar permisos existentes.',
-                  'Crear nuevos permisos cuando hace falta cubrir una accion o modulo nuevo.',
-                  'Editar permisos para corregir nombre o guard.',
-                  'Eliminar permisos que no deban seguir disponibles.',
-                  'Revisar que permisos hay disponibles antes de configurar o ajustar roles.',
-                  'Usar el modulo como referencia para entender accesos finos del sistema.',
-              ],
-              [
-                  'Se consulta junto con roles cuando hace falta definir o auditar accesos.',
-                  'Tambien sirve para entender por que una accion existe o no dentro del alcance de un perfil.',
-                  'Si aparece un modulo nuevo o cambia el criterio de acceso, primero se revisa este maestro y luego se ajustan los roles afectados.',
-              ],
-              'Los permisos quedan claros como base del esquema de acceso y pueden usarse para ordenar configuraciones de roles.',
-              [
-                  'Que el nombre del permiso siga un criterio claro y no duplique otro acceso equivalente.',
-              ],
-              [
-                  'Nuevo: abre el modal para cargar nombre y guard del permiso.',
-                  'Editar: corrige nombre o guard del permiso existente.',
-                  'Eliminar: quita un permiso que ya no debe estar disponible.',
-                  'Consultar listado: permite revisar permisos existentes antes de configurar roles.',
-                  'Buscar: ayuda a ubicar rapidamente un permiso puntual si la pantalla lo permite.',
-              ],
-              [
-                  'Los roles dependen de este maestro para agrupar accesos y despues asignarlos a usuarios.',
-              ],
-          [
-              'Que muestra la tabla' => [
-                  'caption' => 'Ejemplo del listado de permisos.',
-                      'columns' => ['Permiso', 'Guard', 'Acciones'],
-                      'rows' => [
-                          [
-                              'enod',
-                              'web',
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Editar', 'description' => '', 'icon' => 'fa fa-edit', 'class' => 'btn btn-warning btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                                  ['label' => 'Eliminar', 'description' => '', 'icon' => 'fa fa-trash', 'class' => 'btn btn-enod-danger btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                              ]],
-                          ],
-                          [
-                              'certificados.ver',
-                              'web',
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Editar', 'description' => '', 'icon' => 'fa fa-edit', 'class' => 'btn btn-warning btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                              ]],
-                          ],
-                      ],
-                  ],
-              ]
-          ,
-              [
-                  'Configuracion > Permisos.',
-              ],
-              [
-                  'Nombre del permiso y guard asociado.',
-              ],
-              [
-                  'Eliminar o editar puede quedar bloqueado si el perfil actual no tiene permiso de administracion o si ese permiso ya forma parte de configuraciones activas que no deben tocarse sin control.',
-              ]
-          ),
-          [
-              ['href' => route('ayuda-gestionar-roles'), 'label' => 'Gestionar roles'],
-              ['href' => route('ayuda-gestion-usuario'), 'label' => 'Gestionar usuarios'],
-          ],
-          [
-              'Captura del listado de permisos.',
-              'GIF breve de asignacion o revision junto con roles.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.gestion_permisos', "", "");
   }
 
   public function gestionStock()
   {
-      return $this->returnAyudaIntroView(
-          'Gestion de stock',
-          [
-              'Esta seccion administra disponibilidad, movimientos y ajustes de productos que participan del circuito operativo.',
-              'No es solo una consulta de cantidades: desde stock se revisan existencias, se registran movimientos, se corrigen valores y se exportan salidas cuando el modulo lo permite.',
-          ],
-          $this->functionalSections(
-              [
-                  'Productos stockeables y su cantidad disponible.',
-                  'Movimientos de ingreso, egreso o ajuste.',
-                  'Referencias de origen o destino como proveedores, frentes o remitos cuando aplican.',
-                  'Historial de movimientos por producto.',
-              ],
-              [
-                  'Consultar stock total y movimientos existentes.',
-                  'Crear movimientos o ajustes manuales segun el circuito habilitado.',
-                  'Editar o corregir datos del movimiento cuando la pantalla lo permite.',
-                  'Filtrar por producto, fecha o criterio disponible.',
-                  'Exportar PDF o consultar detalle historico en vistas relacionadas.',
-              ],
-              [
-                  'Se parte del listado general para revisar existencias antes de mover o asignar productos.',
-                  'Cuando hay un ingreso, egreso o correccion, se registra el movimiento para dejar trazabilidad.',
-                  'El historial se usa despues para entender de donde vino una diferencia o reconstruir el recorrido del producto.',
-              ],
-              'El sistema deja trazabilidad de cantidades y movimientos para que stock, remitos y otros modulos trabajen con informacion confiable.',
-              [
-                  'Que el producto sea el correcto y tenga configuracion stockeable.',
-                  'Que el tipo de movimiento refleje ingreso, egreso o ajuste real.',
-              ],
-              [
-                  'Nuevo movimiento o ajuste: registra ingresos, egresos o correcciones de stock.',
-                  'Editar: corrige un movimiento cuando el circuito lo permite.',
-                  'Eliminar: quita movimientos o registros si el perfil y la pantalla lo habilitan.',
-                  'Buscar y filtrar: localiza movimientos por producto, fecha u otros criterios.',
-                  'Exportar PDF: genera la salida documental del registro o historial cuando la vista lo ofrece.',
-              ],
-              [],
-              [
-                  'Que muestra la tabla' => [
-                      'caption' => 'Ejemplo de movimientos y disponibilidad en una vista de stock.',
-                      'columns' => ['Fecha', 'Producto', 'Tipo', 'Cantidad', 'Referencia', 'Acciones'],
-                      'rows' => [
-                          [
-                              '20/03/2026',
-                              'Placa 3/8',
-                              'Ingreso',
-                              '+50',
-                              'Proveedor Aceros',
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Exportar PDF', 'description' => '', 'icon' => 'fa fa-file-pdf-o', 'class' => 'btn btn-default btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                                  ['label' => 'Editar', 'description' => '', 'icon' => 'fa fa-edit', 'class' => 'btn btn-warning btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                              ]],
-                          ],
-                          [
-                              '19/03/2026',
-                              'Placa 3/8',
-                              'Egreso',
-                              '-12',
-                              'Remito R-104',
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Exportar PDF', 'description' => '', 'icon' => 'fa fa-file-pdf-o', 'class' => 'btn btn-default btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                                  ['label' => 'Eliminar', 'description' => '', 'icon' => 'fa fa-trash', 'class' => 'btn btn-enod-danger btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                              ]],
-                          ],
-                      ],
-                  ],
-              ]
-          ),
-          [
-              ['href' => route('ayuda-gestion-productos'), 'label' => 'Gestionar productos'],
-              ['href' => route('ayuda-gestion-proveedores'), 'label' => 'Gestionar proveedores'],
-              ['href' => route('ayuda-creacion-remito'), 'label' => 'Remitos'],
-              ['href' => route('ayuda-epp'), 'label' => 'Asignacion de EPP'],
-          ],
-          [
-              'GIF de consulta, ajuste y movimiento de stock.',
-              'Captura del historial o stock total.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.stock', "", "");
   }
 
   public function asistencia()
@@ -2924,165 +2435,22 @@ public function __construct()
 
   public function dosimetriaOperador()
   {
-      return $this->returnAyudaIntroView(
-          'Dosimetria de operador',
-          [
-              'Esta seccion administra la informacion dosimetrica asociada a cada operador.',
-              'La pantalla permite consultar historial, cargar o actualizar datos y sostener seguimiento individual dentro del circuito de dosimetria.',
-          ],
-          $this->functionalSections(
-              [
-                  'Registro dosimetrico por operador.',
-                  'Valores, estados o referencias asociadas al seguimiento individual.',
-                  'Base para historial y resumenes posteriores.',
-              ],
-              [
-                  'Consultar registros por operador.',
-                  'Cargar o actualizar informacion dosimetrica.',
-                  'Revisar el historial individual antes de consolidar reportes.',
-              ],
-              [
-                  'Se usa cuando hace falta cargar o corregir informacion de un operador puntual.',
-                  'Tambien sirve para revisar antecedentes sin pasar por el resumen general.',
-              ],
-              'El operador queda trazado con un historial consultable dentro del modulo de dosimetria.',
-              [],
-              [
-                  'Nuevo o cargar: registra informacion dosimetrica del operador cuando la pantalla lo permite.',
-                  'Editar: actualiza datos ya cargados.',
-                  'Buscar y filtrar: localiza rapidamente un operador o periodo.',
-              ]
-          ),
-          [
-              ['href' => route('ayuda-dosimetria-resumen'), 'label' => 'Resumen de dosimetria'],
-              ['href' => route('ayuda-historial-operadores'), 'label' => 'Historial de operadores'],
-              ['href' => route('ayuda-reportes'), 'label' => 'Reportes'],
-          ],
-          [
-              'GIF de carga o actualizacion por operador.',
-              'Captura del listado y filtros principales.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.dosimetria_operador', 'Ayuda', '');
   }
 
   public function dosimetriaRx()
   {
-      return $this->returnAyudaIntroView(
-          'Dosimetria RX',
-          [
-              'Esta seccion cubre la parte del seguimiento dosimetrico vinculada al circuito RX.',
-              'El modulo se usa para consultar datos, registrar resultados y cruzarlos con estados o resumenes del mismo circuito.',
-          ],
-          $this->functionalSections(
-              [
-                  'Resultados o datos RX asociados al circuito dosimetrico.',
-                  'Referencias por periodo, estado o criterio disponible.',
-                  'Informacion reutilizable en resumenes e historicos.',
-              ],
-              [
-                  'Consultar informacion RX cargada.',
-                  'Registrar o actualizar datos del periodo.',
-                  'Cruzar informacion con estados y resumenes relacionados.',
-              ],
-              [
-                  'Se usa durante la carga periodica o cuando hace falta revisar una situacion puntual del circuito RX.',
-                  'El listado y los filtros sirven para validar seguimiento, demoras o inconsistencias antes de reportar.',
-              ],
-              'La informacion RX queda integrada al resto del circuito dosimetrico y disponible para consulta.',
-              [],
-              [
-                  'Nuevo o cargar: registra informacion RX del periodo si la pantalla lo permite.',
-                  'Editar: corrige datos ya cargados.',
-                  'Buscar y filtrar: localiza resultados por criterio disponible.',
-              ]
-          ),
-          [
-              ['href' => route('ayuda-dosimetria-estados'), 'label' => 'Estados de film'],
-              ['href' => route('ayuda-dosimetria-resumen'), 'label' => 'Resumen de dosimetria'],
-              ['href' => route('ayuda-historial-operadores'), 'label' => 'Historial de operadores'],
-          ],
-          [
-              'GIF de carga o consulta RX.',
-              'Captura de filtros y resultados.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.dosimetria_rx', 'Ayuda', '');
   }
 
   public function dosimetriaEstados()
   {
-      return $this->returnAyudaIntroView(
-          'Estados de film',
-          [
-              'Esta seccion administra los estados que se usan para clasificar situaciones dentro del circuito de dosimetria.',
-              'Funciona como maestro de apoyo para que los registros y resumenes trabajen con estados consistentes.',
-          ],
-          $this->functionalSections(
-              [
-                  'Listado de estados disponibles para clasificar registros.',
-                  'Referencias comunes para resumenes y consultas.',
-                  'Base de apoyo para modulos de dosimetria.',
-              ],
-              [
-                  'Consultar estados existentes.',
-                  'Usar el maestro como referencia para interpretar listados y resumenes.',
-              ],
-              [
-                  'Se revisa este modulo cuando hace falta entender que significa un estado o mantener criterio comun en el circuito.',
-              ],
-              'Los estados quedan normalizados y reutilizables dentro del circuito dosimetrico.',
-              [],
-              [
-                  'Consultar listado: permite revisar estados disponibles dentro del circuito.',
-              ]
-          ),
-          [
-              ['href' => route('ayuda-dosimetria-rx'), 'label' => 'Dosimetria RX'],
-              ['href' => route('ayuda-dosimetria-resumen'), 'label' => 'Resumen de dosimetria'],
-          ],
-          [
-              'Captura del maestro de estados.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.dosimetria_estados', 'Ayuda', '');
   }
 
   public function dosimetriaResumen()
   {
-      return $this->returnAyudaIntroView(
-          'Resumen de dosimetria',
-          [
-              'Esta seccion consolida la informacion ya cargada para leer el estado general del modulo de dosimetria sin entrar registro por registro.',
-              'Es una pantalla de consulta y seguimiento: su valor esta en filtros, contexto y lectura operativa del resumen.',
-          ],
-          $this->functionalSections(
-              [
-                  'Situacion consolidada del modulo por operador, periodo o criterio disponible.',
-                  'Datos resumidos para control interno.',
-                  'Base para profundizar luego en historicos puntuales.',
-              ],
-              [
-                  'Consultar el estado general del circuito.',
-                  'Filtrar y revisar resumenes segun el criterio disponible.',
-                  'Usar la pantalla como punto de partida antes de entrar a un historial individual.',
-              ],
-              [
-                  'Se usa para cierres periodicos, controles internos y consultas que no requieren abrir cada registro individual.',
-              ],
-              'El usuario obtiene una lectura consolidada del estado dosimetrico y puede profundizar despues en historicos o registros puntuales.',
-              [],
-              [
-                  'Buscar y filtrar: permite consolidar la lectura del resumen por operador, periodo o criterio disponible.',
-                  'Ver detalle: sirve como paso previo para entrar a historiales o registros puntuales.',
-              ]
-          ),
-          [
-              ['href' => route('ayuda-dosimetria-operador'), 'label' => 'Dosimetria de operador'],
-              ['href' => route('ayuda-dosimetria-rx'), 'label' => 'Dosimetria RX'],
-              ['href' => route('ayuda-reportes'), 'label' => 'Reportes'],
-          ],
-          [
-              'GIF de uso de filtros y lectura del resumen.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.dosimetria_resumen', 'Ayuda', '');
   }
 
   public function historialOperadores()
@@ -3139,45 +2507,19 @@ public function __construct()
       return $this->returnAyudaView('ayuda.reportes.costuras', "", "");
   }
 
+  public function reportesPartes()
+  {
+      return $this->returnAyudaView('ayuda.reportes.partes', "", "");
+  }
+
+  public function reportesCertificados()
+  {
+      return $this->returnAyudaView('ayuda.reportes.certificados', "", "");
+  }
+
   public function qr()
   {
-      return $this->returnAyudaIntroView(
-          'QR y documentacion asociada',
-          [
-              'Esta seccion concentra las consultas por QR para acceder rapido a informacion y documentacion asociada a equipos o vehiculos.',
-              'La funcionalidad apunta a abrir fichas o documentos desde una referencia fisica sin pasar por busquedas manuales largas.',
-          ],
-          $this->functionalSections(
-              [
-                  'QR de internos de equipos y vehiculos.',
-                  'Documentacion vinculada o historica que se abre desde la referencia fisica.',
-                  'Datos utiles para trazabilidad rapida.',
-              ],
-              [
-                  'Escanear o consultar un QR disponible.',
-                  'Abrir la ficha o documentacion asociada.',
-                  'Usar la pantalla como acceso rapido a informacion tecnica o documental.',
-              ],
-              [
-                  'Se usa en terreno o en controles rapidos donde conviene resolver una consulta desde la referencia fisica del equipo o vehiculo.',
-              ],
-              'La consulta devuelve informacion util y acorta el tiempo de acceso a documentos o referencias asociadas.',
-              [],
-              [
-                  'Consultar QR: abre la ficha asociada a la referencia fisica escaneada o seleccionada.',
-                  'Abrir documentacion: da acceso rapido a archivos o antecedentes vinculados.',
-              ]
-          ),
-          [
-              ['href' => route('ayuda-gestion-interno-equipos'), 'label' => 'Gestionar internos de equipos'],
-              ['href' => route('ayuda-gestion-vehiculos'), 'label' => 'Gestionar vehiculos'],
-              ['href' => route('ayuda-visualizar-vehiculos'), 'label' => 'Visualizar vehiculos y documentacion complementaria'],
-          ],
-          [
-              'GIF de consulta QR sobre equipo o vehiculo.',
-              'Captura del documento o ficha que se abre desde el QR.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.qr', "", "");
   }
 
   public function multimediaGestion()

@@ -858,6 +858,11 @@ Route::group(['middleware' => ['auth:api', 'ot.acceso']], function () {
         'reporte-certificados/cliente/{cliente_id}/ot/{ot_id}/obra/{obra}/fecha_desde/{fecha_desde}/fecha_hasta/{fecha_hasta}/user/{user_id}',
         'ReporteCertificadosPartesController@getCertificados'
     );
+    Route::get('reporte-certificados/estados-factura', 'CertificadoFacturasController@estados');
+    Route::get('reporte-certificados/{certificado_id}/facturas', 'CertificadoFacturasController@index');
+    Route::post('reporte-certificados/{certificado_id}/facturas', 'CertificadoFacturasController@store');
+    Route::delete('reporte-certificados/{certificado_id}/facturas', 'CertificadoFacturasController@destroyTodas');
+    Route::delete('reporte-certificados/facturas/{id}', 'CertificadoFacturasController@destroy');
 
     //Notificaciones
     Route::get('alarmas/dosimetria', 'AlarmasController@getAlarmaDosimetria');

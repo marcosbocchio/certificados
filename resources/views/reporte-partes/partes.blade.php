@@ -4,6 +4,8 @@
 
     <div id="app">
 
+    <enod-help-button url="{{ route('ayuda-reportes-partes') }}"></enod-help-button>
+
     <reporte-partes
             :user= "{{ $user }}"
     ></reporte-partes>

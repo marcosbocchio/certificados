@@ -24,6 +24,17 @@ Unificar la experiencia visual de la UI operativa ENOD para que acciones equival
 - Primaria deshabilitada: conservar estilo ENOD con opacidad y cursor bloqueado.
 - Focus visible en botones de accion (accesibilidad minima).
 
+## Reportes (`/area/enod/reportes/*`)
+Decisiones tomadas en Reporte Partes (2026-12-17). Regla general: copiar el patron de las pantallas existentes; no inventar barras, clases ni estilos nuevos.
+- Layout: box de filtros a la izquierda (`col-md-3`) y pestaña + box `Detalle` a la derecha (`col-md-9`).
+- Pestañas: la columna derecha lleva la clase `reporte-tabs`, para que la pestaña quede a la altura del borde superior de la box de filtros. Sin ella, la libreria de tabs agrega 4em arriba.
+- Exportar: botones con texto (`Exportar PDF`, `Exportar Excel`) arriba del box `Detalle`, en gris neutro: `<button>` sin clase o `btn btn-default`, como Estadisticas de soldaduras e Interno equipos. **No** usar `btn-enod`: el amarillo queda para acciones primarias como Buscar o Guardar.
+- Paginado: fuera del box y de las pestañas (despues de `</tabs>`), con los textos de los demas reportes (`< Previous` / `Next >`).
+- Tabla: `table table-striped table-condensed` (o `table-hover`) dentro de `table-responsive`. Para columnas responsive con base fija, usar `min-width` por columna.
+- Seleccion multiple: patron de `abm-maestro/documentaciones/table-documentaciones.vue`. La casilla "todos" va sola en el `<th>` de la primera columna y cada fila lleva su casilla en esa columna. Sin contador ni casilla en el header del box. La accion sobre lo seleccionado queda deshabilitada si no hay seleccion.
+- Ayuda de cada reporte: vista en `resources/views/ayuda/reportes/`, siguiendo el formato de `costuras.blade.php`, con componentes demo interactivos `ayuda-demo-*` que replican la pantalla real. Se abre con `<enod-help-button>` en la vista del reporte, ruta en `routes/ayuda.php` y link en el indice `ayuda/reportes.blade.php`.
+- Redaccion, estructura y revision de las ayudas (reportes y demas): ver `docs/estandar-ayudas-enod.md`.
+
 ## Checklist rapido por pantalla
 1. Guardar/Actualizar/Confirmar usa `btn-enod`.
 2. CTA principal al final del formulario, alineada a la derecha.
