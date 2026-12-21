@@ -32,7 +32,7 @@ Decisiones tomadas en Reporte Partes (2026-12-17). Regla general: copiar el patr
 - Paginado: fuera del box y de las pestañas (despues de `</tabs>`), con los textos de los demas reportes (`< Previous` / `Next >`).
 - Tabla: `table table-striped table-condensed` (o `table-hover`) dentro de `table-responsive`. Para columnas responsive con base fija, usar `min-width` por columna.
 - Seleccion multiple: patron de `abm-maestro/documentaciones/table-documentaciones.vue`. La casilla "todos" va sola en el `<th>` de la primera columna y cada fila lleva su casilla en esa columna. Sin contador ni casilla en el header del box. La accion sobre lo seleccionado queda deshabilitada si no hay seleccion.
-- Ayuda de cada reporte: vista en `resources/views/ayuda/reportes/`, siguiendo el formato de `costuras.blade.php`, con componentes demo interactivos `ayuda-demo-*` que replican la pantalla real. Se abre con `<enod-help-button>` en la vista del reporte, ruta en `routes/ayuda.php` y link en el indice `ayuda/reportes.blade.php`.
+- Ayuda de cada reporte: formato base = articulo Vue (`<ayuda-articulo>` + `resources/js/components/ayuda/datos/*.js`), con componentes demo interactivos `ayuda-demo-*` que replican la pantalla real (decision del 2026-12-21; las ayudas de reportes que siguen en Blade, como `costuras.blade.php`, se migran por etapas). Se abre con `<enod-help-button>` en la vista del reporte, ruta en `routes/ayuda.php` y link en el indice `ayuda/reportes.blade.php`. Cada cambio de texto requiere `npm run prod`.
 - Redaccion, estructura y revision de las ayudas (reportes y demas): ver `docs/estandar-ayudas-enod.md`.
 
 ## Checklist rapido por pantalla

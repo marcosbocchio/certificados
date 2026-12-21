@@ -1,6 +1,6 @@
-# Estándar de ayudas de ENOD (versión 1, propuesta del 2026-12-18)
+# Estándar de ayudas de ENOD (versión 2, actualizada el 2026-12-21)
 
-Este documento es una **propuesta** para que la apruebe la persona responsable. No cambia ninguna ayuda, vista, componente, ruta, permiso ni botón: solo define cómo deberían escribirse y revisarse las ayudas de ahora en adelante. Se apoya en dos documentos previos:
+Este documento define el estándar de ayudas (propuesta del 2026-12-18, actualizada el 2026-12-21 con la decisión de tomar el artículo Vue como formato base, sección 11.0) para que lo apruebe la persona responsable. No cambia ninguna ayuda, vista, componente, ruta, permiso ni botón: solo define cómo deberían escribirse y revisarse las ayudas de ahora en adelante. Se apoya en dos documentos previos:
 
 - `docs/relevamiento-ayuda-enod-2026-12-18.md` (cómo funciona hoy el sistema de ayuda), citado como **REL** y número de sección.
 - `docs/auditoria-ayudas-enod-2026-12-18.md` (estado y problemas de cada ayuda), citada como **AUD** y número de sección.
@@ -22,8 +22,10 @@ Convenciones de este documento:
 **Alcance.**
 
 - Aplica a las páginas de ayuda de pantallas, reportes y guías que se sirven desde `routes/ayuda.php` (72 rutas, todas bajo el grupo `auth`, `routes/ayuda.php:3`; REL 1).
+- **Base de las ayudas: artículo `ayuda-articulo` con datos en `datos/*.js`** (sección 3).
+- **Base de las ayudas: artículo `ayuda-articulo` con datos en `datos/*.js`** (sección 3).
 - Aplica a toda ayuda **nueva** y a toda ayuda que se **corrija** a partir de la auditoría (AUD 8).
-- **No obliga a migrar** las ayudas que no se toquen. Las ayudas existentes siguen como están hasta que se corrijan.
+- Las ayudas en otros formatos se migran **por etapas** (3.3); las de partes quedan en formato A hasta estabilizarse. Mientras no se migren, siguen como están.
 - No define: cambios en permisos del sistema, cambios en el menú, ni nuevos componentes visuales. Esos puntos quedan en la sección 11.
 
 **Quién decide.** El estándar describe cómo trabajar y qué revisar. La aprobación de cada ayuda la da una persona responsable (sección 8); ningún estado del flujo equivale a aprobación.
@@ -45,149 +47,152 @@ Convenciones de este documento:
 
 ### 2.1 Base elegida
 
-La estructura sale de dos fuentes que ya existen y se llevan bien entre sí:
+Desde la decisión del 2026-12-21 (sección 11.0), la base de toda ayuda es el **artículo Vue**: el componente `ayuda-articulo` (`resources/js/components/ayuda/comunes/ayuda-articulo.vue`) dibuja siempre las mismas secciones, en el mismo orden y con el mismo diseño, a partir de un archivo de datos `resources/js/components/ayuda/datos/<entidad>.js`. Es el formato de las ayudas de Órdenes de trabajo (`visualizar_ot`, `asignar_*`, `visualizar_*`) y el que el usuario eligió como referencia de diseño y de mecanismo. Escribir una ayuda es **cargar datos**, no maquetar HTML.
 
-- El patrón de las ayudas de **reportes**, que es el que el usuario aprobó visualmente en último término (`docs/ui-standard-v1.md:35`): hero, ¿Para qué sirve?, Cómo entrar, paso a paso, cómo leer la tabla, de dónde salen los datos, preguntas frecuentes y artículos relacionados (`resources/views/ayuda/reportes/costuras.blade.php:63-230`, `certificados.blade.php:45-156`, `partes.blade.php:56-160`).
-- Los artículos Vue mejor evaluados (`gestionEquipos`, `gestionarRoles`, `guiaNoVeo`, `equipoEnInforme`; AUD 6 y 3), que aportan lo que a los reportes les falta: "Antes de empezar", "Qué cambia después de guardar", mensajes con causa y solución, y "qué hacer si no ves una opción" (`ayuda-articulo.vue:54`, `:146`, `:120`; `datos/guia-no-veo.js:31-64`).
+Las secciones que exige este estándar salen de dos fuentes que ya existían y se llevan bien entre sí: el patrón de las ayudas de **reportes** (hero, ¿Para qué sirve?, Cómo entrar, paso a paso, preguntas frecuentes, artículos relacionados) y los artículos Vue mejor evaluados (`gestionEquipos`, `gestionarRoles`, `guiaNoVeo`, `equipoEnInforme`), que aportan "Antes de empezar", "Qué cambia después de guardar", mensajes con causa y solución y "Si no ves una opción". El componente ya las cubre todas con claves opcionales.
 
-### 2.2 Secciones en orden
+### 2.2 Secciones en orden y claves del artículo
 
-Una ayuda se arma con estas secciones, **en este orden**. Cada una es un `<section class="ayuda_section"><div class="ayuda_panel"><h2>…</h2>` (patrón `certificados.blade.php:45-54`). Los títulos son los que figuran abajo, **con tildes**.
+El componente dibuja las secciones **en este orden fijo**. Cada clave es opcional: si falta, la sección no se dibuja. Los textos de los títulos son los de la tabla (con tildes) y se pueden cambiar por ayuda con `titulos: { <clave>: '…' }` (por ejemplo `titulos: { bloques: 'Las 8 tarjetas de la OT' }`).
 
-| N° | Título de la sección | Estado | Qué lleva | Antecedente existente |
+| N° | Sección (título por defecto) | Estado | Clave del artículo | Qué lleva |
 |---|---|---|---|---|
-| 0 | Encabezado (hero) | Obligatoria | Título de la pantalla (h1) y una bajada de 1 a 2 oraciones: qué es y para qué sirve. Si la pantalla se puede abrir, botón "Ir a la pantalla". Si la pantalla cambia según el perfil Cliente, una bajada por perfil. | `certificados.blade.php:7-21`; variante Cliente `costuras.blade.php:9-28`, `partes.blade.php:9-22` |
-| 1 | ¿Para qué sirve? | Obligatoria | Lista corta (3 a 6 ítems) de lo que se puede hacer o consultar. Cada ítem empieza con un verbo. | `certificados.blade.php:45-54`, `costuras.blade.php:63-75` |
-| 2 | Antes de empezar | Obligatoria si la pantalla depende de datos o accesos previos; si no depende de nada, se omite | Qué tiene que existir antes (por ejemplo "la OT con sus operadores asignados") y a qué ayuda ir para prepararlo. | `ayuda-articulo.vue:54`, `datos/equipos.js:22-25`; `intro_simple.blade.php:37` ("Antes de seguir") |
-| 3 | Cómo entrar y quién puede verlo | Obligatoria | Camino exacto por el menú lateral (copiado textual del menú) y, en palabras comunes, qué perfil de usuario ve la pantalla. Sin nombres internos de permisos (sección 6). | `certificados.blade.php:56-65`, `costuras.blade.php:80-89` |
-| 4 | Cómo usarlo paso a paso | Obligatoria | Pasos numerados (h3 `1. …`, `2. …`), una acción por paso, con el resultado esperado ("vas a ver…"). La demo (sección 7) va dentro del paso que ilustra. | `certificados.blade.php:67-85`, `costuras.blade.php:94-132` |
-| 5 | Cómo leer la pantalla (en reportes: Cómo leer la tabla de resultados) | Obligatoria si la pantalla muestra una tabla, un listado o un estado; si no, se omite | Cada columna o indicador, con lo que significa y, si se puede hacer clic, adónde lleva. Colores y estados con su significado. | `certificados.blade.php:87-108`, `costuras.blade.php:137-166` |
-| 6 | Qué pasa al guardar | Obligatoria en pantallas que guardan, modifican o borran datos. En reportes y consultas se reemplaza por una frase en la sección 5 que aclare que el reporte solo lee | Qué aviso aparece, qué cambia en otras pantallas, qué se puede y qué no se puede deshacer. | `ayuda-articulo.vue:134` y `:146`; `datos/equipos.js:74-79`; en reportes `certificados.blade.php:102` y `:110-133` |
-| 7 | Mensajes y errores frecuentes | Obligatoria si la pantalla muestra mensajes o puede fallar; en reportes puede ir dentro de Preguntas frecuentes | Formato fijo: mensaje tal como se ve en pantalla, causa en palabras comunes, qué hacer. | `ayuda-articulo.vue:120` ("Si te pasa esto…"), `datos/guia-no-veo.js:31-64`, `datos/equipos.js:56-72`, `ayuda-tabla-errores.vue:6-8` |
-| 8 | Si no ves una opción | Obligatoria | Qué hacer cuando falta el menú, el botón o la pantalla (botón gris, menú ausente, pantalla de "No tenés acceso"), y a quién pedirlo, sin nombrar permisos internos. | Párrafo de `certificados.blade.php:60-63`; pantalla `resources/views/errors/403.blade.php:22-24`; guía `datos/guia-no-veo.js` |
-| 9 | De dónde salen los datos | Opcional (recomendada en reportes y pantallas de consulta) | Qué pantallas o informes alimentan lo que se ve y qué se excluye. | `costuras.blade.php:171-180` |
-| 10 | Preguntas frecuentes | Opcional | Una pregunta por síntoma ("Un certificado no aparece en el listado"), respuesta corta con el paso concreto. | `certificados.blade.php:135-145`, `costuras.blade.php:185-215`, `partes.blade.php:140-153` |
-| 11 | Artículos relacionados | Obligatoria | Lista de enlaces (`ayuda_links`). El **último** enlace es siempre "Volver al índice de ayuda" (o "Volver al índice de reportes" en un reporte). | `certificados.blade.php:147-156`, `reportes.blade.php:43-52` |
+| 0 | Encabezado (hero) | Obligatoria | `hero.titulo` (h1), `hero.descripcion`, `ir_a` | Nombre de la pantalla como figura en el menú y 1 a 2 oraciones: qué es y para qué sirve. `ir_a` agrega el botón "Ir a …" arriba y abajo de la ayuda. |
+| 1 | ¿Qué podés hacer en esta pantalla? | Obligatoria | `acciones` | Lista corta (3 a 6 ítems) de `{ icono, titulo, detalle }`. Cada título empieza con un verbo. |
+| 2 | Antes de empezar | Obligatoria si la pantalla depende de datos o accesos previos | `dependencias` (+ `dependencias_intro`) | Qué tiene que existir antes y a qué ayuda ir para prepararlo. |
+| 3 | Cómo entrar y quién puede verlo | Obligatoria | `acceso` (`texto`, `items`, `callouts`, `cliente`) | Camino exacto por el menú lateral (copiado textual) y, en palabras comunes, qué ve cada perfil. Sin nombres internos de permisos (sección 6). |
+| 4 | Cómo usarlo paso a paso | Obligatoria | `pasos` (+ `pasos_intro`, `pasos_callouts`) | Pasos `{ titulo, detalle, resultado, demo }`: una acción por paso y qué se va a ver (`resultado`). La demo del paso va en `demo: { componente, props }`. |
+| 5 | Secciones destacadas (explicación central) | Opcional | `secciones_destacadas` | Explicación propia del tema antes de los campos. Con `componente` o `html` puntual. |
+| 6 | Cómo leer la pantalla / Lo que cargás en la pantalla | Obligatoria si hay campos, columnas o tarjetas | `bloques` (+ `bloques_intro`) | Bloques `{ titulo, icono, descripcion, campos: [{ nombre, detalle, obligatorio }] }`. La leyenda "* Obligatorio" sale sola si algún campo lo es. |
+| 7 | Así se ve la pantalla | Obligatoria con demo (sección 7) | `demo` / `demoProps`, o `demos` | Demo que replica la pantalla real. |
+| 8 | Botones y qué hace cada uno | Obligatoria si la pantalla tiene botones | `botones` | `{ label, icono, estilo, descripcion }`; solo botones que existen. |
+| 9 | ¿Cuándo podés editar? | Opcional | `estados` (+ `estados_intro`, `transiciones`) | Solo si el código implementa bloqueos por estado. |
+| 10 | Mensajes y errores (Si te pasa esto…) | Obligatoria si la pantalla muestra mensajes | `errores` | `{ mensaje, causa, solucion }` con el mensaje tal como se ve en pantalla. |
+| 11 | Lo que el sistema hace solo | Opcional | `calculos` | `{ que, como }`. |
+| 12 | Modificar después de guardar | Opcional | `edicion` | Texto y callouts. |
+| 13 | Qué cambia después de guardar | Obligatoria en pantallas que guardan, modifican o borran | `impacto` | Qué aviso aparece, qué cambia en otras pantallas, qué se puede y qué no se puede deshacer. En una pantalla solo de consulta se omite y se dice en `acceso` o en `acciones` que solo lee. |
+| 14 | Secciones propias del tema | Opcional | `secciones_extras` | Secciones con título propio. HTML solo para listas o callouts puntuales. |
+| 15 | Si no ves una opción | Obligatoria | `no_veo` (+ `no_veo_intro`) | `{ mensaje, causa, solucion }`: menú o botón ausente, botón gris, "No tenés acceso", y a quién pedirlo sin nombrar permisos internos. |
+| 16 | Preguntas frecuentes | Opcional | `faq` | `{ p, r }`: una pregunta por síntoma, respuesta corta con el paso concreto. |
+| 17 | También te puede interesar | Obligatoria | `relacionados` | `{ titulo, ruta }`. Incluir el índice de ayuda (`/ayuda_general`) o el de la familia. |
 
-Secciones propias del tema (por ejemplo "Facturación de certificados", `certificados.blade.php:110-133`) se permiten **entre las secciones 4 y 6**, con el mismo contenedor y un título que diga qué es. No reemplazan a las obligatorias.
+Los `demos` extra (`despues_de`) se insertan después de la sección que indica, así que no cambian el orden de la tabla. El botón "Volver" y el aviso "Algunas partes de esta guía no se muestran" (secciones con `permiso` que el usuario no tiene) los pone el componente solos.
 
-Pregunta guía (recomendada, no obligatoria): cerrar la bajada del hero con la pregunta que la pantalla ayuda a responder, como en `costuras.blade.php:17` y `:26` ("¿esta costura ya fue ensayada?…").
+Tablas de apoyo ya incluidas en el componente: `ayuda-tabla-dependencias`, `ayuda-tabla-estados`, `ayuda-tabla-errores`, `ayuda-tabla-impacto`, `ayuda-relacionados`, `ayuda-guia-pasos`, `ayuda-callout`, `ayuda-seccion`.
+
+Pregunta guía (recomendada): cerrar `hero.descripcion` con la pregunta que la pantalla ayuda a responder.
 
 ### 2.3 Reglas de armado
 
-- Una ayuda por pantalla. Si una misma ayuda cubre varias pantallas (normas ×3, asistencia ×6; REL 8 punto 17), la página dice **al principio** cuáles son y qué diferencia hay entre ellas.
-- El título de la página (h1) es el nombre de la pantalla **como figura en el menú lateral** (`resources/views/layouts/enod/partials/sidebar-menu.blade.php`; por ejemplo `:295` "Certificados"), no un nombre inventado. Excepción que ya existe: las ayudas de reportes titulan "Reporte de …" (`certificados.blade.php:8` dice "Reporte de Certificados" y el menú dice "Certificados"); en reportes se conserva ese prefijo.
-- Los textos de ayuda no prometen funciones futuras ni dejan marcadores como "Captura pendiente" o "Imagen a agregar" (hoy invisibles por `show_visuals`, `intro_simple.blade.php:14`, y `estadisticas_soldaduras.blade.php:159,204`; REL 8 punto 26).
+- **Una ayuda = un archivo `datos/<entidad>.js` + una vista Blade mínima** (sección 9). El archivo se registra en `datos/index.js`. No se escribe HTML a mano para lo que el componente ya dibuja; `html` en `secciones_extras` o `secciones_destacadas` solo para listas o párrafos puntuales.
+- Una misma ayuda puede cubrir varias pantallas parecidas con **variantes** (`variantes: [{ id, label, hero? }]`): las claves `acciones`, `pasos`, `bloques`, `botones`, `errores`, `no_veo`, `dependencias`, `impacto`, `calculos`, `acceso`, `edicion` y `demo` pueden ser un objeto indexado por `id` de variante en vez de una lista. La ayuda dice **al principio** cuáles son las pantallas y qué diferencia hay.
+- El título (`hero.titulo`) es el nombre de la pantalla **como figura en el menú lateral** (`resources/views/layouts/enod/partials/sidebar-menu.blade.php`). En reportes se conserva el prefijo "Reporte de …".
+- Los textos no prometen funciones futuras ni dejan marcadores como "Captura pendiente".
 - Cada sección debe poder entenderse sola: no usar "como vimos arriba".
+- Tildes, ñ y voseo obligatorios también **dentro de los `.js`** (sección 5).
+- Los textos de los `.js` se escriben como texto plano; el componente los muestra tal cual (no interpreta HTML salvo en `html` de secciones destacadas o extras y en `contenido` de los callouts de `edicion`).
 
 ---
 
 ## 3. Formato a usar y qué hacer con los otros
 
-### 3.1 Los cuatro formatos que conviven (REL 5.1)
+### 3.1 Los formatos que conviven (REL 5.1)
 
-| Letra | Formato | Dónde vive el contenido | Cantidad |
+| Letra | Formato | Dónde vive el contenido | Estado desde el 2026-12-21 |
 |---|---|---|---|
-| A | Blade escrita a mano, con las clases globales `ayuda_*` (la de los reportes) | En la vista Blade (`resources/views/ayuda/reportes/*.blade.php`) | 4 reportes + hub |
-| B | Blade + "Resumen funcional" + demo Vue | Arrays PHP del controlador (`functionalSections`, `legacyFunctionalSummary`, `AyudaController.php:115` y `:217`) | 14 rutas |
-| C | Artículo Vue `<ayuda-articulo entidad="…">` | Archivos `resources/js/components/ayuda/datos/*.js` | 15 rutas |
-| D | `intro_simple` | 100% arrays del controlador (`AyudaController.php:90-113`) | 32 rutas |
+| Artículo (antes "C") | `<ayuda-articulo entidad="…">` | `resources/js/components/ayuda/datos/*.js` | **Formato base.** Toda ayuda nueva y corregida. |
+| A | Blade escrita a mano con clases globales `ayuda_*` (reportes y las 12 reescritas del 2026-12-18) | En la vista Blade | Se conserva hasta migrarla (3.3). |
+| B | Blade + "Resumen funcional" + demo Vue | Arrays PHP del controlador (`functionalSections`, `legacyFunctionalSummary`) | Se migra a artículo. |
+| D | `intro_simple` | 100% arrays del controlador | Se migra a artículo. |
 
-(Hay además 14 vistas `en_construccion` sin ruta; son código muerto y no se usan, REL 5.1 fila E.)
+(Hay además 14 vistas `en_construccion` sin ruta: código muerto, no se usan, REL 5.1 fila E.)
 
-### 3.2 Elección: formato A para ayudas nuevas y corregidas
+### 3.2 Elección: artículo Vue para ayudas nuevas y corregidas
 
-**Se usa el formato A (Blade a mano con clases globales `ayuda_*`) para toda ayuda nueva y para toda ayuda de formato B o D que haya que reescribir.** Los motivos, todos comprobables:
+**Se usa el artículo Vue (`ayuda-articulo` + `datos/*.js`) para toda ayuda nueva y para toda ayuda que se corrija o se reescriba.** Motivos:
 
-1. **Es el que el usuario ya aprobó visualmente en último término.** Las ayudas de reportes con demos son la referencia más reciente y `docs/ui-standard-v1.md:35` las fija como patrón.
-2. **No agrega estilos ni clases nuevas.** Usa solo la hoja global `estilos_ayuda.css` (`.ayuda_enod` `:6`, `.ayuda_hero` `:124`, `.ayuda_section` `:166`, `.ayuda_panel` `:214`, `.ayuda_links` `:273`), la misma que ya usan B y D (`intro_simple.blade.php:26`, `:36`, `:71`). Pasar B/D a A mantiene el aspecto.
-3. **Los cambios de texto no requieren compilar assets.** Corregir una ayuda Blade es editar la vista. Los artículos C viven dentro del bundle de JS y cada corrección de texto exige compilar (`resources/js/app.js:389`, `ayuda-articulo.vue:190`). La mayoría de las correcciones de la auditoría son de texto (AUD 8.1).
-4. **El texto queda en un archivo revisable**, no repartido en arrays PHP de 8 a 11 argumentos posicionales (`AyudaController.php:115`, `:217`; REL 8 punto 18) ni con títulos que cambian el estilo por coincidir con un texto exacto (`functional_summary.blade.php:18-23`, `intro_simple.blade.php:61-67`; REL 8 punto 15).
-5. **Admite variantes por perfil y demos interactivas**: `@if($user->hasRole('Cliente'))` (`costuras.blade.php:9`, `:19`, `:28`; `partes.blade.php:9`, `:17`, `:22`, `:90`), `@can` para mostrar el botón de entrada (`costuras.blade.php:29-35`) y componentes `ayuda-demo-*` (`costuras.blade.php:114`, `certificados.blade.php:80`).
-6. **El controlador ya tiene el patrón**: un método de una línea con `returnAyudaView('ayuda.reportes.certificados', "", "")` (`AyudaController.php:3147-3150`), que además entrega `$user` a la vista (`AyudaController.php:72-88`).
+1. **Es el diseño y el mecanismo que el usuario eligió** (decisión del 2026-12-21, 11.0).
+2. **Consistencia automática**: estructura, orden y lenguaje visual forzados por el componente; escribir es cargar datos y no maquetar.
+3. **Variantes y permisos resueltos**: variantes en un solo archivo, `permiso` por sección, ítem o botón de "Ir a…", y texto por perfil (`perfil`, `cliente`, 6.2). El componente ya lee el perfil de `window.Laravel.es_cliente`.
+4. **El texto queda en un archivo revisable**, no repartido en arrays PHP posicionales ni en HTML.
+5. **Cubre todas las secciones obligatorias** (2.2), incluidas las que antes solo resolvía el formato A: pasos con resultado y demo, preguntas frecuentes, "Si no ves una opción", acceso, demos múltiples y títulos configurables.
 
-Lo que el formato A **no trae resuelto** y el estándar corrige con lo que ya existe:
+**Costo asumido.** El contenido vive dentro del bundle de JS: **cada cambio de texto, de demo o de datos exige `npm run prod` y commitear `public/js/app.js` y `public/mix-manifest.json`** (`resources/js/app.js` importa el componente y los datos). Por eso las ayudas que cambian seguido se dejan en formato A hasta estabilizarse (3.3). Hay que cuidar los conflictos de `public/js/app.js` entre ramas: se resuelven volviendo a compilar.
 
-- Sus textos actuales no llevan tildes (`certificados.blade.php:47` "¿Para que sirve?", `:58` "Como entrar", `:149` "Articulos"): se corrige por redacción (sección 5), no por formato.
-- No tiene botón "Volver" (AUD 3, "FUERA DE PRODUCCIÓN"): se agrega `<enod-back-button>`, que ya existe (sección 4).
-- Carga el estilo del botón "Ir al reporte real" en un `<style>` copiado en cada vista (`certificados.blade.php:23-43`, `costuras.blade.php:38-58`; REL 5.4). Mientras no se decida moverlo a la hoja global (sección 11), se **copia sin cambios** de `certificados.blade.php:23-43`.
-
-### 3.3 Qué hacer con los otros formatos (lineamiento, sin migración)
+### 3.3 Qué hacer con los otros formatos y con las ayudas ya existentes
 
 | Formato | Lineamiento |
 |---|---|
-| **C (artículo Vue)** | **Se conserva donde está.** Es de las mejor evaluadas (AUD 6, "Mejores en comprensión") y tiene filtro por permiso por sección (`ayuda-articulo.vue:251-257`). Cuando una ayuda C necesite correcciones, se corrige **en su archivo `datos/*.js`** aplicando las secciones 5 a 8 de este estándar. No se crean ayudas C nuevas, salvo que la persona responsable pida mantener un conjunto de guías con el mismo diseño (por ejemplo, otra guía de roles junto a `gestionar-roles.js`). |
-| **B (Blade + resumen funcional)** | No se usa para ayudas nuevas. Si hay que corregir una ayuda B, se reescribe como A (misma ruta, mismo nombre de ruta, vista nueva) y se elimina su array del controlador en la misma tarea. Mientras no se corrija, queda como está. |
-| **D (`intro_simple`)** | Igual que B: no se usa para nuevas; al corregirla, se reescribe como A. No se usa el partial `partials/action_items.blade.php` en páginas nuevas porque dibuja botones por palabra clave que no siempre existen en la pantalla (AUD 6, "Botones decorativos"). |
-| **E (`en_construccion`)** | No se crea nunca más. Son vistas huérfanas (REL 5.1 y 8 punto 23). |
+| **Artículo** | Es la base. Se corrige en su `datos/*.js` aplicando las secciones 5 a 8. |
+| **A (Blade a mano)** | **Se conserva hasta que se migre.** Las **ayudas de partes** (crear y visualizar parte, reporte de partes) quedan en A hasta que su texto se estabilice, porque cambian seguido y cada ajuste en artículo exige compilar. Las demás A (reportes, las 12 reescritas del 2026-12-18) se **migran por etapas** a artículo, trasladando casi 1 a 1 el contenido ya validado contra el código (títulos de errores con el mensaje real, pasos, preguntas frecuentes); las demos `ayuda-demo-*` no cambian porque ya son componentes Vue. No se crean ayudas A nuevas. |
+| **B (Blade + resumen funcional)** | No se usa para ayudas nuevas. Se reescribe como artículo (misma ruta y mismo nombre de ruta) y se elimina su array del controlador en la misma tarea. |
+| **D (`intro_simple`)** | Igual que B. No se usa el partial `partials/action_items.blade.php` en páginas nuevas porque dibuja botones por palabra clave que no siempre existen en la pantalla. |
+| **E (`en_construccion`)** | No se crea nunca más. Son vistas huérfanas. |
 
-Este lineamiento no pide tocar ninguna ayuda hoy. La limpieza de código muerto es una tarea aparte.
+Orden de migración acordado: primero lo ya publicado (B y D, y Crear OT, que vuelve a artículo con el contenido ya validado de `crear_ot.blade.php`, **sin** recuperar el `ot.js` viejo, que afirmaba cosas falsas); al final las 12 reescritas en formato A. Mientras una ayuda no se migre, queda como está.
 
 ---
 
 ## 4. Componentes y clases a reutilizar
 
-Todo lo de esta tabla **ya existe**. Cada fila dice dónde está definido y dónde se usa como ejemplo.
+Todo lo de esta sección **ya existe**. Cada fila dice dónde está definido.
 
-### 4.1 Estructura de la página (formato A)
+### 4.1 Estructura de la página
 
-| Elemento | Qué usar | Definición | Ejemplo de uso |
-|---|---|---|---|
-| Layout | `@extends('layouts.enod.master')` y `@section('contenido')` | `resources/views/layouts/enod/master.blade.php` (hoja de ayuda cargada en `:43`) | `certificados.blade.php:1-3` |
-| Contenedor Vue | `<div id="app">` envolviendo todo. Hace falta para que funcionen las demos y los componentes Vue dentro del Blade | `resources/js/app.js:1698` (monta `#app`) | `certificados.blade.php:5` y cierre `:158` |
-| Contenedor de ayuda | `<div class="ayuda_enod">`: tipografía Montserrat, ancho máximo 980 px, centrado | `estilos_ayuda.css:6` | `certificados.blade.php:6` |
-| Hero | `<div class="ayuda_hero">` con `<h1>` y uno o dos `<p>`: fondo blanco, borde izquierdo amarillo de 3 px | `estilos_ayuda.css:124-136` (h1 con borde amarillo `:32`) | `certificados.blade.php:7-12` |
-| Sección y panel | `<section class="ayuda_section"><div class="ayuda_panel"><h2>…</h2>…</div></section>` | `estilos_ayuda.css:166` y `:214` | `certificados.blade.php:45-54` |
-| Subtítulo de paso | `<h3>1. Elegir los filtros</h3>`, en mayúsculas por la hoja | `estilos_ayuda.css:50` | `certificados.blade.php:71` y `:82` |
-| Listas | `<ul>` / `<li>` dentro del panel; `<strong>` para nombres de campos y botones tal como figuran en pantalla | `estilos_ayuda.css:15` (li) | `certificados.blade.php:73-77` |
-| Variantes de panel | `ayuda_panel--route` (recorrido), `ayuda_panel--required` (obligatorio), `ayuda_panel--blocked` (bloqueado por estado o permiso). Opcionales; si se usan, solo con ese significado y dejando que la persona responsable las vea en pantalla | `estilos_ayuda.css:222`, `:230`, `:239`; hoy se aplican por título en B y D (`intro_simple.blade.php:61-67`) y en A se escribe la clase a mano | Sin uso actual en A (ver sección 11) |
+| Elemento | Qué usar | Definición |
+|---|---|---|
+| Vista Blade | `@extends('layouts.enod.master')`, `@section('contenido')`, `<div id="app">`, `<div class="ayuda_enod">` y `<ayuda-articulo entidad="…">`. La vista **no lleva contenido**: solo la entidad y las rutas (sección 9). | `resources/views/ayuda/visualizar_ot.blade.php` |
+| Componente | `ayuda-articulo` (registrado globalmente en `resources/js/app.js`). Props: `entidad` (clave en `datos/index.js`), `variante` (inicial, opcional) y `rutas` (objeto `{ clave: url }` armado en Blade con `route()`). | `comunes/ayuda-articulo.vue` |
+| Datos | Un archivo por entidad, registrado en `datos/index.js`. | `resources/js/components/ayuda/datos/` |
+| Botón "Volver" | Lo incluye el componente (`<enod-back-button fallback-url="/ayuda_general">`). No se agrega en la vista. | `ayuda-articulo.vue` |
+| Estilos | Los del componente (CSS `scoped`) más la hoja global `estilos_ayuda.css` para el contenedor `ayuda_enod`. **No se agregan clases ni estilos nuevos** por ayuda. | `resources/css/estilos_ayuda.css` |
 
-### 4.2 Botón "Ir a la pantalla"
+### 4.2 Botón "Ir a la pantalla" (`ir_a`)
 
-**Se usa el botón de los reportes**, tal cual: enlace `<a class="ayuda_ir_reporte_btn">` con ícono `fa fa-external-link`, dentro de `@can(...)` del permiso que la **pantalla** exige, para que no aparezca a quien no puede entrar.
+Se usa la clave `ir_a` del artículo: `{ label, ruta, ruta_key, icono, permiso }`. El botón aparece arriba y al pie de la ayuda.
 
-- Marcado: `certificados.blade.php:14-20`. Estilo (píldora naranja `#d99000`): `certificados.blade.php:23-43` (copiado igual en `costuras.blade.php:38-58` y `partes.blade.php:33-52`).
-- El texto del botón es **"Ir a la pantalla"** salvo en los reportes, que conservan "Ir al reporte real".
-- Se descartan, para no tener un tercer estilo: el botón amarillo "Ir al sistema" de los artículos C (`ayuda-articulo.vue:15`, `:326-347`), porque está en CSS `scoped` y no se puede usar desde Blade, y el partial `action_items` (sección 3.3).
-- Cuando la ruta de la pantalla pide un parámetro, se pasa el mismo que usa el menú (`costuras.blade.php:31` usa `route('reporte-costuras','0')`; la ayuda de estadísticas hoy lo omite, AUD 4 "Estadísticas").
+- **Ruta**: se pasa desde Blade con `route()` (`:rutas='@json(["tablero" => route("dashboard")])'`) y se enlaza con `ruta_key: 'tablero'`. La `ruta` escrita a mano en el `.js` queda solo como respaldo; la fuente es `route()`, así un cambio de URL no deja enlaces rotos. Lo mismo vale para los `relacionados` (`ruta_key`).
+- **Permiso**: `permiso:` con el que exige la **pantalla** (texto o lista), para que el botón no aparezca a quien no puede entrar. Se evalúa con `this.$can(...)`.
+- **Texto**: "Ir a …" con el nombre de la pantalla (ej. "Ir al tablero de OT"). Cuando la pantalla pide parámetro, la ruta lleva el mismo que usa el menú.
+- Se descartan el botón `ayuda_ir_reporte_btn` de las vistas A y el partial `action_items`: en el artículo el botón sale del componente.
 
 ### 4.3 Botón de ayuda dentro de la pantalla (`enod-help-button`)
 
-- Componente: `resources/js/components/enod-help-button.vue`. Recibe `url` (obligatoria) y `title` (por defecto "Ver ayuda de esta pantalla"; `:12-16`). Se mueve solo al `.content-header` de la pantalla y se ve como píldora amarilla con ícono `fa-question-circle` y el texto "Ayuda" (`:3-6`, `:17-25`, `:42-55`); en pantallas de 480 px o menos queda solo el ícono (`:61-64`). Registrado en `resources/js/app.js:395`.
+- Componente: `resources/js/components/enod-help-button.vue`. Recibe `url` (obligatoria) y `title` (por defecto "Ver ayuda de esta pantalla"). Se mueve solo al `.content-header` de la pantalla y se ve como píldora amarilla con ícono `fa-question-circle` y el texto "Ayuda" (en pantallas de 480 px o menos queda solo el ícono). Registrado en `resources/js/app.js`.
 - Uso en la vista de la pantalla, dentro de `#app` y antes del componente principal: `<enod-help-button url="{{ route('ayuda-reportes-certificados') }}">` (`resources/views/reporte-certificados/certificados.blade.php:7`; también `equipos.blade.php:7`).
-- Reglas: **un botón por pantalla**; debe abrir la ayuda **de esa** pantalla (no la de otro tema: hoy el tablero abre el índice, `dashboard.blade.php:7`, y OT Internos de equipo abre la de vehículos, `ot-interno-equipos/index.blade.php:6`; AUD 5.2); y quien ve el botón tiene que poder abrir la ayuda (sección 6.4). Agregar botones a las pantallas que no lo tienen es una decisión aparte (sección 11).
+- Reglas: **un botón por pantalla**; debe abrir la ayuda **de esa** pantalla; y quien ve el botón tiene que poder abrir la ayuda (6.4). Agregar botones a pantallas que no lo tienen es una decisión aparte (11.1).
 
-### 4.4 Demos `ayuda-demo-*`
+### 4.4 Demos
 
-- Archivos: `resources/js/components/ayuda/ayuda-demo-<tema>.vue`; se registran en `resources/js/app.js` (por ejemplo `:324-329` para los de costuras, partes y certificados) y se usan como etiqueta dentro de un paso (`certificados.blade.php:80` y `:106`).
-- Modelos a copiar: tabla con detalle e interacción, `ayuda-demo-tabla-reporte-certificados.vue` (etiqueta `:3`, caja `:4-39`, paginado `:40-45`, ventana `:46-80`, leyenda `:81-85`); filtros, `ayuda-demo-certificados-filtros.vue` (leyenda `:36`); formulario y listado de maestro, `ayuda-demo-equipos.vue` (datos de ejemplo `:85-86`).
-- Reglas completas en la sección 7. Toda demo nueva o modificada requiere compilar los assets (`npm run prod`) y commitear el compilado, igual que el resto de los cambios de frontend.
+- **Una demo** por variante: clave `demo: 'ayuda-demo-<tema>'` (o un objeto indexado por variante) y `demoProps`. Se dibuja en la sección "Así se ve la pantalla".
+- **Varias demos**: clave `demos: [{ despues_de, componente, props, titulo, variante, permiso }]`. `despues_de` es la sección tras la que se inserta: `acciones`, `dependencias`, `acceso`, `pasos`, `bloques`, `botones`, `errores` o `no_veo`. `variante` limita la demo a una pestaña y `permiso` la filtra como cualquier ítem.
+- **Demo dentro de un paso**: `pasos[i].demo = { componente, props }` (la tabla en tres estados dentro de pasos distintos, por ejemplo).
+- Archivos: `resources/js/components/ayuda/ayuda-demo-<tema>.vue`, registrados en `resources/js/app.js`. Modelos: `ayuda-demo-tablero-ot.vue` (tablero con tarjetas y tabla de OT), `ayuda-demo-tabla-reporte-certificados.vue` (tabla con detalle e interacción), `ayuda-demo-equipos.vue` (formulario y listado de maestro).
+- Reglas completas en la sección 7. Toda demo nueva o modificada requiere `npm run prod` y commit del compilado.
 
 ### 4.5 Avisos destacados
 
-- Para un aviso que no puede pasarse por alto (acción que no se deshace, dato que se borra), usar `<ayuda-callout tipo="warning|irreversible">`. Existe en `resources/js/components/ayuda/comunes/ayuda-callout.vue:17-21` (tipos `info`, `tip`, `warning`, `error`, `irreversible`; íconos `:26-31`), está registrado globalmente (`resources/js/app.js:380`) y lo usan los artículos C (`ayuda-articulo.vue:35`, `:136`).
-- Dentro de una vista Blade A, el componente funciona porque la página está envuelta en `<div id="app">`. Su estilo es el de los artículos C (borde amarillo y fondo `#fffdf5`).
-- No se usa `.ayuda_notice` (`estilos_ayuda.css:261`): existe en la hoja pero ninguna vista lo usa hoy.
-- Un aviso va **solo** cuando hace falta. Si todo es "importante", nada lo es.
+- `ayuda-callout` (tipos `info`, `tip`, `warning`, `error`, `irreversible`; `comunes/ayuda-callout.vue`). En el artículo se usan dentro de `acceso.callouts`, `pasos_callouts` y `edicion.callouts`; el aviso "Algunas partes de esta guía no se muestran" lo genera el componente.
+- Un aviso va **solo** cuando hace falta (acción que no se deshace, dato que se borra). Si todo es importante, nada lo es.
+- No se usa `.ayuda_notice` de la hoja global (sin uso).
 
 ### 4.6 Pasos, errores y tablas
 
-- Pasos: en A son `<h3>` numerados (`certificados.blade.php:71`). Si una guía necesita pasos con numeración visual (por ejemplo "qué revisar, en este orden"), se puede usar `<ayuda-guia-pasos :pasos="…">` (`resources/js/components/ayuda/ayuda-guia-pasos.vue:4-12`, props `:26-30`; registrado en `app.js:392`; uso en `datos/guia-no-veo.js:17-27`).
-- Mensajes y errores: en A se escribe como `<h3>` con el mensaje y una lista "Causa / Qué hacer" (`costuras.blade.php:189-213`). Si hay tres o más mensajes y la persona responsable lo aprueba visualmente, se puede usar `<ayuda-tabla-errores :errores='@json([...])'>` (tres columnas "Mensaje / situación", "Causa", "Cómo resolverlo", `ayuda-tabla-errores.vue:6-8`; registrado en `app.js:385`).
-- Tablas de ejemplo de columnas: `table table-striped table-condensed` (`docs/ui-standard-v1.md:33`; `ayuda-demo-tabla-reporte-certificados.vue:9`). Insignias de estado: `ayuda_demo_badge--success|warning|danger|muted|default` (`estilos_ayuda.css:406-410`).
+- Pasos: clave `pasos` (componente `ayuda-guia-pasos`, con `resultado` y `demo` por paso opcionales; un paso solo con `titulo` y `detalle` sigue funcionando).
+- Mensajes y errores: clave `errores` y `no_veo` (`ayuda-tabla-errores`: columnas "Mensaje / situación", "Causa", "Cómo resolverlo"). El mensaje se copia tal como lo ve la persona en pantalla.
+- Dependencias, estados e impacto: `ayuda-tabla-dependencias`, `ayuda-tabla-estados`, `ayuda-tabla-impacto`.
+- Tablas de ejemplo de columnas dentro de una demo: `table table-striped table-condensed` (`docs/ui-standard-v1.md:33`). Insignias de estado: `ayuda_demo_badge--success|warning|danger|muted|default`.
 
 ### 4.7 Artículos relacionados y volver al índice
 
-- Artículos relacionados: `<ul class="ayuda_links">` con `<li><a href="{{ route('…') }}">…</a></li>` (`certificados.blade.php:150-154`; estilo con el "›" amarillo en `estilos_ayuda.css:273-292`). En artículos C el equivalente es `ayuda-relacionados` (`ayuda-relacionados.vue:2-6`; `ayuda-articulo.vue:161-166`).
-- Volver al índice: dos cosas, ambas ya existentes.
-  - Último enlace de la lista de relacionados: "Volver al índice de ayuda" (`route('ayuda-general')`, `routes/ayuda.php:5`) o, dentro de reportes, "Volver al índice de reportes" (`certificados.blade.php:153`, `route('ayuda-reportes')`, `routes/ayuda.php:68`).
-  - El botón de volver del encabezado de la pantalla: `<enod-back-button fallback-url="/ayuda_general">` como primera línea dentro de `#app` (patrón de las ayudas B, por ejemplo `resources/views/ayuda/buscar_formularios.blade.php:6`; componente `resources/js/components/enod-back-button.vue:1-8` y props `:12-21`; registrado en `app.js:111`). Los reportes hoy no lo tienen (AUD 3, "FUERA DE PRODUCCIÓN"); agregarlo es parte de corregirlos.
-  - Las clases `ayuda_backbar` / `ayuda_backbtn` de la hoja (`estilos_ayuda.css:74-96`) **no se usan**: hoy solo las referencia un partial sin uso (`resources/views/layouts/enod/partials/help-back.blade.php`).
+- Clave `relacionados` (`ayuda-relacionados`), con `{ titulo, ruta | ruta_key }` y `permiso` opcional.
+- El botón "Volver" del encabezado (`enod-back-button`, `fallback-url="/ayuda_general"`) lo pone el componente. Se recomienda incluir en `relacionados` un enlace al índice de ayuda o al de la familia ("Volver al índice de reportes", `route('ayuda-reportes')`).
 
 ### 4.8 Índices y ruta
 
-- Una ayuda nueva suma: ruta con nombre en `routes/ayuda.php` (patrón `:70-72`), método de una línea en `AyudaController.php` (patrón `:3147-3150`), enlace en el índice que corresponda (`resources/views/ayuda/reportes.blade.php:23-26` para reportes; `ayuda_general.blade.php` para el resto) y el botón `enod-help-button` en la pantalla (4.3).
-- Si se agrega la ayuda al índice general, el enlace respeta el permiso de la pantalla (sección 6.4).
+- Una ayuda nueva suma: archivo `datos/<entidad>.js` y su registro en `datos/index.js`; vista Blade mínima (sección 9); ruta con nombre en `routes/ayuda.php`; método de una línea en `AyudaController.php` (`return $this->returnAyudaView('ayuda.<tema>', "", "");`); enlace en el índice que corresponda (`ayuda_general.blade.php` o `ayuda/reportes.blade.php`); botón `enod-help-button` en la pantalla (4.3); y `npm run prod` con el compilado.
+- Si se agrega la ayuda al índice general, el enlace respeta el permiso de la pantalla (6.4).
+- Al migrar una ayuda B o D se **borra su array del controlador** en la misma tarea. Las rutas, los permisos del constructor del controlador y los botones de ayuda de las pantallas **no se cambian** por el solo hecho de migrar el formato.
 
 ---
 
@@ -296,7 +301,7 @@ La ayuda explica **qué ve cada perfil de usuario**, en palabras de la persona, 
 |---|---|
 | La opción de menú no aparece | "Si no ves Reportes > Certificados en el menú, tu usuario no tiene habilitado este reporte. Pedile a quien administra los accesos que lo revise." (en lugar de `certificados.blade.php:60-63`, que nombra `R_certificados_partes`) |
 | Solo algunos usuarios pueden modificar | "Quienes pueden modificar certificados ven el botón de facturación. El resto ve el estado como texto." (hecho verificado en `resources/js/components/reportes/reporte-certificados.vue:115` y `:294`) |
-| El perfil Cliente ve otra cosa | Una bajada y una frase propias para Cliente, con `@if($user->hasRole('Cliente'))` (`partes.blade.php:9-22`, `:90-92`; `costuras.blade.php:9-28`). El reporte de Certificados todavía no la tiene (AUD 4 y 7) |
+| El perfil Cliente ve otra cosa | En el artículo: un ítem con `cliente: { … }` cambia esos campos cuando quien lee es un usuario cliente (ej. `acceso.cliente.texto`), y un ítem con `perfil: 'cliente'` o `perfil: 'interno'` se muestra solo a ese perfil. El perfil sale de `window.Laravel.es_cliente`, que ya expone el layout. En las ayudas en formato A sigue valiendo `@if($user->hasRole('Cliente'))` |
 | Un botón aparece gris | Una sección "Si no ves una opción" que diga que gris significa "tu usuario puede ver pero no modificar" (AUD 5.6) |
 | La pantalla muestra solo datos propios | Decirlo: "Solo ves las OT donde figurás como operador o ayudante" (hecho comprobado en `guia-no-veo.js:21`, `:33`) |
 | Aparece "No tenés acceso a esta pantalla" | Explicar que es normal si el usuario no tiene la pantalla habilitada y a quién pedirla (texto de `errors/403.blade.php:22-24`) |
@@ -307,7 +312,7 @@ La palabra "perfil" se usa solo para describir **qué ve la persona** (Cliente, 
 
 Solo en ayudas dirigidas a quien **administra** roles y permisos (`gestionar-roles.js`, `permisos-catalogo.js`, `guia-acceso-usuario.js`): ahí el nombre del permiso es el objeto de la ayuda. Esa decisión es razonable pero queda para confirmar con Sistemas (AUD 5.7).
 
-En el código (no en el texto visible) sí se usan nombres de permisos para decidir qué mostrar: `@can('R_costuras')` en la vista (`costuras.blade.php:29`) o `permiso:` por sección en los artículos C (`ayuda-articulo.vue:251-257`). El permiso que se usa ahí debe ser **el que exige la pantalla**.
+En el código (no en el texto visible) sí se usan nombres de permisos para decidir qué mostrar: `permiso:` (texto o lista) en cada ítem del artículo (`ir_a`, `errores`, `no_veo`, `relacionados`, `demos`, `secciones_extras`; se evalúa con `$can`), o `@can(...)` en una vista A. El permiso que se usa ahí debe ser **el que exige la pantalla**. Las secciones con `permiso` que el usuario no tiene se ocultan y el componente avisa "Algunas partes de esta guía no se muestran".
 
 ### 6.4 Lineamiento: el acceso a la ayuda debe coincidir con el de la pantalla
 
@@ -326,6 +331,7 @@ Esta es una **regla a cumplir al corregir ayudas**; no se implementa en esta eta
 
 - **Obligatoria** en ayudas de reportes y en pantallas con filtros, tabla o formulario donde reconocer lo que se ve es parte de entender el paso (`docs/ui-standard-v1.md:35`).
 - **Opcional** en pantallas con un único campo o botón.
+- Cómo se cargan: `demo` / `demoProps` (una por variante), `demos` con `despues_de` (varias, por sección) o `pasos[i].demo` (dentro de un paso); ver 4.4.
 - Una demo ilustra un paso; no reemplaza el texto del paso.
 
 ### 7.2 La demo replica la pantalla real
@@ -372,20 +378,21 @@ La revisión marca cada ítem con **Sí / No / No aplica**. Una ayuda no pasa a 
 - [ ] Oraciones cortas, un paso por acción, imperativo con voseo.
 
 **3. Instrucciones concretas y reproducibles**
-- [ ] Hay un paso a paso numerado desde cómo entrar hasta el resultado final.
+- [ ] Hay `pasos` numerados desde cómo entrar hasta el resultado final.
 - [ ] Cada paso dice qué hacer y qué se va a ver.
 - [ ] Hay un ejemplo con datos concretos donde la regla no es obvia.
 - [ ] Una persona que no conoce la pantalla pudo repetir los pasos sin ayuda de un compañero (prueba manual anotada: quién y cuándo).
 
 **4. Correspondencia entre permisos y contenido**
 - [ ] Dice qué ve cada perfil relevante (incluido Cliente si la pantalla lo trata distinto).
-- [ ] Dice qué pasa sin acceso y a quién pedirlo, sin nombrar permisos internos (6.2).
+- [ ] Dice qué pasa sin acceso y a quién pedirlo (`no_veo`), sin nombrar permisos internos (6.2).
 - [ ] El permiso de la pantalla y el de la ayuda coinciden, o la diferencia está anotada en el registro (6.4).
 - [ ] El botón "Ir a la pantalla" y las secciones por perfil usan el permiso que exige la pantalla.
 
 **5. Consistencia visual con ENOD**
-- [ ] Usa el formato A con las clases y componentes de la sección 4, sin clases nuevas ni estilos nuevos.
-- [ ] Tiene hero, secciones en el orden de la sección 2 y artículos relacionados con "Volver al índice".
+- [ ] Es un artículo (`ayuda-articulo` + `datos/*.js`) que usa las claves de la sección 2.2, sin clases nuevas ni estilos nuevos (o es una ayuda en formato A todavía no migrada, 3.3).
+- [ ] Tiene hero, las secciones obligatorias de la sección 2 y relacionados con enlace al índice; el botón "Ir a …" usa `route()` por `ruta_key` y el permiso de la pantalla.
+- [ ] Se corrió `npm run prod` y se commiteó el compilado (`public/js/app.js`, `public/mix-manifest.json`).
 - [ ] Tiene el botón de ayuda en la pantalla con el destino correcto.
 - [ ] Las demos replican la pantalla y llevan leyenda de ejemplo (7.2 y 7.3).
 - [ ] Revisada en pantalla (escritorio y ancho de celular) por la persona responsable de lo visual.
@@ -447,159 +454,117 @@ Ejemplo de cómo se llenaría una fila (**ejemplo, no es un registro real**): `/
 
 ---
 
-## 9. Plantilla de ejemplo (esqueleto Blade comentado)
+## 9. Plantilla de ejemplo (datos JS + vista Blade mínima)
 
-Basada en `resources/views/ayuda/reportes/certificados.blade.php` (estructura `:1-158`) con las secciones de la sección 2. Va **solo acá**; no existe como archivo. Los textos entre `<<…>>` se reemplazan; todo lo demás es el marcado real que ya usan las ayudas de reportes.
+Basada en la ayuda real de `visualizar_ot` (`resources/js/components/ayuda/datos/visualizar-ot.js` y `resources/views/ayuda/visualizar_ot.blade.php`). Va **solo acá**; no existe como archivo. Los textos entre `<<…>>` se reemplazan; todas las claves son opcionales (se omiten las que no apliquen, 2.2).
+
+### 9.1 Archivo de datos
+
+```js
+// resources/js/components/ayuda/datos/<entidad>.js
+export default {
+    // 0. Hero: nombre de la pantalla como figura en el menú + 1 o 2 oraciones
+    hero: {
+        titulo: '<<Nombre de la pantalla>>',
+        descripcion: '<<Qué es y para qué sirve, en 1 o 2 oraciones.>>',
+    },
+
+    // Botón "Ir a …": la ruta real viene de Blade (ruta_key); "ruta" es solo respaldo.
+    // "permiso" = el que exige la PANTALLA (opcional).
+    ir_a: { label: 'Ir a <<pantalla>>', ruta: '<</area/enod/...>>', ruta_key: 'pantalla', icono: 'clipboard', permiso: '<<permiso de la pantalla>>' },
+
+    // 1. ¿Qué podés hacer? (cada título empieza con un verbo)
+    acciones: [
+        { icono: 'search', titulo: '<<Buscar ...>>', detalle: '<<Cómo y qué filtra.>>' },
+    ],
+
+    // 2. Antes de empezar (si depende de algo previo)
+    dependencias_intro: '<<Para usar esta pantalla antes tiene que existir:>>',
+    dependencias: [ /* ver datos/equipos.js */ ],
+
+    // 3. Cómo entrar y quién puede verlo (sin nombres de permisos)
+    acceso: {
+        texto: 'Entrás desde el menú lateral, en "<<Menú > Opción>>". <<Qué ve cada perfil.>>',
+        cliente: { texto: '<<Lo mismo, dicho para un usuario de cliente.>>' },   // reemplaza "texto" si quien lee es cliente
+        items: [{ icono: 'list-alt', titulo: '<<Qué ves>>', detalle: '<<...>>' }],
+    },
+
+    // 4. Cómo usarlo paso a paso (una acción por paso + lo que se va a ver)
+    pasos_intro: '<<Para ... seguí este recorrido:>>',
+    pasos: [
+        { titulo: '<<Abrí la pantalla>>', detalle: '<<Tocá "..." en el menú lateral.>>', resultado: '<<Ves ...>>' },
+        { titulo: '<<Elegí ...>>', detalle: '<<...>>', resultado: '<<...>>',
+          demo: { componente: 'ayuda-demo-<<tema>>', props: {} } },       // demo dentro del paso (opcional)
+    ],
+
+    // 6. Lo que cargás / cómo leer la pantalla (el título se puede cambiar)
+    titulos: { bloques: '<<Título de la sección de campos>>' },
+    bloques: [
+        { titulo: '<<Bloque>>', icono: 'users', descripcion: '<<...>>',
+          campos: [
+              { nombre: '<<Campo>>', obligatorio: true, detalle: '<<Qué cargar.>>' },
+              { nombre: '<<Dato solo interno>>', perfil: 'interno', detalle: '<<...>>' },   // visible solo para ese perfil
+          ] },
+    ],
+
+    // 8. Botones (solo los que existen en la pantalla)
+    botones: [
+        { label: '<<Botón>>', icono: 'edit', estilo: '', descripcion: '<<Qué hace y cuándo se deshabilita.>>' },
+    ],
+
+    // 10. Mensajes tal como se ven en pantalla
+    errores: [
+        { mensaje: '<<Mensaje exacto>>', causa: '<<Por qué pasa.>>', solucion: '<<Qué hacer.>>' },
+    ],
+
+    // 13. Qué cambia después de guardar (si guarda, modifica o borra)
+    impacto: [ /* ver datos/equipos.js */ ],
+
+    // 15. Si no ves una opción (sin nombrar permisos internos)
+    no_veo_intro: '<<Casi siempre se debe a los accesos de tu usuario.>>',
+    no_veo: [
+        { mensaje: '<<No aparece ...>>', causa: '<<...>>', solucion: 'Pedile a quien administra los accesos que lo habilite si lo necesitás.' },
+    ],
+
+    // 16. Preguntas frecuentes
+    faq: [{ p: '<<¿Pregunta por síntoma?>>', r: '<<Respuesta corta con el paso concreto.>>' }],
+
+    // 14. Secciones propias del tema (HTML solo para listas o párrafos puntuales)
+    secciones_extras: [{ titulo: '<<Título>>', html: '<p><<...>></p>' }],
+
+    // 17. Relacionados (el último enlace lleva al índice)
+    relacionados: [
+        { titulo: '<<Otra ayuda>>', ruta: '<</otra_ayuda>>' },
+        { titulo: 'Volver al índice de ayuda', ruta: '/ayuda_general' },
+    ],
+
+    // 7. Demo que replica la pantalla (una) o varias con posición
+    demo: 'ayuda-demo-<<tema>>',
+    demoProps: {},
+    demos: [{ despues_de: 'botones', componente: 'ayuda-demo-<<otro>>', props: {}, titulo: '<<Título>>' }],
+};
+```
+
+Registro en `resources/js/components/ayuda/datos/index.js`: `import <entidad> from './<entidad>.js';` y la clave `'<entidad>': <entidad>` en el objeto exportado.
+
+### 9.2 Vista Blade mínima
 
 ```blade
-{{-- resources/views/ayuda/<carpeta>/<tema>.blade.php --}}
+{{-- resources/views/ayuda/<tema>.blade.php --}}
 @extends('layouts.enod.master')
 
 @section('contenido')
 
-{{-- #app: necesario para las demos y componentes Vue (certificados.blade.php:5) --}}
 <div id="app">
-{{-- Botón volver en el encabezado (patrón de buscar_formularios.blade.php:6) --}}
-<enod-back-button fallback-url="/ayuda_general"></enod-back-button>
-
-{{-- Contenedor de ayuda (estilos_ayuda.css:6) --}}
-<div class="ayuda_enod">
-
-    {{-- 0. HERO: nombre de la pantalla como figura en el menú + 1 o 2 oraciones --}}
-    <div class="ayuda_hero">
-        <h1><<Nombre de la pantalla>></h1>
-        @if($user->hasRole('Cliente'))
-        <p><<Bajada para el perfil Cliente: qué ve y qué viene resuelto (costuras.blade.php:9-18)>></p>
-        @else
-        <p><<Qué es y para qué sirve, en una o dos oraciones>></p>
-        @endif
-
-        {{-- Botón "Ir a la pantalla": con el permiso que exige la pantalla (certificados.blade.php:14-20) --}}
-        @can('<<permiso que exige la pantalla>>')
-            <p style="margin-top: 14px;">
-                <a href="{{ route('<<ruta-de-la-pantalla>>') }}" class="ayuda_ir_reporte_btn">
-                    <i class="fa fa-external-link"></i> Ir a la pantalla
-                </a>
-            </p>
-        @endcan
+    <div class="ayuda_enod">
+        <ayuda-articulo entidad="<entidad>" :rutas='@json(["pantalla" => route("<<nombre-de-la-ruta>>")])'></ayuda-articulo>
     </div>
-
-    {{-- Estilo del botón: copia sin cambios de certificados.blade.php:23-43 --}}
-    <style>
-        .ayuda_ir_reporte_btn { /* ...igual que certificados.blade.php:24-36... */ }
-        .ayuda_ir_reporte_btn:hover,
-        .ayuda_ir_reporte_btn:focus { /* ...igual que certificados.blade.php:37-42... */ }
-    </style>
-
-    {{-- 1. ¿PARA QUÉ SIRVE? (obligatoria) --}}
-    <section class="ayuda_section">
-        <div class="ayuda_panel">
-            <h2>¿Para qué sirve?</h2>
-            <ul>
-                <li><<Verbo + qué se puede hacer>></li>
-            </ul>
-        </div>
-    </section>
-
-    {{-- 2. ANTES DE EMPEZAR (si la pantalla depende de algo previo) --}}
-    <section class="ayuda_section">
-        <div class="ayuda_panel">
-            <h2>Antes de empezar</h2>
-            <ul>
-                <li><<Qué tiene que existir antes y enlace a la ayuda que lo explica>></li>
-            </ul>
-        </div>
-    </section>
-
-    {{-- 3. CÓMO ENTRAR Y QUIÉN PUEDE VERLO (obligatoria; sin nombres de permisos) --}}
-    <section class="ayuda_section">
-        <div class="ayuda_panel">
-            <h2>Cómo entrar y quién puede verlo</h2>
-            <p>Desde el menú lateral, entrá a <strong><<Menú>></strong> y luego a <strong><<Opción>></strong>.</p>
-            <p><<Qué perfil la ve, en palabras comunes. Ver sección 6.2 del estándar>></p>
-        </div>
-    </section>
-
-    {{-- 4. CÓMO USARLO PASO A PASO (obligatoria). La demo va dentro del paso que ilustra --}}
-    <section class="ayuda_section">
-        <div class="ayuda_panel">
-            <h2>Cómo usarlo paso a paso</h2>
-
-            <h3>1. <<Primera acción>></h3>
-            <ul>
-                <li><strong><<Campo o botón tal como se ve>>:</strong> <<qué es o qué hace>>.</li>
-            </ul>
-
-            <ayuda-demo-<<tema>>></ayuda-demo-<<tema>>>
-
-            <h3>2. <<Segunda acción>></h3>
-            <p><<Qué hacer y qué se va a ver>></p>
-        </div>
-    </section>
-
-    {{-- 5. CÓMO LEER LA PANTALLA / LA TABLA (si hay tabla, listado, estados o colores) --}}
-    <section class="ayuda_section">
-        <div class="ayuda_panel">
-            <h2>Cómo leer la tabla de resultados</h2>
-            <ul>
-                <li><strong><<Columna>>:</strong> <<qué muestra; si es un enlace, adónde lleva>>.</li>
-            </ul>
-        </div>
-    </section>
-
-    {{-- 6. QUÉ PASA AL GUARDAR (si la pantalla guarda, modifica o borra) --}}
-    <section class="ayuda_section">
-        <div class="ayuda_panel">
-            <h2>Qué pasa al guardar</h2>
-            <p><<Aviso que aparece, qué cambia en otras pantallas y qué no se puede deshacer>></p>
-            {{-- Aviso que no puede pasarse por alto (sección 4.5): --}}
-            <ayuda-callout tipo="warning" titulo="<<Título corto>>"><<Texto>></ayuda-callout>
-        </div>
-    </section>
-
-    {{-- 7. MENSAJES Y ERRORES FRECUENTES (patrón costuras.blade.php:189-213) --}}
-    <section class="ayuda_section">
-        <div class="ayuda_panel">
-            <h2>Mensajes y errores frecuentes</h2>
-            <h3><<Mensaje tal como se ve en pantalla>></h3>
-            <ul>
-                <li><strong>Por qué pasa:</strong> <<causa en palabras comunes>>.</li>
-                <li><strong>Qué hacer:</strong> <<acción concreta>>.</li>
-            </ul>
-        </div>
-    </section>
-
-    {{-- 8. SI NO VES UNA OPCIÓN (obligatoria) --}}
-    <section class="ayuda_section">
-        <div class="ayuda_panel">
-            <h2>Si no ves una opción</h2>
-            <ul>
-                <li><<Si no aparece en el menú: tu usuario no la tiene habilitada; pedile a quien administra los accesos>>.</li>
-                <li><<Si un botón está gris: podés ver pero no modificar>>.</li>
-            </ul>
-        </div>
-    </section>
-
-    {{-- 9. DE DÓNDE SALEN LOS DATOS (opcional) --}}
-    {{-- 10. PREGUNTAS FRECUENTES (opcional; patrón certificados.blade.php:135-145) --}}
-
-    {{-- 11. ARTÍCULOS RELACIONADOS (obligatoria). El último enlace vuelve al índice --}}
-    <section class="ayuda_section">
-        <div class="ayuda_panel">
-            <h2>Artículos relacionados</h2>
-            <ul class="ayuda_links">
-                <li><a href="{{ route('<<ayuda-relacionada>>') }}"><<Título>></a></li>
-                <li><a href="{{ route('ayuda-general') }}">Volver al índice de ayuda</a></li>
-            </ul>
-        </div>
-    </section>
-</div>
 </div>
 
 @endsection
 ```
 
-Para dejarla funcionando, además de la vista: ruta en `routes/ayuda.php` (patrón `:70-72`), método en `AyudaController.php` (patrón `:3147-3150`: `return $this->returnAyudaView('ayuda.<carpeta>.<tema>', "", "");`), enlace en el índice (`reportes.blade.php:23-26` o `ayuda_general.blade.php`) y `<enod-help-button>` en la pantalla (sección 4.3). Si lleva demo nueva: componente en `resources/js/components/ayuda/`, registro en `resources/js/app.js`, `npm run prod` y commit con el compilado.
+Para dejarla funcionando, además: ruta en `routes/ayuda.php`, método de una línea en `AyudaController.php` (`return $this->returnAyudaView('ayuda.<tema>', "", "");`), enlace en el índice (`ayuda_general.blade.php` o `reportes.blade.php`), `<enod-help-button>` en la pantalla (4.3) y, si lleva demo nueva, componente en `resources/js/components/ayuda/`, registro en `resources/js/app.js`. **Siempre `npm run prod` y commit del compilado** (`public/js/app.js` y `public/mix-manifest.json`).
 
 ---
 
@@ -609,7 +574,7 @@ La auditoría (AUD) dice **qué** hay que corregir; este estándar dice **cómo*
 
 ### 10.1 Orden de trabajo propuesto
 
-1. **Primero, las 13 en NO PUBLICAR** (AUD 3 y AUD 4 "Críticos"): `gestionPermisos`, `crearOt`, `visualizarParteDiario`, `visualizarCertificados`, `gestionComitente`, `gestionContratistas`, `gestionFrentes`, `gestionStock`, `qr`, `dosimetriaOperador`, `dosimetriaRx`, `dosimetriaEstados`, `dosimetriaResumen`. Cada una se reescribe desde cero con el formato A (sección 3) y entra al registro como `REQUIERE VALIDACIÓN FUNCIONAL` mientras tenga **[VALIDAR]**. **Qué se hace con la página mientras no se reescriba (ocultar, retirar, dejar) no lo define este estándar.**
+1. **Primero, las 13 en NO PUBLICAR** (AUD 3 y AUD 4 "Críticos"): `gestionPermisos`, `crearOt`, `visualizarParteDiario`, `visualizarCertificados`, `gestionComitente`, `gestionContratistas`, `gestionFrentes`, `gestionStock`, `qr`, `dosimetriaOperador`, `dosimetriaRx`, `dosimetriaEstados`, `dosimetriaResumen`. Cada una se reescribe desde cero como artículo (sección 3) y entra al registro como `REQUIERE VALIDACIÓN FUNCIONAL` mientras tenga **[VALIDAR]**. **Qué se hace con la página mientras no se reescriba (ocultar, retirar, dejar) no lo define este estándar.**
 2. **Después, las de problemas altos** dentro de `REQUIERE CORRECCIONES` y `REQUIERE VALIDACIÓN FUNCIONAL`, ordenadas por la columna "Prob." de AUD 2 (primero las que tienen más problemas altos y críticos). Candidatas por cantidad de problemas altos: `creacionRemito` (0/3/4/3), `generarInformes` y `generarInformesRi` (0/3/3/1), `asignarOperadores` y `asignarProcedimientos` (0/3), `asistencia` (0/3), `reportesEstadisticasSoldaduras` (0/3/4/3), `visualizarOt`, `VisualizarGestionUsuario`, `perfil` y `cambiarClave` (0/2 y 0/1; AUD 4 "Altos").
 3. **Correcciones rápidas en lote**, sin decisión funcional (AUD 8.1): tildes y voseo, enlaces rotos, botones inexistentes en textos y demos, "Configuración > Roles", datos de muestra con apariencia real. Se pueden hacer en cualquier momento y no cambian el estado a "Lista para aprobación" por sí solas.
 4. **Al final, las cercanas a aprobación** (`gestionEquipos`, `equipoEnInforme`, `gestionarRoles`, `guiaAccesoUsuario`, `guiaNoVeo`, `gestionInternoEquipos`; AUD 1): se completan con el checklist y se pasan a la persona responsable.
@@ -619,11 +584,12 @@ La persona responsable puede reordenar esta lista: los problemas que bloquean un
 ### 10.2 Cómo se corrige una ayuda (receta)
 
 1. Leer la ficha de la ayuda en AUD 2, 4 y 5, y la pantalla real (componente Vue, validación del servidor y menú).
-2. Armar la ayuda con la plantilla (sección 9) y las reglas de las secciones 5 a 7; mover el texto fuera del controlador o de `datos/*.js` si era B o D.
+2. Armar la ayuda con la plantilla (sección 9: `datos/<entidad>.js` + vista mínima) y las reglas de las secciones 5 a 7; mover el texto fuera del controlador (o del Blade) a `datos/*.js` si era B, D o A.
 3. Escribir en el registro (8.4) los **[VALIDAR]** que no se pudieron confirmar y **no** afirmarlos en el texto.
 4. Pasar el checklist (8.1) y anotar evidencias.
 5. Una persona distinta de quien la escribió la revisa (revisión técnica).
-6. Recién ahí pasa a `LISTA PARA APROBACIÓN`; la aprobación la da la persona responsable (8.3).
+6. Compilar con `npm run prod` y commitear el compilado junto con el cambio.
+7. Recién ahí pasa a `LISTA PARA APROBACIÓN`; la aprobación la da la persona responsable (8.3).
 
 ### 10.3 Dónde quedan los defectos del sistema
 
@@ -646,9 +612,22 @@ Esta lista no es una orden de corregirlas; sirve para comprobar que el estándar
 
 ## 11. Decisiones pendientes (para la persona responsable)
 
-### 11.0 Decisiones ya tomadas por el usuario el 2026-12-18
+### 11.0 Decisiones ya tomadas por el usuario
 
-- **Formato A confirmado** como base para las ayudas nuevas y para las que se corrigen (sección 3.2). Las ayudas que no se tocan no se migran. Responde al punto 1 de la lista de abajo.
+**2026-12-21 (revierte la decisión del formato A del 2026-12-18):**
+
+- **El formato base de las ayudas pasa a ser el artículo Vue** (`ayuda-articulo` + `datos/*.js`), el de las ayudas de Órdenes de trabajo ("diseño y mecanismo"). Las demás ayudas adoptan su estilo visual y su forma de mostrar las acciones. Crear OT, que había quedado en formato A, migra de vuelta a artículo. Esto reemplaza a "Formato A confirmado" (abajo) y responde de nuevo al punto 1 de la lista de abajo.
+- Decisiones por defecto tomadas (el usuario las puede cambiar):
+  1. Se migra **primero lo publicado** (B y D) y las **12 reescritas a formato A quedan para el final**.
+  2. **Crear OT** vuelve a artículo con el contenido ya validado de `crear_ot.blade.php`; **no** se recupera el `ot.js` viejo, que afirmaba cosas falsas.
+  3. Las **ayudas de partes** quedan en formato A hasta que su texto se estabilice.
+  4. Se agregaron al componente `pasos`, `faq`, `no_veo`, `acceso`, demos múltiples (`demos`, `pasos[i].demo`), texto por perfil (`perfil`, `cliente`) y títulos configurables (`titulos`), todas claves opcionales y compatibles con los artículos existentes.
+  5. **Cada cambio de texto exige `npm run prod`** y commitear `public/js/app.js` y `public/mix-manifest.json`.
+- No cambian: rutas (`routes/ayuda.php`), permisos (constructor de `AyudaController` y middleware) ni los botones de ayuda de las pantallas.
+
+**2026-12-18:**
+
+- **(Revertida el 2026-12-21: ver arriba.) Formato A confirmado** como base para las ayudas nuevas y para las que se corrigen (sección 3.2). Las ayudas que no se tocan no se migran. Responde al punto 1 de la lista de abajo.
 - **Las 13 ayudas en NO PUBLICAR se reescriben ya** (no quedan a la espera): `gestionPermisos`, `crearOt`, `visualizarParteDiario`, `visualizarCertificados`, `gestionComitente`, `gestionContratistas`, `gestionFrentes`, `gestionStock`, `qr`, `dosimetriaOperador`, `dosimetriaRx`, `dosimetriaEstados` y `dosimetriaResumen`. Responde al punto 8 de la lista de abajo.
 - **El glosario [VALIDAR] (sección 5.4) lo confirma el usuario más adelante.** Mientras tanto las ayudas no inventan definiciones para esos términos: los usan sin definir solo si son imprescindibles, o explican lo que el código confirma. Responde al punto 7 de la lista de abajo.
 
@@ -656,7 +635,7 @@ Esta lista no es una orden de corregirlas; sirve para comprobar que el estándar
 
 Este estándar propone una opción para cada punto, pero ninguno se implementa sin una decisión.
 
-1. **Confirmar el formato A** como base para ayudas nuevas y corregidas (sección 3.2) y la regla de no migrar las que no se toquen.
+1. ~~Confirmar el formato A como base.~~ **Resuelta el 2026-12-21**: la base es el artículo Vue (11.0). Queda abierto el calendario de migración de las ayudas en otros formatos (3.3).
 2. **Estilo del botón "Ir a la pantalla"**: hoy cada vista lo copia en un `<style>` (`certificados.blade.php:23-43`). Moverlo a `resources/css/estilos_ayuda.css` evitaría copias, pero es un cambio de código y no se hace en esta etapa.
 3. **Botón "Volver" en los reportes**: el estándar lo pide (4.7); agregarlo cambia pantallas que el usuario ya aprobó visualmente.
 4. **Variantes de panel `ayuda_panel--route|required|blocked`** (4.1): existen en la hoja y se usan por título en B y D, pero ninguna ayuda A las aplica todavía. Decidir si se adoptan.
