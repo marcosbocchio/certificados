@@ -68,8 +68,8 @@
             <h2>Como entrar</h2>
             <p>Desde el menu lateral, ingresa a <strong>Reportes</strong> y luego a <strong>Partes</strong>.</p>
             <p>
-                Si no aparece esta opcion en tu menu, tu usuario no tiene el permiso necesario. Consulta con un administrador
-                para que te habilite el permiso <em>R_certificados_partes</em>.
+                Si no aparece esta opcion en tu menu, tu usuario no tiene el permiso necesario. Pedile a quien administra los accesos
+                que te habilite el reporte de partes.
             </p>
         </div>
     </section>
@@ -94,12 +94,19 @@
             <ayuda-demo-partes-filtros></ayuda-demo-partes-filtros>
 
             <h3>2. Presionar Buscar</h3>
-            <p>El sistema arma el listado y lo muestra paginado de a 10 filas.</p>
+            <p>
+                El sistema arma el listado y lo muestra paginado de a 10 filas. Los filtros de esta búsqueda son los que usan después
+                la casilla de seleccionar todos, el paginado y los botones de exportar.
+            </p>
 
             <h3>3. Seleccionar partes</h3>
             <ul>
                 <li>La casilla del encabezado de la tabla (primera columna, seleccionar todos) marca todos los resultados de la ultima busqueda (la del boton Buscar), en todas las paginas.</li>
-                <li>Si cambias un filtro y no presionas Buscar de nuevo, "seleccionar todos" y los botones de exportar siguen usando los filtros de la ultima busqueda, que son los que se ven en la tabla.</li>
+                <li>
+                    Si cambias un filtro y no presionas Buscar de nuevo, "seleccionar todos" y los botones de exportar siguen usando los filtros de la ultima busqueda, que son los que se ven en la tabla.
+                    Por ejemplo: buscaste del 01-05-2026 al 31-05-2026 y despues cambiaste "Hasta" al 15-05-2026 sin apretar Buscar. La tabla sigue mostrando mayo completo, y
+                    "seleccionar todos" y los exportables tambien. Para que tomen el nuevo rango, presiona Buscar.
+                </li>
                 <li>Las casillas de cada fila permiten elegir los partes de a uno.</li>
                 <li>La seleccion se mantiene al cambiar de pagina y se borra al hacer una busqueda nueva.</li>
                 <li>Si destildas una fila, la casilla "todos" queda a medias.</li>
@@ -114,6 +121,10 @@
                     logo, titulo, fecha, filtros usados y la tabla.
                 </li>
             </ul>
+            <p>
+                Este reporte lista los partes comunes; <strong>no incluye los partes manuales</strong>. Esos se exportan aparte, desde la pantalla
+                de partes de cada OT (ver <a href="{{ route('ayuda-visualizar-parte-diario') }}">Partes de una OT</a>).
+            </p>
         </div>
     </section>
 
@@ -144,6 +155,12 @@
 
             <h3>El boton Excel esta deshabilitado</h3>
             <p>No hay ningun parte seleccionado. Marca "Seleccionar todos" o elegi filas individuales.</p>
+
+            <h3>Cambie un filtro y el Excel o "seleccionar todos" no lo tomaron</h3>
+            <p>Presiona <strong>Buscar</strong> de nuevo: la seleccion y la exportacion usan siempre los filtros de la ultima busqueda.</p>
+
+            <h3>No encuentro los partes manuales en el reporte</h3>
+            <p>El reporte no los incluye. Se seleccionan y exportan desde la pantalla de partes de la OT, en el recuadro <strong>Parte manual</strong>.</p>
 
             <h3>Un parte no aparece en el listado</h3>
             <p>

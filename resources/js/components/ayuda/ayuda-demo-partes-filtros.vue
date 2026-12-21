@@ -36,7 +36,7 @@
                 <i class="fa fa-search"></i> Buscar
             </button>
         </div>
-        <div class="ayuda_demo_filtros_caption">Vista de ejemplo del panel de filtros — no funcional</div>
+        <div class="ayuda_demo_filtros_caption">Vista de ejemplo del panel de filtros — no funcional. El listado, "seleccionar todos" y la exportación usan los filtros de la última vez que se presionó Buscar.</div>
     </div>
 </template>
 

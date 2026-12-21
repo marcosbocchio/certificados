@@ -49,8 +49,8 @@
         </ul>
         <div class="ayuda_demo_caption">
             Datos de ejemplo — probá tildar las casillas: la del encabezado de la tabla selecciona todos y el botón Exportar Excel
-            se habilita cuando hay al menos un parte elegido. El PDF exporta siempre todos los resultados. El paginado queda debajo del
-            box y la selección se mantiene al cambiar de página.
+            se habilita cuando hay al menos un parte elegido. El PDF exporta todos los resultados de la última búsqueda. "Seleccionar todos" y los botones de exportar usan los filtros de la última vez que apretaste Buscar, no los que
+            cambiaste después sin buscar. Los partes manuales no aparecen en este reporte. El paginado queda debajo del box y la selección se mantiene al cambiar de página.
         </div>
     </div>
 </template>

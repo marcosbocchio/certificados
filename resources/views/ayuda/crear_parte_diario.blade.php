@@ -21,6 +21,31 @@
                 <ayuda-demo-tabla-operarios-horas></ayuda-demo-tabla-operarios-horas>
             </div>
         </section>
+
+        <section class="ayuda_section">
+            <div class="ayuda_panel">
+                <h2>Seleccionar partes y exportarlos a Excel</h2>
+                <p>
+                    Esta ayuda también se abre desde la pantalla <strong>Partes</strong> de una OT. Ahí podés elegir partes y bajarlos a Excel
+                    (el detalle completo está en <a href="{{ route('ayuda-visualizar-parte-diario') }}">Partes de una OT</a>).
+                </p>
+                <h3>Partes comunes</h3>
+                <ol>
+                    <li>Marcá la casilla de cada fila, o la casilla que está antes del título <strong>Partes asignados a la orden de trabajo</strong> para elegir todos los que coinciden con lo escrito en <strong>Buscar...</strong> (en todas las páginas).</li>
+                    <li>Con dos o más partes elegidos, el botón amarillo <strong>Exportar Excel</strong> (a la izquierda de <strong>Buscar...</strong>) se habilita. Con uno solo o ninguno queda gris.</li>
+                    <li>Hacé clic en <strong>Exportar Excel</strong>: se descarga el archivo <strong>partes-ot-</strong> seguido del número de OT y la fecha.</li>
+                </ol>
+                <h3>Partes manuales</h3>
+                <p>
+                    Si el cliente de la OT tiene habilitado el parte manual, arriba aparece el recuadro <strong>Parte manual</strong>, con su propia selección
+                    (independiente de la de los partes comunes) y su propio botón <strong>Exportar Excel</strong>, a la derecha de <strong>Nuevo</strong>. Se habilita
+                    con dos o más elegidos y descarga <strong>partes-manuales-ot-</strong> seguido del número de OT y la fecha.
+                </p>
+                <p>
+                    Para exportar los partes de varias OT juntas, usá el <a href="{{ route('ayuda-reportes-partes') }}">Reporte de partes</a>.
+                </p>
+            </div>
+        </section>
     </div>
 </div>
 
