@@ -98,8 +98,16 @@
                     <div v-if="(tablaPartes.data && tablaPartes.data.length)">
                         <div class="row">
                             <div class="col-lg-6">
-                                <button @click="exportarPdf">Exportar PDF</button>
-                                <button :disabled="!seleccionados.length" @click="exportarExcel">Exportar Excel</button>
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown"
+                                        aria-haspopup="true" aria-expanded="false" title="Exportar">
+                                        Exportar <span class="caret"></span>
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a href="#" @click.prevent="exportarPdf"><span class="fa fa-file-pdf-o"></span> PDF</a></li>
+                                        <li><a href="#" @click.prevent="exportarExcel"><span class="fa fa-file-excel-o"></span> Excel</a></li>
+                                    </ul>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -115,8 +123,6 @@
                                     <table class="table table-hover table-striped table-condensed">
                                         <tbody>
                                             <tr>
-                                                <th><input type="checkbox" ref="chkTodos" :checked="todosSeleccionados"
-                                                        @change="toggleTodos($event.target.checked)"></th>
                                                 <th style="min-width:90px">Fecha</th>
                                                 <th style="min-width:100px">Parte</th>
                                                 <th style="min-width:160px">Cliente</th>
@@ -126,10 +132,6 @@
                                                 <th style="min-width:110px">N°Certificado</th>
                                             </tr>
                                             <tr v-for="(item, k) in tablaPartes.data" :key="k">
-                                                <td>
-                                                    <input type="checkbox" :checked="seleccionados.indexOf(item.numero) !== -1"
-                                                        @change="toggleFila(item.numero, $event.target.checked)">
-                                                </td>
                                                 <td>{{ item.fecha }}</td>
                                                 <td>
                                                     <a :href="'/pdf/parte/' + item.numero + '/final'"
@@ -227,10 +229,6 @@ export default {
             /* Tabla PARTES */
             tablaPartes: {},
 
-            /* Selección: claves (item.numero) de los partes elegidos, en todas las páginas */
-            seleccionados: [],
-            totalResultados: 0,
-            totalClaves: 0, // cantidad de claves únicas cuando se seleccionó todo
             busqueda: null, // snapshot de los filtros de la última búsqueda (botón Buscar)
 
             /* Tabla CERTIFICADOS */
@@ -252,21 +250,6 @@ export default {
         filtrado_sn: function () {
             return (this.filtrado === true) ? 1 : 0
         },
-        todosSeleccionados: function () {
-            const total = this.totalClaves || this.totalResultados;
-            return total > 0 && this.seleccionados.length >= total;
-        },
-    },
-
-    watch: {
-        // Estado indeterminate del encabezado cuando hay selección parcial
-        seleccionados() {
-            this.$nextTick(() => {
-                if (this.$refs.chkTodos) {
-                    this.$refs.chkTodos.indeterminate = this.seleccionados.length > 0 && !this.todosSeleccionados;
-                }
-            });
-        },
     },
 
     methods: {
@@ -284,36 +267,11 @@ export default {
             return 'reporte-partes' + '/cliente/' + (f.cliente ? f.cliente.id : 'null') + '/user/' + (f.generador ? f.generador.id : 'null') + '/ot/' + (f.ot ? f.ot.id : 'null') + '/obra/' + (f.obra ? f.obra.obra.replace('/', '--') : 'null') + '/fecha_desde/' + f.fecha_desde + '/fecha_hasta/' + f.fecha_hasta + '/filtrado/' + f.filtrado_sn + '/paginado_sn/' + paginado + '?' + (page ? 'page=' + page + '&' : '') + 'api_token=' + Laravel.user.api_token;
         },
 
-        toggleFila(numero, marcado) {
-            const idx = this.seleccionados.indexOf(numero);
-            if (marcado && idx === -1) {
-                this.seleccionados.push(numero);
-            } else if (!marcado && idx !== -1) {
-                this.seleccionados.splice(idx, 1);
-            }
-        },
-
-        async toggleTodos(marcado) {
-            if (!marcado) {
-                this.seleccionados = [];
-                return;
-            }
-            // Todos los resultados de la búsqueda, no solo la página visible
-            this.$store.commit('loading', true);
-            try {
-                let res = await axios.get(this.urlPartes(0));
-                this.seleccionados = res.data.map(i => i.numero).filter((n, i, a) => a.indexOf(n) === i);
-                this.totalClaves = this.seleccionados.length;
-            } catch (error) {
-            } finally { this.$store.commit('loading', false); }
-        },
-
         async exportarExcel() {
-            if (!this.seleccionados.length) return;
             this.$store.commit('loading', true);
             try {
                 let res = await axios.get(this.urlPartes(0));
-                const filas = res.data.filter(i => this.seleccionados.indexOf(i.numero) !== -1);
+                const filas = res.data;
                 const f = this.filtrosBusqueda();
 
                 await exportarExcelPartes({
@@ -492,16 +450,12 @@ export default {
                     cliente: this.cliente, generador: this.generador, ot: this.ot, obra: this.obra,
                     fecha_desde: this.fecha_desde, fecha_hasta: this.fecha_hasta, filtrado_sn: this.filtrado_sn,
                 };
-                this.seleccionados = [];
-                this.totalResultados = 0;
-                this.totalClaves = 0;
             }
 
             try {
                 let url4 = this.urlPartes(1, page);
                 let res4 = await axios.get(url4);
                 this.tablaPartes = res4.data;
-                this.totalResultados = res4.data.total || 0;
 
             } catch (error) {
 

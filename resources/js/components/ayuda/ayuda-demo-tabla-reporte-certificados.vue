@@ -50,7 +50,7 @@
             </div>
             <div class="ayuda_demo_modal_body">
                 <div class="form-group">
-                    <label>Estado actual</label>
+                    <label>Estado del pago</label>
                     <div>{{ fila.facturado }}</div>
                 </div>
                 <div class="form-group">
@@ -80,7 +80,7 @@
         </div>
         <div class="ayuda_demo_caption">
             Datos de ejemplo — el certificado sin firmar no tiene botón. En los firmados, el botón abre la ventana de facturación:
-            ahí se ve el estado actual, se cambia el estado, se carga el número de factura (Total y Parcial) y se ven las facturas cargadas.
+            ahí se ve el estado del pago, se cambia el estado, se carga el número de factura (Total y Parcial) y se ven las facturas cargadas.
             Al elegir No aparece un aviso de que, al guardar, se quitan las facturas cargadas.
         </div>
     </div>

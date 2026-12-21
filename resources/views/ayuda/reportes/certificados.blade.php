@@ -116,7 +116,7 @@
                 <strong>Parcial</strong>), los numeros de factura cargados y se gestiona todo. La tabla no muestra el estado ni los numeros.
             </p>
             <ul>
-                <li>La ventana muestra el estado actual y permite elegir otro estado.</li>
+                <li>La ventana muestra el estado del pago y permite elegir otro estado.</li>
                 <li>
                     <strong>Total o Parcial:</strong> pide el numero de factura (hasta 14 caracteres, por ejemplo 00001-00012345).
                     Podes sumar otra factura aunque el estado no cambie.

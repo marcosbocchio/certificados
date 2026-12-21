@@ -147,7 +147,7 @@
                     </div>
                     <div class="modal-body">
                         <div class="form-group">
-                            <label>Estado actual</label>
+                            <label>Estado del pago</label>
                             <div>{{ certificadoFactura ? certificadoFactura.facturado : '' }}</div>
                         </div>
                         <div class="form-group">

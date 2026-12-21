@@ -58,7 +58,7 @@
                 <li>Listar los partes diarios filtrando por cliente, OT, obra, generador y rango de fechas.</li>
                 <li>Ver cuales partes todavia no tienen certificado (casilla "Solo sin certificado").</li>
                 <li>Abrir el PDF del parte y el PDF del certificado con un clic.</li>
-                <li>Exportar el resultado a PDF (todos los resultados) o a Excel (los partes seleccionados).</li>
+                <li>Exportar todos los resultados de la ultima busqueda a PDF o a Excel.</li>
             </ul>
         </div>
     </section>
@@ -96,29 +96,23 @@
             <h3>2. Presionar Buscar</h3>
             <p>
                 El sistema arma el listado y lo muestra paginado de a 10 filas. Los filtros de esta búsqueda son los que usan después
-                la casilla de seleccionar todos, el paginado y los botones de exportar.
+                el paginado y la exportación.
             </p>
 
-            <h3>3. Seleccionar partes</h3>
+            <h3>3. Exportar</h3>
+            <p>
+                El boton <strong>Exportar</strong> esta arriba del box <strong>Detalle</strong>. Al presionarlo se despliegan dos opciones:
+                <strong>PDF</strong> y <strong>Excel</strong>.
+            </p>
             <ul>
-                <li>La casilla del encabezado de la tabla (primera columna, seleccionar todos) marca todos los resultados de la ultima busqueda (la del boton Buscar), en todas las paginas.</li>
+                <li><strong>PDF:</strong> abre un PDF con todos los resultados de la ultima busqueda, en todas las paginas.</li>
                 <li>
-                    Si cambias un filtro y no presionas Buscar de nuevo, "seleccionar todos" y los botones de exportar siguen usando los filtros de la ultima busqueda, que son los que se ven en la tabla.
-                    Por ejemplo: buscaste del 01-05-2026 al 31-05-2026 y despues cambiaste "Hasta" al 15-05-2026 sin apretar Buscar. La tabla sigue mostrando mayo completo, y
-                    "seleccionar todos" y los exportables tambien. Para que tomen el nuevo rango, presiona Buscar.
-                </li>
-                <li>Las casillas de cada fila permiten elegir los partes de a uno.</li>
-                <li>La seleccion se mantiene al cambiar de pagina y se borra al hacer una busqueda nueva.</li>
-                <li>Si destildas una fila, la casilla "todos" queda a medias.</li>
-            </ul>
-
-            <h3>4. Exportar</h3>
-            <p>Los botones <strong>Exportar PDF</strong> y <strong>Exportar Excel</strong> estan arriba del box <strong>Detalle</strong>.</p>
-            <ul>
-                <li><strong>PDF:</strong> exporta todos los resultados de la ultima busqueda.</li>
-                <li>
-                    <strong>Excel:</strong> exporta solo los partes seleccionados, con el mismo encabezado que el PDF:
+                    <strong>Excel:</strong> descarga un archivo con todos los resultados de la ultima busqueda y el mismo encabezado que el PDF:
                     logo, titulo, fecha, filtros usados y la tabla.
+                </li>
+                <li>
+                    Si cambias un filtro y no presionas Buscar de nuevo, ambas opciones siguen usando los filtros de la ultima busqueda, que son los que se ven en la tabla.
+                    Por ejemplo: buscaste del 01-05-2026 al 31-05-2026 y despues cambiaste "Hasta" al 15-05-2026 sin apretar Buscar. La tabla sigue mostrando mayo completo y la exportacion tambien. Para que tome el nuevo rango, presiona Buscar.
                 </li>
             </ul>
             <p>
@@ -153,11 +147,8 @@
         <div class="ayuda_panel">
             <h2>Preguntas frecuentes</h2>
 
-            <h3>El boton Excel esta deshabilitado</h3>
-            <p>No hay ningun parte seleccionado. Marca "Seleccionar todos" o elegi filas individuales.</p>
-
-            <h3>Cambie un filtro y el Excel o "seleccionar todos" no lo tomaron</h3>
-            <p>Presiona <strong>Buscar</strong> de nuevo: la seleccion y la exportacion usan siempre los filtros de la ultima busqueda.</p>
+            <h3>Cambie un filtro y la exportacion no lo tomo</h3>
+            <p>Presiona <strong>Buscar</strong> de nuevo: PDF y Excel usan siempre los filtros de la ultima busqueda.</p>
 
             <h3>No encuentro los partes manuales en el reporte</h3>
             <p>El reporte no los incluye. Se seleccionan y exportan desde la pantalla de partes de la OT, en el recuadro <strong>Parte manual</strong>.</p>

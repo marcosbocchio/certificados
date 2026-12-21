@@ -1,9 +1,14 @@
 <template>
     <div class="ayuda_demo_block">
-        <div class="ayuda_demo_label">Ejemplo: detalle del reporte de partes con selección y exportación</div>
+        <div class="ayuda_demo_label">Ejemplo: detalle del reporte de partes con el botón Exportar</div>
         <div class="ayuda_demo_acciones">
-            <button class="ayuda_demo_btn">Exportar PDF</button>
-            <button class="ayuda_demo_btn" :disabled="!seleccionados.length">Exportar Excel</button>
+            <div class="btn-group" :class="{ open: abierto }">
+                <button type="button" class="ayuda_demo_btn" @click="abierto = !abierto">Exportar <span class="caret"></span></button>
+                <ul class="dropdown-menu">
+                    <li><a href="#" @click.prevent="abierto = false"><span class="fa fa-file-pdf-o"></span> PDF</a></li>
+                    <li><a href="#" @click.prevent="abierto = false"><span class="fa fa-file-excel-o"></span> Excel</a></li>
+                </ul>
+            </div>
         </div>
         <div class="ayuda_demo_box">
             <div class="ayuda_demo_box_header">
@@ -13,8 +18,6 @@
                 <table class="ayuda_demo_table table table-hover table-striped table-condensed">
                     <thead>
                         <tr>
-                            <th><input type="checkbox" ref="chkTodos" :checked="todos" @change="toggleTodos($event.target.checked)"
-                                    title="Selecciona todos los resultados de la búsqueda" /></th>
                             <th>Fecha</th>
                             <th>Parte</th>
                             <th>Cliente</th>
@@ -26,8 +29,6 @@
                     </thead>
                     <tbody>
                         <tr v-for="row in filas" :key="row.parte">
-                            <td><input type="checkbox" :checked="seleccionados.indexOf(row.parte) !== -1"
-                                    @change="toggleFila(row.parte, $event.target.checked)" /></td>
                             <td>{{ row.fecha }}</td>
                             <td><span class="ayuda_demo_link">{{ row.parte }}</span></td>
                             <td>{{ row.cliente }}</td>
@@ -48,9 +49,8 @@
             <li><span>Next &gt;</span></li>
         </ul>
         <div class="ayuda_demo_caption">
-            Datos de ejemplo — probá tildar las casillas: la del encabezado de la tabla selecciona todos y el botón Exportar Excel
-            se habilita cuando hay al menos un parte elegido. El PDF exporta todos los resultados de la última búsqueda. "Seleccionar todos" y los botones de exportar usan los filtros de la última vez que apretaste Buscar, no los que
-            cambiaste después sin buscar. Los partes manuales no aparecen en este reporte. El paginado queda debajo del box y la selección se mantiene al cambiar de página.
+            Datos de ejemplo — probá abrir el botón Exportar: PDF y Excel exportan todos los resultados de la última búsqueda, con los filtros de la última vez que apretaste Buscar, no los que
+            cambiaste después sin buscar. Los partes manuales no aparecen en este reporte. El paginado queda debajo del box.
         </div>
     </div>
 </template>
@@ -60,7 +60,7 @@ export default {
     name: 'ayuda-demo-tabla-reporte-partes',
     data() {
         return {
-            seleccionados: [],
+            abierto: false,
             filas: [
                 { fecha: '20/05/2026', parte: 'PD-00112', cliente: 'Cliente Demo SA', generador: 'Pérez, J.', obra: 'Gasoducto Norte', ot: '2026-001', cert: 'CE-00045' },
                 { fecha: '19/05/2026', parte: 'PD-00110', cliente: 'Cliente Demo SA', generador: 'Gómez, L.', obra: 'Gasoducto Norte', ot: '2026-001', cert: 'CE-00045' },
@@ -68,30 +68,6 @@ export default {
                 { fecha: '12/05/2026', parte: 'PD-00098', cliente: 'Cliente Demo SA', generador: 'Gómez, L.', obra: 'Planta Sur', ot: '2026-003', cert: '' },
             ],
         };
-    },
-    computed: {
-        todos() {
-            return this.filas.length > 0 && this.seleccionados.length >= this.filas.length;
-        },
-    },
-    watch: {
-        seleccionados() {
-            this.$nextTick(() => {
-                if (this.$refs.chkTodos) {
-                    this.$refs.chkTodos.indeterminate = this.seleccionados.length > 0 && !this.todos;
-                }
-            });
-        },
-    },
-    methods: {
-        toggleFila(parte, marcado) {
-            const idx = this.seleccionados.indexOf(parte);
-            if (marcado && idx === -1) this.seleccionados.push(parte);
-            else if (!marcado && idx !== -1) this.seleccionados.splice(idx, 1);
-        },
-        toggleTodos(marcado) {
-            this.seleccionados = marcado ? this.filas.map(f => f.parte) : [];
-        },
     },
 };
 </script>
