@@ -106,14 +106,21 @@
             <h3>6. Exportar partes a Excel</h3>
             <p>
                 Cada fila tiene una casilla al inicio para seleccionar ese parte. La casilla que está antes del título
-                <strong>Partes asignados a la orden de trabajo</strong> selecciona todos los partes de la OT, incluso los que están en otras páginas del
-                listado; si hay solo algunos elegidos, se ve con un guion. La selección se mantiene al cambiar de página o al buscar.
+                <strong>Partes asignados a la orden de trabajo</strong> selecciona todos los partes que coinciden con lo escrito en <strong>Buscar...</strong> (si el campo está vacío, todos los de la OT), incluso los que están
+                en otras páginas del listado; si hay solo algunos elegidos, se ve con un guion. La selección se mantiene al cambiar de página y se borra cuando
+                hacés una búsqueda distinta.
             </p>
             <p>
                 El botón amarillo <strong>Exportar Excel</strong>, a la izquierda del campo <strong>Buscar...</strong>, se habilita cuando seleccionás dos
                 o más partes; con uno solo o ninguno queda gris. Al hacer clic se descarga un archivo con los partes elegidos, llamado
                 <strong>partes-ot-</strong> seguido del número de OT y la fecha (por ejemplo, <strong>partes-ot-702-21-12-2026.xlsx</strong>). Tiene el mismo formato
                 que el del reporte de partes: encabezado con el cliente y el número de OT, y una tabla con Fecha, Parte, Cliente, Generador, Obra, Ot y N°Certificado.
+            </p>
+            <p>
+                Los partes manuales se exportan aparte, desde la sección <strong>Parte manual</strong>: tiene su propia casilla antes del título, una casilla por
+                fila (la selección es independiente de la de los partes comunes) y su propio botón <strong>Exportar Excel</strong>, a la derecha de
+                <strong>Nuevo</strong>, que también se habilita con dos o más seleccionados. La casilla general marca todos los partes manuales de la OT. El archivo se
+                llama <strong>partes-manuales-ot-</strong> seguido del número de OT y la fecha, y trae Fecha, Parte, Usuario alta, Obra y Ot (no lleva certificado).
             </p>
 
             <h3>7. Crear un parte nuevo</h3>
@@ -140,7 +147,7 @@
             <p>
                 En algunas OT, arriba del listado de partes aparece otra sección llamada <strong>Parte manual</strong>, con su propio botón
                 <strong>Nuevo</strong> y una tabla con <strong>Número</strong>, <strong>Usuario alta</strong> y <strong>Fecha</strong>. Cada fila tiene
-                tres botones: editar, informes escaneados y PDF. Esta sección solo aparece cuando el cliente de la OT lo tiene habilitado; si no la
+                tres botones: editar, informes escaneados y PDF; la primera columna tiene casillas para elegir partes manuales y exportarlos a Excel. Esta sección solo aparece cuando el cliente de la OT lo tiene habilitado; si no la
                 ves, no te falta nada.
             </p>
         </div>

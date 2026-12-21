@@ -98,7 +98,8 @@
 
             <h3>3. Seleccionar partes</h3>
             <ul>
-                <li>La casilla del encabezado de la tabla (primera columna, seleccionar todos) marca todos los resultados de la busqueda, en todas las paginas.</li>
+                <li>La casilla del encabezado de la tabla (primera columna, seleccionar todos) marca todos los resultados de la ultima busqueda (la del boton Buscar), en todas las paginas.</li>
+                <li>Si cambias un filtro y no presionas Buscar de nuevo, "seleccionar todos" y los botones de exportar siguen usando los filtros de la ultima busqueda, que son los que se ven en la tabla.</li>
                 <li>Las casillas de cada fila permiten elegir los partes de a uno.</li>
                 <li>La seleccion se mantiene al cambiar de pagina y se borra al hacer una busqueda nueva.</li>
                 <li>Si destildas una fila, la casilla "todos" queda a medias.</li>
@@ -107,7 +108,7 @@
             <h3>4. Exportar</h3>
             <p>Los botones <strong>Exportar PDF</strong> y <strong>Exportar Excel</strong> estan arriba del box <strong>Detalle</strong>.</p>
             <ul>
-                <li><strong>PDF:</strong> exporta todos los resultados de la busqueda.</li>
+                <li><strong>PDF:</strong> exporta todos los resultados de la ultima busqueda.</li>
                 <li>
                     <strong>Excel:</strong> exporta solo los partes seleccionados, con el mismo encabezado que el PDF:
                     logo, titulo, fecha, filtros usados y la tabla.

@@ -6,12 +6,21 @@ import { imgDataLogo } from './imagenes-reportes'
  * Genera y descarga el Excel de partes (mismo formato que el PDF del reporte de partes).
  * filtros: { cliente, ot, desde, hasta, generador, obra, sinCertificado } ya resueltos a texto
  * (desde/hasta en formato YYYY-MM-DD o vacío).
+ * Opcionales (por defecto el formato del reporte de partes): titulo, hoja, soloClienteOt (el bloque de datos
+ * muestra solo Cliente y OT) y columnas [{ titulo, campo, ancho }] para otra tabla.
  */
-export async function exportarExcelPartes({ filas, filtros, fechaActual, nombreArchivo }) {
+const COLUMNAS_PARTES = [
+    { titulo: 'Fecha', campo: 'fecha' }, { titulo: 'Parte', campo: 'numero_formateado' },
+    { titulo: 'Cliente', campo: 'cliente' }, { titulo: 'Generador', campo: 'generador' },
+    { titulo: 'Obra', campo: 'obra' }, { titulo: 'Ot', campo: 'ot' },
+    { titulo: 'N°Certificado', campo: 'certificado_formateado' },
+];
+
+export async function exportarExcelPartes({ filas, filtros, fechaActual, nombreArchivo, titulo = 'Reporte Partes', hoja = 'Partes', soloClienteOt = false, columnas = COLUMNAS_PARTES }) {
     const amarillo = { style: 'medium', color: { argb: 'FFFFCC00' } };
     const fino = { style: 'thin', color: { argb: 'FF000000' } };
     const wb = new ExcelJS.Workbook();
-    const ws = wb.addWorksheet('Partes');
+    const ws = wb.addWorksheet(hoja);
     ws.columns = [
         { width: 14 }, { width: 18 }, { width: 32 }, { width: 28 },
         { width: 28 }, { width: 14 }, { width: 18 },
@@ -20,7 +29,7 @@ export async function exportarExcelPartes({ filas, filtros, fechaActual, nombreA
     // Encabezado: logo, título y fecha
     ws.getRow(1).height = 30;
     ws.mergeCells('C1:E1');
-    ws.getCell('C1').value = 'Reporte Partes';
+    ws.getCell('C1').value = titulo;
     ws.getCell('C1').font = { bold: true, size: 18 };
     ws.getCell('C1').alignment = { horizontal: 'center', vertical: 'middle' };
     ws.getCell('F1').value = 'FECHA:';
@@ -41,18 +50,22 @@ export async function exportarExcelPartes({ filas, filtros, fechaActual, nombreA
     const valor = (celda, texto) => { ws.getCell(celda).value = texto; ws.getCell(celda).font = { italic: true }; };
     etiqueta('A3', 'Cliente:'); valor('B3', filtros.cliente || '');
     etiqueta('C3', 'OT Nº:'); valor('D3', filtros.ot || '');
-    etiqueta('E3', 'Desde:'); valor('F3', filtros.desde ? moment(filtros.desde).format('DD/MM/YYYY') : '');
-    etiqueta('G3', 'Hasta:'); valor('H3', filtros.hasta ? moment(filtros.hasta).format('DD/MM/YYYY') : '');
-    etiqueta('A4', 'Generador:'); valor('B4', filtros.generador || '');
-    etiqueta('C4', 'Obra:'); valor('D4', filtros.obra || '');
-    etiqueta('E4', 'Solo sin certificado:'); valor('F4', filtros.sinCertificado ? 'SI' : 'NO');
+    if (!soloClienteOt) {
+        etiqueta('E3', 'Desde:'); valor('F3', filtros.desde ? moment(filtros.desde).format('DD/MM/YYYY') : '');
+        etiqueta('G3', 'Hasta:'); valor('H3', filtros.hasta ? moment(filtros.hasta).format('DD/MM/YYYY') : '');
+        etiqueta('A4', 'Generador:'); valor('B4', filtros.generador || '');
+        etiqueta('C4', 'Obra:'); valor('D4', filtros.obra || '');
+        etiqueta('E4', 'Solo sin certificado:'); valor('F4', filtros.sinCertificado ? 'SI' : 'NO');
+    }
     ws.getColumn(8).width = 14;
     ws.getColumn(5).width = 28;
     for (let c = 1; c <= 8; c++) ws.getCell(5, c).border = { top: amarillo };
 
     // Tabla
     const cab = ws.getRow(6);
-    ['Fecha', 'Parte', 'Cliente', 'Generador', 'Obra', 'Ot', 'N°Certificado'].forEach((t, i) => {
+    columnas.forEach((col, i) => {
+        const t = col.titulo;
+        if (col.ancho) ws.getColumn(i + 1).width = col.ancho;
         const cel = cab.getCell(i + 1);
         cel.value = t;
         cel.font = { bold: true };
@@ -62,7 +75,7 @@ export async function exportarExcelPartes({ filas, filtros, fechaActual, nombreA
     });
     filas.forEach((f, n) => {
         const fila = ws.getRow(7 + n);
-        [f.fecha, f.numero_formateado, f.cliente, f.generador, f.obra, f.ot, f.certificado_formateado].forEach((v, i) => {
+        columnas.map(col => f[col.campo]).forEach((v, i) => {
             const cel = fila.getCell(i + 1);
             cel.value = v === null || v === undefined ? '' : v;
             cel.border = { top: fino, left: fino, bottom: fino, right: fino };
