@@ -154,7 +154,7 @@
             <p>
                 En algunas OT, arriba del listado de partes aparece otra sección llamada <strong>Parte manual</strong>, con su propio botón
                 <strong>Nuevo</strong> y una tabla con <strong>Número</strong>, <strong>Usuario alta</strong> y <strong>Fecha</strong>. Cada fila tiene
-                tres botones: editar, informes escaneados y PDF; la primera columna tiene casillas para elegir partes manuales y exportarlos a Excel. El recuadro con la tabla solo aparece cuando la OT ya tiene al menos un parte manual; mientras no haya ninguno ves únicamente el botón <strong>Nuevo</strong> para crear el primero.
+                tres botones: editar, informes escaneados y PDF; la primera columna tiene casillas para elegir partes manuales y exportarlos a Excel. El recuadro <strong>Parte manual</strong> siempre muestra su encabezado; mientras la OT no tenga partes manuales queda comprimido, sin tabla, y la tabla aparece cuando hay al menos uno. Con el botón <strong>Nuevo</strong> creás el primero.
             </p>
         </div>
     </section>
@@ -247,7 +247,7 @@
             <p>Es lo esperado: la selección se borra cuando hacés una búsqueda distinta o cambiás de OT. Se mantiene al cambiar de página.</p>
 
             <h3>¿Los partes manuales salen en el mismo Excel que los demás?</h3>
-            <p>No. Los partes manuales tienen su propia selección y su propio botón <strong>Exportar Excel</strong> en el recuadro <strong>Parte manual</strong>, que solo aparece cuando la OT tiene al menos un parte manual.</p>
+            <p>No. Los partes manuales tienen su propia selección y su propio botón <strong>Exportar Excel</strong> junto al recuadro <strong>Parte manual</strong>, que solo aparece cuando la OT tiene al menos un parte manual.</p>
 
             <h3>¿Dónde veo los partes de todas las OT juntas?</h3>
             <p>En el reporte de partes, que lista los partes por cliente, OT, obra y fechas. Está en <strong>Reportes &gt; Partes</strong>.</p>

@@ -47,7 +47,7 @@
         </div>
 
         <div class="ayuda_demo_caption">
-            Datos de ejemplo — vista no funcional. Este recuadro solo aparece si la OT tiene al menos un parte manual. Tiene su propia casilla general,
+            Datos de ejemplo — vista no funcional. Sin partes manuales este recuadro se ve comprimido, solo con el encabezado; la tabla aparece cuando hay al menos uno. Tiene su propia casilla general,
             sus casillas por fila y su propio botón <strong>Exportar Excel</strong> (en la fila de <strong>Nuevo</strong>, a la derecha), que se habilita con uno o más seleccionados.
         </div>
     </div>

@@ -30,20 +30,20 @@
                 <app-icon img="file-excel-o" color="black" style="display:inline-block;"></app-icon> Exportar Excel
            </button>
         </div>
-        <div class="col-md-12" v-if="tieneManuales">
-            <div class="box box-custom-enod top-buffer">
+        <div class="col-md-12">
+            <div class="box box-custom-enod top-buffer" :class="{'collapsed-box': !tieneManuales}">
                 <div class="box-header with-border">
-                    <input type="checkbox" ref="chkTodosManuales" class="pull-left" style="margin: 5px 10px 0 0;"
+                    <input type="checkbox" v-if="tieneManuales" ref="chkTodosManuales" class="pull-left" style="margin: 5px 10px 0 0;"
                         :checked="todosManualesSeleccionados" @change="toggleTodosManuales($event.target.checked)"
                         title="Seleccionar todos los partes manuales de la OT">
                     <h3 class="box-title">Parte manual</h3>
-                    <div class="box-tools pull-right">
+                    <div class="box-tools pull-right" v-if="tieneManuales">
                         <button type="button" class="btn btn-box-tool" data-widget="collapse">
                             <i class="fa fa-minus"></i>
                         </button>
                     </div>
                 </div>
-                <div class="box-body">
+                <div class="box-body" v-if="tieneManuales">
                     <div class="table-responsive">
                         <table class="table table-hover table-striped table-condensed">
                             <thead>

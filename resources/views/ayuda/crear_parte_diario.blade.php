@@ -37,7 +37,7 @@
                 </ol>
                 <h3>Partes manuales</h3>
                 <p>
-                    Si la OT ya tiene al menos un parte manual, arriba aparece el recuadro <strong>Parte manual</strong>, con su propia selección
+                    Arriba ves el recuadro <strong>Parte manual</strong>: comprimido (solo el encabezado) mientras la OT no tenga partes manuales, y con la tabla cuando ya hay al menos uno. Con datos tiene su propia selección
                     (independiente de la de los partes comunes) y su propio botón <strong>Exportar Excel</strong>, en la misma fila que <strong>Nuevo</strong>, alineado a la derecha. Se habilita
                     con uno o más elegidos y descarga <strong>partes-manuales-ot-</strong> seguido del número de OT y la fecha.
                 </p>
