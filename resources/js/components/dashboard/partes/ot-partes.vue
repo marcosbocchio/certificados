@@ -95,6 +95,12 @@
                     </div>
                 <div class="col-md-3">
                     <div class="input-group">
+                        <span class="input-group-btn" style="padding-right: 8px;" v-show="$can('T_partes_acceder')">
+                            <button type="button" class="btn btn-enod" :disabled="!puedeExportar" @click="exportarExcel"
+                                :title="puedeExportar ? 'Exportar a Excel los partes seleccionados' : 'Seleccioná al menos ' + minimoExportar + ' partes para exportar'">
+                                <span class="fa fa-file-excel-o"></span> Exportar Excel
+                            </button>
+                        </span>
                         <input type="text" v-model="search" class="form-control" @keyup.enter="getResults(1)" placeholder="Buscar...">
                         <span class="input-group-addon btn" @click="getResults(1)" style="background-color: rgb(255, 204, 0); cursor: pointer; border: none;">
                             <i class="fa fa-search"></i>
@@ -107,6 +113,9 @@
         <div class="col-md-12">
             <div class="box box-custom-enod top-buffer">
                 <div class="box-header with-border">
+                    <input type="checkbox" ref="chkTodos" class="pull-left" style="margin: 5px 10px 0 0;"
+                        :checked="todosSeleccionados" @change="toggleTodos($event.target.checked)"
+                        title="Seleccionar todos los partes de la OT">
                     <h3 class="box-title">Partes asignados a la orden de trabajo</h3>
 
                     <div class="box-tools pull-right">
@@ -119,6 +128,7 @@
                         <table class="table table-hover table-striped table-condensed">
                             <thead>
                                 <tr>
+                                    <th width="10px">&nbsp;</th>
                                     <th class="col-sm-4">N°</th>
                                     <th class="col-sm-3">Tipo Servicio</th>
                                     <th class="col-lg-3">Usuario alta</th>
@@ -128,6 +138,10 @@
                             </thead>
                             <tbody>
                                 <tr v-for="(ot_parte,k) in ot_partes.data" :key="k">
+                                    <td>
+                                        <input type="checkbox" :checked="seleccionados.indexOf(Number(ot_parte.id)) !== -1"
+                                            @change="toggleFila(Number(ot_parte.id), $event.target.checked)">
+                                    </td>
                                     <td> {{ot_parte.numero_formateado}}</td>
                                     <td> {{ot_parte.tipo_servicio}} </td>
                                     <td>{{ ot_parte.name }}</td>
@@ -173,6 +187,8 @@
 <script>
 import { eventModal } from '../../event-bus';
 import {mapState} from 'vuex'
+import moment from 'moment';
+import { exportarExcelPartes } from '../../reportes/excel-partes';
 export default {
     props :{
 
@@ -189,6 +205,10 @@ export default {
       loading_table : false,
       partes: [],
         search: '',
+      /* Selección para exportar: ids de partes elegidos (persiste al paginar/buscar) */
+      seleccionados: [],
+      totalClaves: 0, // cantidad de partes de la OT cuando se seleccionó todo
+      minimoExportar: 2, // el botón Exportar Excel se habilita con esta cantidad o más
     }
   },
   created : function() {
@@ -212,10 +232,85 @@ export default {
 
   computed :{
 
-       ...mapState(['url','CantPartes'])
+       ...mapState(['url','CantPartes']),
+       puedeExportar() {
+           return this.seleccionados.length >= this.minimoExportar;
+       },
+       todosSeleccionados() {
+           const total = this.totalClaves || this.ot_partes.total || 0;
+           return total > 0 && this.seleccionados.length >= total;
+       },
      },
+  watch: {
+      // Estado indeterminate del check general cuando hay selección parcial
+      seleccionados() {
+          this.$nextTick(() => {
+              if (this.$refs.chkTodos) {
+                  this.$refs.chkTodos.indeterminate = this.seleccionados.length > 0 && !this.todosSeleccionados;
+              }
+          });
+      },
+      ot_id_data() {
+          this.seleccionados = [];
+          this.totalClaves = 0;
+      },
+  },
 
     methods : {
+        urlPartesOt() {
+            return 'reporte-partes/cliente/' + this.ot_data.cliente_id + '/user/null/ot/' + this.ot_id_data + '/obra/null/fecha_desde/null/fecha_hasta/null/filtrado/0/paginado_sn/0?api_token=' + Laravel.user.api_token;
+        },
+        toggleFila(id, marcado) {
+            const idx = this.seleccionados.indexOf(id);
+            if (marcado && idx === -1) {
+                this.seleccionados.push(id);
+            } else if (!marcado && idx !== -1) {
+                this.seleccionados.splice(idx, 1);
+            }
+        },
+        async toggleTodos(marcado) {
+            if (!marcado) {
+                this.seleccionados = [];
+                return;
+            }
+            // Todos los partes de la OT, no solo los de la página visible
+            this.loading_table = true;
+            try {
+                axios.defaults.baseURL = this.url;
+                const res = await axios.get(this.urlPartesOt());
+                this.seleccionados = res.data.map(i => Number(i.numero)).filter((n, i, a) => a.indexOf(n) === i);
+                this.totalClaves = this.seleccionados.length;
+            } catch (error) {
+                toastr.error('Ocurrió un error al procesar la solicitud');
+            } finally { this.loading_table = false; }
+        },
+        async exportarExcel() {
+            if (!this.puedeExportar) return;
+            this.loading_table = true;
+            try {
+                axios.defaults.baseURL = this.url;
+                const res = await axios.get(this.urlPartesOt());
+                const filas = res.data.filter(i => this.seleccionados.indexOf(Number(i.numero)) !== -1);
+                const fechaActual = moment(new Date()).format('DD-MM-YYYY');
+                await exportarExcelPartes({
+                    filas,
+                    fechaActual,
+                    nombreArchivo: 'partes-ot-' + this.ot_data.numero + '-' + fechaActual + '.xlsx',
+                    filtros: {
+                        cliente: this.ot_data.cliente ? this.ot_data.cliente.nombre_fantasia : '',
+                        ot: this.ot_data.numero.toString(),
+                        desde: null,
+                        hasta: null,
+                        generador: '',
+                        obra: '',
+                        sinCertificado: 0,
+                    },
+                });
+            } catch (error) {
+                console.error(error);
+                toastr.error('Ocurrió un error al exportar el Excel');
+            } finally { this.loading_table = false; }
+        },
         fetchPartesPaginadas(page = 1) {
         axios.get(`partes-manuales/paginate?ot_id=${this.ot_data.id}&page=${page}`)
         .then(response => {

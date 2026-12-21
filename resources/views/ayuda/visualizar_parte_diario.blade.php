@@ -25,6 +25,7 @@
                 <li>Abrir el PDF de un parte y editarlo.</li>
                 <li>Subir o descargar los informes escaneados de un parte.</li>
                 <li>Firmar un parte.</li>
+                <li>Seleccionar varios partes y exportarlos a un archivo de Excel.</li>
             </ul>
         </div>
     </section>
@@ -102,7 +103,20 @@
                 «El Parte N° … fue firmado con éxito» y el botón se reemplaza por el ícono de firma.
             </p>
 
-            <h3>6. Crear un parte nuevo</h3>
+            <h3>6. Exportar partes a Excel</h3>
+            <p>
+                Cada fila tiene una casilla al inicio para seleccionar ese parte. La casilla que está antes del título
+                <strong>Partes asignados a la orden de trabajo</strong> selecciona todos los partes de la OT, incluso los que están en otras páginas del
+                listado; si hay solo algunos elegidos, se ve con un guion. La selección se mantiene al cambiar de página o al buscar.
+            </p>
+            <p>
+                El botón amarillo <strong>Exportar Excel</strong>, a la izquierda del campo <strong>Buscar...</strong>, se habilita cuando seleccionás dos
+                o más partes; con uno solo o ninguno queda gris. Al hacer clic se descarga un archivo con los partes elegidos, llamado
+                <strong>partes-ot-</strong> seguido del número de OT y la fecha (por ejemplo, <strong>partes-ot-702-21-12-2026.xlsx</strong>). Tiene el mismo formato
+                que el del reporte de partes: encabezado con el cliente y el número de OT, y una tabla con Fecha, Parte, Cliente, Generador, Obra, Ot y N°Certificado.
+            </p>
+
+            <h3>7. Crear un parte nuevo</h3>
             <p>Hacé clic en <strong>Nuevo</strong> (arriba a la izquierda de la tabla). Se abre el formulario para cargar el parte de esta OT.</p>
         </div>
     </section>
@@ -115,6 +129,7 @@
                 <li><strong>Tipo Servicio:</strong> el tipo de servicio que se eligió al cargar el parte. Las opciones del formulario son Diurno y Nocturno.</li>
                 <li><strong>Usuario alta:</strong> la persona que cargó el parte.</li>
                 <li><strong>Fecha:</strong> fecha del parte, en formato día/mes/año.</li>
+                <li><strong>Casillas de selección:</strong> la primera columna permite elegir partes para exportarlos a Excel.</li>
                 <li>
                     <strong>Botón Firmar o ícono de firma:</strong> si el parte no está firmado se ve el botón <strong>Firmar</strong>; si ya está
                     firmado se ve el ícono de firma (al pasar el mouse dice <strong>Firmado</strong>).
@@ -177,6 +192,7 @@
                 <li>
                     <strong>Los botones Editar, Informes escaneados y Firmar están grises:</strong> es lo mismo. Podés ver, pero no modificar.
                 </li>
+                <li><strong>El botón Exportar Excel está gris:</strong> hace falta seleccionar al menos dos partes con las casillas.</li>
                 <li><strong>No ves la sección Parte manual:</strong> solo aparece en las OT de los clientes que la tienen habilitada.</li>
             </ul>
         </div>

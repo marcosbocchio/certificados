@@ -6,8 +6,11 @@
             <div class="col-xs-4">
                 <a class="btn btn-enod pull-left"><span class="fa fa-plus-circle"></span> Nuevo</a>
             </div>
-            <div class="col-xs-4 col-xs-offset-4">
+            <div class="col-xs-6 col-xs-offset-2">
                 <div class="input-group">
+                    <span class="input-group-btn ayuda_demo_excel">
+                        <span class="btn btn-enod" :class="{ disabled: seleccionadas < 2 }"><span class="fa fa-file-excel-o"></span> Exportar Excel</span>
+                    </span>
                     <input type="text" class="form-control" placeholder="Buscar..." disabled>
                     <span class="input-group-addon ayuda_demo_lupa"><i class="fa fa-search"></i></span>
                 </div>
@@ -16,6 +19,7 @@
 
         <div class="box box-custom-enod ayuda_demo_box">
             <div class="box-header with-border">
+                <input type="checkbox" ref="chkTodos" class="pull-left ayuda_demo_check_todos" disabled title="Seleccionar todos">
                 <h3 class="box-title">Partes asignados a la orden de trabajo</h3>
             </div>
             <div class="box-body">
@@ -23,6 +27,7 @@
                     <table class="table table-hover table-striped table-condensed">
                         <thead>
                             <tr>
+                                <th>&nbsp;</th>
                                 <th>N°</th>
                                 <th>Tipo Servicio</th>
                                 <th>Usuario alta</th>
@@ -32,6 +37,7 @@
                         </thead>
                         <tbody>
                             <tr v-for="(p, i) in filas" :key="i">
+                                <td><input type="checkbox" :checked="p.marcado" disabled></td>
                                 <td>{{ p.numero }}</td>
                                 <td>{{ p.tipo }}</td>
                                 <td>{{ p.usuario }}</td>
@@ -52,7 +58,8 @@
         </div>
 
         <div class="ayuda_demo_caption">
-            Datos de ejemplo — vista no funcional. De izquierda a derecha, los botones de cada fila son: Editar, Informe original, Informe,
+            Datos de ejemplo — vista no funcional. La casilla de arriba selecciona todos los partes y la de cada fila selecciona uno; con dos o más
+            seleccionados se habilita <strong>Exportar Excel</strong>. De izquierda a derecha, los botones de cada fila son: Editar, Informe original, Informe,
             Informes escaneados y Firmar (que pasa a mostrar la firma cuando el parte ya está firmado).
         </div>
     </div>
@@ -61,12 +68,16 @@
 <script>
 export default {
     name: 'ayuda-demo-tabla-partes',
+    mounted() { this.$refs.chkTodos.indeterminate = true; },
+    computed: {
+        seleccionadas() { return this.filas.filter(f => f.marcado).length; },
+    },
     data() {
         return {
             filas: [
-                { numero: '00000003', tipo: 'Diurno',   usuario: 'Usuario Demo 1', fecha: '15/01/2026', firma: false },
-                { numero: '00000002', tipo: 'Nocturno', usuario: 'Usuario Demo 2', fecha: '14/01/2026', firma: true },
-                { numero: '00000001', tipo: 'Diurno',   usuario: 'Usuario Demo 1', fecha: '13/01/2026', firma: true },
+                { numero: '00000003', tipo: 'Diurno',   usuario: 'Usuario Demo 1', fecha: '15/01/2026', firma: false, marcado: true },
+                { numero: '00000002', tipo: 'Nocturno', usuario: 'Usuario Demo 2', fecha: '14/01/2026', firma: true, marcado: true },
+                { numero: '00000001', tipo: 'Diurno',   usuario: 'Usuario Demo 1', fecha: '13/01/2026', firma: true, marcado: false },
             ],
         };
     },
@@ -81,6 +92,9 @@ export default {
     margin-bottom: 8px; font-weight: 700;
 }
 .ayuda_demo_barra { margin-bottom: 8px; }
+.ayuda_demo_excel { padding-right: 8px; }
+.ayuda_demo_excel .btn { cursor: default; }
+.ayuda_demo_check_todos { margin: 5px 10px 0 0; }
 .ayuda_demo_lupa { background-color: rgb(255, 204, 0); border: none; }
 .ayuda_demo_box { margin-bottom: 0; }
 .ayuda_demo_acciones { white-space: nowrap; text-align: right; }
