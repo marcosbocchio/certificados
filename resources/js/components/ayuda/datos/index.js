@@ -3,6 +3,7 @@
  */
 
 import asignaciones from './asignaciones.js';
+import crearOt from './crear-ot.js';
 import visualizarOt from './visualizar-ot.js';
 import visualizarDocOperadores from './visualizar-doc-operadores.js';
 import visualizarProcedimientos from './visualizar-procedimientos.js';
@@ -16,6 +17,7 @@ import guiaNoVeo from './guia-no-veo.js';
 
 export default {
     asignaciones,
+    'crear-ot': crearOt,
     'visualizar-ot': visualizarOt,
     'visualizar-doc-operadores': visualizarDocOperadores,
     'visualizar-procedimientos': visualizarProcedimientos,
