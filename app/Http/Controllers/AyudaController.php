@@ -368,33 +368,7 @@ public function __construct()
 
   public function VisualizarDocOperadores(){
 
-    return $this->returnAyudaView('ayuda.visualizar_doc_operadores', 'Ayuda', '', [
-        'functionalSummaryTitle' => 'Resumen funcional',
-        'functionalSummarySections' => $this->legacyFunctionalSummary(
-            [
-                'Muestra la documentacion disponible para operadores y ayudantes ya asignados a la OT.',
-                'Permite identificar archivos por operador y descargar PDFs o documentos relacionados.',
-            ],
-            [],
-            [
-                'Consultar documentacion de operadores por OT.',
-                'Descargar archivos disponibles para cada operador o ayudante.',
-            ],
-            [
-                'Abrir PDF: descarga o abre la documentacion asociada al operador.',
-            ],
-            [
-                'Se usa despues de asignar operadores para validar que la documentacion necesaria este disponible para consulta del cliente o del equipo interno.',
-            ],
-            [
-                'Depende de operadores asignados a la OT y de documentacion cargada en usuarios/documentaciones.',
-            ],
-            [
-                'Que los operadores correctos ya esten asociados a la OT.',
-            ],
-            'La OT queda con acceso documental claro sobre operadores y ayudantes, listo para consulta y control.'
-        )
-    ]);
+    return $this->returnAyudaView('ayuda.visualizar_doc_operadores', 'Ayuda', '');
 
   }
 
@@ -444,47 +418,7 @@ public function __construct()
 
   public function visualizarOt(){
 
-    return $this->returnAyudaView('ayuda.visualizar_ot', 'Ayuda', '', [
-        'functionalSummaryTitle' => 'Resumen funcional',
-        'functionalSummarySections' => $this->legacyFunctionalSummary(
-            [
-                'El listado de OT muestra cliente, fecha, estado y accesos al resto del circuito documental.',
-                'Cada fila concentra acciones sobre la OT y la barra de iconos abre modulos asociados como operadores, informes, partes, certificados y remitos.',
-            ],
-            [],
-            [
-                'Consultar el estado general de una OT.',
-                'Editar, firmar, cerrar o abrir el PDF de la OT segun permisos y estado.',
-                'Entrar a operadores, procedimientos, vehiculos, informes, partes, certificados y remitos.',
-            ],
-            [
-                'Editar: modifica la cabecera de la OT.',
-                'PDF: abre el documento de la OT.',
-                'Firmar: cambia la OT a estado activa.',
-                'Cerrar: deja la OT como concluida.',
-                'Usuarios: abre la asignacion de usuarios cliente y soldadores.',
-            ],
-            [
-                'Se usa como punto de entrada a toda la documentacion operativa de una orden de trabajo.',
-            ],
-            [
-                'Depende de que la OT haya sido creada previamente y de que sus maestros base esten correctos.',
-            ],
-            [
-                'Que el estado de la OT corresponda al avance real del trabajo.',
-            ],
-            'La OT queda lista para servir como nodo central del circuito documental y operativo.',
-            [],
-            [
-                'Tablero ENOD > Ordenes de trabajo > Listado.',
-            ],
-            [],
-            [
-                'Firmar o cerrar puede quedar bloqueado segun el estado actual de la OT y el permiso del usuario.',
-                'Algunos accesos laterales del circuito no aparecen o no habilitan acciones hasta que la OT esta activa o correctamente configurada.',
-            ]
-        )
-    ]);
+    return $this->returnAyudaView('ayuda.visualizar_ot', 'Ayuda', '');
 
   }
 
@@ -495,88 +429,13 @@ public function __construct()
 
   public function asignarOperadores(){
 
-    return $this->returnAyudaView('ayuda.asignar_operadores', 'Ayuda', '', [
-        'functionalSummaryTitle' => 'Resumen funcional',
-        'functionalSummarySections' => $this->legacyFunctionalSummary(
-            [
-                'Muestra operadores y ayudantes ya asociados a la OT y la documentacion visible para ellos.',
-            ],
-            [
-                'Seleccion de operador y ayudante desde listas de usuarios disponibles.',
-            ],
-            [
-                'Asignar operadores y ayudantes a la OT.',
-                'Actualizar la asociacion para que queden disponibles en informes y partes.',
-            ],
-            [
-                'Actualizar: guarda la asignacion actual de operadores y ayudantes.',
-            ],
-            [
-                'Se usa despues de crear la OT para dejar disponible el personal operativo que intervendra en informes y partes.',
-            ],
-            [
-                'Depende de usuarios cargados y de una OT ya creada.',
-            ],
-            [
-                'Que las personas asignadas sean las que realmente intervienen en la orden.',
-            ],
-            'La OT queda con operadores y ayudantes disponibles para el resto del circuito.',
-            [],
-            [
-                'OT > Operadores.',
-            ],
-            [
-                'Al menos un operador o ayudante cuando la OT necesita ese personal para informes y partes.',
-            ],
-            [
-                'Actualizar puede quedar bloqueado si la OT no fue creada correctamente o si el perfil no tiene permiso de asignacion.',
-            ]
-        )
-    ]);
+    return $this->returnAyudaView('ayuda.asignar_operadores', 'Ayuda', '');
 
   }
 
   public function asignarSoldadoresUsuarios(){
 
-    return $this->returnAyudaView('ayuda.asignar_soldadores_usuarios', 'Ayuda', '', [
-        'functionalSummaryTitle' => 'Resumen funcional',
-        'functionalSummarySections' => $this->legacyFunctionalSummary(
-            [
-                'Muestra la seleccion de usuarios cliente y soldadores asociados a la OT.',
-            ],
-            [
-                'Usuarios cliente que podran visualizar la documentacion de la OT.',
-                'Soldadores que quedaran disponibles para informes donde corresponda, especialmente RI.',
-            ],
-            [
-                'Asignar usuarios cliente y soldadores.',
-                'Actualizar la OT para habilitar acceso documental y seleccion posterior en informes.',
-            ],
-            [
-                'Actualizar: guarda la asignacion de usuarios cliente y soldadores.',
-            ],
-            [
-                'Se usa despues de crear la OT cuando hay que abrir acceso documental al cliente y dejar preparados los soldadores de trabajo.',
-            ],
-            [
-                'Depende de usuarios y soldadores previamente cargados en sus maestros.',
-            ],
-            [
-                'Que los usuarios cliente realmente deban ver la documentacion de esa OT.',
-            ],
-            'La OT queda con acceso cliente definido y con soldadores disponibles para informes.',
-            [],
-            [
-                'OT > Usuarios y soldadores.',
-            ],
-            [
-                'Al menos un usuario cliente o soldador cuando el circuito de la OT realmente los requiere.',
-            ],
-            [
-                'Actualizar puede quedar bloqueado si faltan maestros base o si el usuario no tiene permiso de asignacion.',
-            ]
-        )
-    ]);
+    return $this->returnAyudaView('ayuda.asignar_soldadores_usuarios', 'Ayuda', '');
 
   }
 
@@ -766,158 +625,25 @@ public function __construct()
   }
   public function asignarVehiculos(){
 
-    return $this->returnAyudaView('ayuda.asignar_vehiculos', 'Ayuda', '', [
-        'functionalSummaryTitle' => 'Resumen funcional',
-        'functionalSummarySections' => $this->legacyFunctionalSummary(
-            [
-                'Muestra vehiculos y documentacion complementaria ya asociados a la OT.',
-            ],
-            [
-                'Seleccion de vehiculos y documentacion complementaria disponible para la OT.',
-            ],
-            [
-                'Asociar vehiculos a la orden.',
-                'Asociar documentacion complementaria a la OT.',
-                'Actualizar la relacion para consulta posterior.',
-            ],
-            [
-                'Actualizar: guarda la asociacion de vehiculos y documentacion.',
-            ],
-            [
-                'Se usa cuando la OT necesita dejar vehiculos y soporte documental disponibles para consulta del cliente o del equipo interno.',
-            ],
-            [
-                'Depende de vehiculos y documentaciones previamente cargados en sus maestros.',
-            ],
-            [],
-            'La OT queda con vehiculos y documentacion complementaria asociados para consulta posterior.',
-            [],
-            [
-                'OT > Vehiculos.',
-            ],
-            [
-                'Al menos un vehiculo o un documento complementario cuando la OT necesita soporte de movilidad o consulta documental.',
-            ],
-            [
-                'Actualizar puede quedar bloqueado si no existen vehiculos/documentaciones cargados o si el perfil no tiene permiso de asignacion.',
-            ]
-        )
-    ]);
+    return $this->returnAyudaView('ayuda.asignar_vehiculos', 'Ayuda', '');
 
   }
 
   public function visualizarVehiculos(){
 
-    return $this->returnAyudaView('ayuda.visualizar_vehiculos', 'Ayuda', '', [
-        'functionalSummaryTitle' => 'Resumen funcional',
-        'functionalSummarySections' => $this->legacyFunctionalSummary(
-            [
-                'Muestra la documentacion disponible de vehiculos y documentos complementarios asociados a la OT.',
-            ],
-            [],
-            [
-                'Consultar archivos asociados a vehiculos de la OT.',
-                'Descargar documentacion complementaria.',
-            ],
-            [
-                'Abrir PDF: consulta o descarga la documentacion disponible.',
-            ],
-            [
-                'Se usa para validar la documentacion disponible de vehiculos ya asociados a la orden.',
-            ],
-            [
-                'Depende de la asignacion previa de vehiculos y documentacion complementaria.',
-            ],
-            [],
-            'La OT queda con consulta documental clara sobre vehiculos y archivos vinculados.',
-            [],
-            [
-                'OT > Vehiculos > Visualizacion.',
-            ],
-            [],
-            [
-                'La consulta depende de que existan vehiculos y documentos ya asignados; si no, el listado no mostrara archivos.',
-            ]
-        )
-    ]);
+    return $this->returnAyudaView('ayuda.visualizar_vehiculos', 'Ayuda', '');
 
   }
 
   public function AsignarProcedimientos(){
 
-    return $this->returnAyudaView('ayuda.asignar_procedimientos', 'Ayuda', '', [
-        'functionalSummaryTitle' => 'Resumen funcional',
-        'functionalSummarySections' => $this->legacyFunctionalSummary(
-            [
-                'Muestra los procedimientos disponibles y los ya asociados a la OT.',
-            ],
-            [
-                'Seleccion de procedimientos propios de Enod y procedimientos del cliente.',
-            ],
-            [
-                'Asignar procedimientos a la OT.',
-                'Actualizar la relacion para que queden disponibles en informes.',
-            ],
-            [
-                'Actualizar: guarda la asignacion de procedimientos.',
-            ],
-            [
-                'Se usa cuando la OT necesita dejar definidos los procedimientos que despues podran elegirse en informes.',
-            ],
-            [
-                'Depende de documentacion/procedimientos previamente cargados en el sistema.',
-            ],
-            [],
-            'La OT queda con procedimientos disponibles para el circuito de informes.',
-            [],
-            [
-                'OT > Procedimientos.',
-            ],
-            [
-                'Al menos un procedimiento ENOD o del cliente cuando el metodo de informe lo necesita.',
-            ],
-            [
-                'Actualizar puede quedar bloqueado si no existen procedimientos disponibles o si el perfil no tiene permiso de asignacion.',
-            ]
-        )
-    ]);
+    return $this->returnAyudaView('ayuda.asignar_procedimientos', 'Ayuda', '');
 
   }
 
   public function visualizarProcedimientos(){
 
-    return $this->returnAyudaView('ayuda.visualizar_procedimientos', 'Ayuda', '', [
-        'functionalSummaryTitle' => 'Resumen funcional',
-        'functionalSummarySections' => $this->legacyFunctionalSummary(
-            [
-                'Muestra el listado de procedimientos asignados a la OT y su documentacion asociada.',
-            ],
-            [],
-            [
-                'Consultar procedimientos disponibles para la OT.',
-                'Descargar la documentacion del procedimiento.',
-            ],
-            [
-                'Abrir PDF: consulta o descarga el procedimiento asignado.',
-            ],
-            [
-                'Se usa para revisar que la OT tenga disponibles los procedimientos correctos antes o durante la carga de informes.',
-            ],
-            [
-                'Depende de la asignacion previa de procedimientos a la OT.',
-            ],
-            [],
-            'La OT queda con consulta clara de los procedimientos documentales ya asociados.',
-            [],
-            [
-                'OT > Procedimientos > Visualizacion.',
-            ],
-            [],
-            [
-                'La descarga o consulta depende de que el procedimiento ya este asignado y tenga documentacion disponible.',
-            ]
-        )
-    ]);
+    return $this->returnAyudaView('ayuda.visualizar_procedimientos', 'Ayuda', '');
 
   }
 

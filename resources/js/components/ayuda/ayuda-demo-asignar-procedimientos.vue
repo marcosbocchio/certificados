@@ -13,7 +13,7 @@
             <div class="box-body">
                 <table class="table table-hover table-striped table-condensed ayuda_proc_table">
                     <thead><tr>
-                        <th>Tipo</th><th>Título</th><th>Descripción</th><th>Método</th><th class="text-center" style="width:30px;"></th>
+                        <th>Tipo</th><th>Título</th><th>Descripción</th><th>Método</th><th class="text-center" style="width:90px;"></th>
                     </tr></thead>
                     <tbody>
                         <tr v-for="p in procsEnod" :key="p.id">
@@ -21,7 +21,11 @@
                             <td>{{ p.titulo }}</td>
                             <td>{{ p.descripcion }}</td>
                             <td>{{ p.metodo }}</td>
-                            <td class="text-center"><i class="fa fa-file-pdf-o" style="color:#d4a800;" title="Ver PDF"></i></td>
+                            <td class="text-center" style="white-space:nowrap;">
+                                <span class="btn btn-default btn-sm" title="Ver PDF"><i class="fa fa-file-pdf-o"></i></span>
+                                <span class="btn btn-warning btn-sm" title="Editar"><i class="fa fa-edit"></i></span>
+                                <span class="btn btn-danger btn-sm" title="Eliminar"><i class="fa fa-trash"></i></span>
+                            </td>
                         </tr>
                         <tr v-if="!procsEnod.length"><td colspan="5" class="ayuda_proc_empty text-muted">Sin procedimientos Enod cargados.</td></tr>
                     </tbody>
@@ -81,7 +85,7 @@
 
                 <table v-if="procsCliente.length" class="table table-hover table-striped table-condensed ayuda_proc_table" style="margin-top:8px;">
                     <thead><tr>
-                        <th>Tipo Sol.</th><th>Obra N°</th><th>EPS / WPS</th><th>PQR</th><th>Proc. Reparación</th><th class="text-center" style="width:30px;"></th>
+                        <th>Tipo Sol.</th><th>Obra</th><th>EPS</th><th>PQR</th><th>Proc. Reparación</th><th class="text-center" style="width:30px;"></th>
                     </tr></thead>
                     <tbody>
                         <tr v-for="p in procsCliente" :key="p.id">
@@ -102,9 +106,9 @@
         </div>
 
         <p class="ayuda_demo_caption">
-            <strong>"Nuevo"</strong> abre un formulario para cargar un procedimiento Enod (con PDF).
-            Los <strong>procedimientos del cliente</strong> se cargan inline con EPS/WPS, PQR y Proc. de reparación.
-            Los tres campos con <span class="ayuda_proc_req">*</span> son obligatorios.
+            <strong>"Nuevo"</strong> abre un formulario para cargar un procedimiento Enod (con su archivo): se guarda desde ese formulario.
+            Los <strong>procedimientos del cliente</strong> se cargan en esta pantalla; para agregar la fila hay que completar Tipo Sol., EPS / WPS, PQR y Proc. Reparación
+            (la Obra viene de la OT) y después tocar <strong>Actualizar</strong>.
         </p>
     </div>
 </template>
@@ -116,7 +120,7 @@ export default {
         return {
             procsEnod: [
                 { id: 1, tipo: 'Procedimiento', titulo: 'PR-RI-007', descripcion: 'Radiografía industrial DDSE',    metodo: 'RI' },
-                { id: 2, tipo: 'Procedimiento', titulo: 'PR-PM-002', descripcion: 'Partículas magnéticas - Yugo',    metodo: 'PM' },
+                { id: 2, tipo: 'Procedimiento', titulo: 'PR-PM-002', descripcion: 'Partículas magnéticas',    metodo: 'PM' },
                 { id: 3, tipo: 'Procedimiento', titulo: 'PR-LP-004', descripcion: 'Líquidos penetrantes',             metodo: 'LP' },
             ],
             procsCliente: [
@@ -128,7 +132,7 @@ export default {
     },
     computed: {
         puedeAgregar() {
-            return this.form.eps && this.form.pqr && this.form.rep;
+            return this.form.tipoSol && this.form.eps && this.form.pqr && this.form.rep;
         },
     },
     methods: {
@@ -136,7 +140,7 @@ export default {
             if (!this.puedeAgregar) return;
             this.procsCliente.push({
                 id: this.nextId++,
-                tipoSol: this.form.tipoSol || '—',
+                tipoSol: this.form.tipoSol,
                 obra: '777',
                 eps: this.form.eps,
                 pqr: this.form.pqr,

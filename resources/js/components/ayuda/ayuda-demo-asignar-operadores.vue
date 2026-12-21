@@ -94,12 +94,12 @@
 
 <script>
 const POOL = [
-    { id: 1, nombre: 'SALDAMANDO EMMANUEL' },
-    { id: 2, nombre: 'QUISPE MIGUEL' },
-    { id: 3, nombre: 'IFRAN JOAQUIN' },
-    { id: 4, nombre: 'PEREZ JUAN' },
-    { id: 5, nombre: 'GOMEZ ANA' },
-    { id: 6, nombre: 'TORRES LUIS' },
+    { id: 1, nombre: 'OPERADOR UNO (EJEMPLO)' },
+    { id: 2, nombre: 'OPERADOR DOS (EJEMPLO)' },
+    { id: 3, nombre: 'OPERADOR TRES (EJEMPLO)' },
+    { id: 4, nombre: 'OPERADOR CUATRO (EJEMPLO)' },
+    { id: 5, nombre: 'AYUDANTE UNO (EJEMPLO)' },
+    { id: 6, nombre: 'AYUDANTE DOS (EJEMPLO)' },
 ];
 
 export default {

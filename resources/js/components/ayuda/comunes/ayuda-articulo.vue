@@ -67,7 +67,7 @@
                 </ayuda-seccion>
 
                 <!-- Lo que cargás en la pantalla (agrupado por bloques) -->
-                <ayuda-seccion v-if="bloques.length" titulo="Lo que cargás en la pantalla" id="bloques">
+                <ayuda-seccion v-if="bloques.length" :titulo="tituloBloques" id="bloques">
                     <p v-if="datos.bloques_intro">{{ datos.bloques_intro }}</p>
                     <div class="ayuda_bloques">
                         <div v-for="(b, i) in bloques" :key="i" class="ayuda_bloque">
@@ -76,7 +76,7 @@
                                 {{ b.titulo }}
                             </h4>
                             <p v-if="b.descripcion" class="ayuda_bloque_desc">{{ b.descripcion }}</p>
-                            <ul class="ayuda_bloque_lista">
+                            <ul v-if="b.campos && b.campos.length" class="ayuda_bloque_lista">
                                 <li v-for="(c, j) in b.campos" :key="j">
                                     <span class="ayuda_bloque_campo">
                                         {{ c.nombre }}
@@ -87,7 +87,7 @@
                             </ul>
                         </div>
                     </div>
-                    <p class="ayuda_obl_leyenda">
+                    <p v-if="hayObligatorios" class="ayuda_obl_leyenda">
                         <span class="ayuda_obl">*</span> Obligatorio · sin estos campos el sistema no deja guardar.
                     </p>
                 </ayuda-seccion>
@@ -221,6 +221,10 @@ export default {
         dependencias()  { return this.resolver('dependencias', []); },
         bloques()       { return this.resolver('bloques', []); },
         botones()       { return this.resolver('botones', []); },
+        // Título de la sección de campos: configurable con titulos.bloques (opcional).
+        tituloBloques() { return (this.datos.titulos && this.datos.titulos.bloques) || 'Lo que cargás en la pantalla'; },
+        // La leyenda "* Obligatorio" solo sale si algún campo lo es.
+        hayObligatorios() { return this.bloques.some(b => (b.campos || []).some(c => c.obligatorio)); },
         errores()       { return this.visibles(this.resolver('errores', [])); },
         relacionados()  { return this.visibles(this.datos.relacionados); },
         ocultas() {

@@ -77,23 +77,23 @@
         </div>
 
         <p class="ayuda_demo_caption">
-            Soldadores y usuarios cliente comparten esta pantalla. Si la lista de soldadores está vacía, primero hay que cargarlos en
-            <strong>Gestionar soldadores</strong> para ese cliente.
+            Soldadores y usuarios cliente comparten esta pantalla. La lista de soldadores muestra solo los del cliente de la OT: si está vacía,
+            primero hay que cargarlos en <strong>Gestionar soldadores</strong> para ese cliente.
         </p>
     </div>
 </template>
 
 <script>
 const SOLDADORES = [
-    { id: 1, codigo: 'S-104', nombre: 'A. Gómez' },
-    { id: 2, codigo: 'S-118', nombre: 'M. Suárez' },
-    { id: 3, codigo: 'S-122', nombre: 'C. Núñez' },
-    { id: 4, codigo: 'S-130', nombre: 'R. Vargas' },
+    { id: 1, codigo: 'S-001', nombre: 'Soldador Uno (ejemplo)' },
+    { id: 2, codigo: 'S-002', nombre: 'Soldador Dos (ejemplo)' },
+    { id: 3, codigo: 'S-003', nombre: 'Soldador Tres (ejemplo)' },
+    { id: 4, codigo: 'S-004', nombre: 'Soldador Cuatro (ejemplo)' },
 ];
 const USERS = [
-    { id: 1, name: 'YPF Supervisor obra', email: 'sup@ypf.com' },
-    { id: 2, name: 'YPF Inspector calidad', email: 'calidad@ypf.com' },
-    { id: 3, name: 'Techint Ingeniero', email: 'ing@techint.com' },
+    { id: 1, name: 'Usuario Cliente Uno (ejemplo)', email: 'uno@ejemplo.com' },
+    { id: 2, name: 'Usuario Cliente Dos (ejemplo)', email: 'dos@ejemplo.com' },
+    { id: 3, name: 'Usuario Cliente Tres (ejemplo)', email: 'tres@ejemplo.com' },
 ];
 
 export default {

@@ -29,13 +29,13 @@
                         <th>N° INT.</th><th>Marca</th><th>Modelo</th><th>Patente</th><th>Tipo</th><th class="text-center" style="width:30px;"></th>
                     </tr></thead>
                     <tbody>
-                        <tr v-for="v in vehAsignados" :key="v.id">
+                        <tr v-for="v in vehAsignados" :key="v.id" class="ayuda_veh_fila" :class="{ selected: vehSeleccionado === v.id }" @click="vehSeleccionado = v.id">
                             <td>{{ v.nro_interno }}</td>
                             <td>{{ v.marca }}</td>
                             <td>{{ v.modelo }}</td>
                             <td>{{ v.patente }}</td>
                             <td>{{ v.tipo }}</td>
-                            <td class="text-center"><i class="fa fa-minus-circle ayuda_veh_remove" @click="quitarVehiculo(v.id)"></i></td>
+                            <td class="text-center"><i class="fa fa-minus-circle ayuda_veh_remove" @click.stop="quitarVehiculo(v.id)"></i></td>
                         </tr>
                         <tr v-if="!vehAsignados.length"><td colspan="6" class="ayuda_veh_empty text-muted">Todavía no asignaste vehículos.</td></tr>
                     </tbody>
@@ -57,7 +57,7 @@
                             <td>{{ d.descripcion }}</td>
                             <td class="text-center"><i class="fa fa-file-image-o" style="color:#d4a800;"></i></td>
                         </tr>
-                        <tr v-if="!docVehiculo.length"><td colspan="3" class="ayuda_veh_empty text-muted">Sin documentaciones cargadas para los vehículos asignados.</td></tr>
+                        <tr v-if="!docVehiculo.length"><td colspan="3" class="ayuda_veh_empty text-muted">Tocá un vehículo de la tabla de arriba para ver sus documentaciones.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -101,35 +101,35 @@
         </div>
 
         <p class="ayuda_demo_caption">
-            Al asignar un vehículo, sus documentaciones (VTV, seguro) aparecen automáticamente en la tabla "Documentaciones del vehículo".
-            Las documentaciones complementarias son aparte, las cargás vos.
+            Al tocar un vehículo asignado, sus documentaciones (por ejemplo VTV o seguro) aparecen en "Documentaciones del vehículo".
+            Las documentaciones complementarias son aparte: las elegís vos en la lista "Documentaciones".
         </p>
     </div>
 </template>
 
 <script>
 const VEHICULOS = [
-    { id: 1, nro_interno: '001', marca: 'Toyota',  modelo: 'Hilux 4x4 2022',  patente: 'AB 234 CD', tipo: 'Camioneta' },
-    { id: 2, nro_interno: '002', marca: 'Ford',    modelo: 'Ranger XLT 2023', patente: 'AC 887 LM', tipo: 'Camioneta' },
-    { id: 3, nro_interno: '003', marca: 'VW',      modelo: 'Amarok 2021',     patente: 'AE 102 NK', tipo: 'Camioneta' },
-    { id: 4, nro_interno: '004', marca: 'Iveco',   modelo: 'Daily furgón',    patente: 'AD 556 QR', tipo: 'Furgón' },
+    { id: 1, nro_interno: '001', marca: 'Marca A', modelo: 'Modelo 1', patente: 'AAA 001', tipo: 'Camioneta' },
+    { id: 2, nro_interno: '002', marca: 'Marca B', modelo: 'Modelo 2', patente: 'AAA 002', tipo: 'Camioneta' },
+    { id: 3, nro_interno: '003', marca: 'Marca C', modelo: 'Modelo 3', patente: 'AAA 003', tipo: 'Camioneta' },
+    { id: 4, nro_interno: '004', marca: 'Marca D', modelo: 'Modelo 4', patente: 'AAA 004', tipo: 'Furgón' },
 ];
 const DOCS_VEH_POOL = {
-    1: [{ id: 11, titulo: 'VTV Hilux',  descripcion: 'VTV vigente hasta 10/11/2026' },
-        { id: 12, titulo: 'Seguro',     descripcion: 'Póliza La Caja vence 15/12/2026' }],
-    3: [{ id: 31, titulo: 'VTV Amarok', descripcion: 'Vence en 10 días' }],
+    1: [{ id: 11, titulo: 'VTV (ejemplo)',  descripcion: 'Documento de ejemplo' },
+        { id: 12, titulo: 'Seguro (ejemplo)',     descripcion: 'Documento de ejemplo' }],
+    3: [{ id: 31, titulo: 'VTV (ejemplo)', descripcion: 'Documento de ejemplo' }],
 };
 const DOCS = [
-    { id: 101, titulo: 'Plan de seguridad', descripcion: 'PDS de la obra Tramo 12' },
-    { id: 102, titulo: 'Procedimiento de manejo defensivo', descripcion: 'Capacitación obligatoria 2026' },
-    { id: 103, titulo: 'Mapa de riesgos vial', descripcion: 'Ruta NEA' },
+    { id: 101, titulo: 'Plan de seguridad (ejemplo)', descripcion: 'Documentación de ejemplo' },
+    { id: 102, titulo: 'Manejo defensivo (ejemplo)', descripcion: 'Documentación de ejemplo' },
+    { id: 103, titulo: 'Mapa de riesgos (ejemplo)', descripcion: 'Documentación de ejemplo' },
 ];
 
 export default {
     name: 'ayuda-demo-asignar-vehiculos',
     data() {
         return {
-            vehSel: '', docSel: '',
+            vehSel: '', docSel: '', vehSeleccionado: null,
             vehAsignados: [VEHICULOS[0], VEHICULOS[2]],
             docAsignadas: [DOCS[0]],
         };
@@ -144,11 +144,8 @@ export default {
             return DOCS.filter(d => !used.has(d.id));
         },
         docVehiculo() {
-            const out = [];
-            this.vehAsignados.forEach(v => {
-                if (DOCS_VEH_POOL[v.id]) out.push(...DOCS_VEH_POOL[v.id]);
-            });
-            return out;
+            const v = this.vehAsignados.find(x => x.id === this.vehSeleccionado);
+            return v && DOCS_VEH_POOL[v.id] ? DOCS_VEH_POOL[v.id] : [];
         },
     },
     methods: {
@@ -196,6 +193,8 @@ export default {
     background: #f3f4f6; border-radius: 50%; padding: 2px;
     transition: all 0.12s ease;
 }
+.ayuda_veh_fila { cursor: pointer; }
+.ayuda_veh_fila.selected { background-color: #fdedb6 !important; }
 .ayuda_veh_remove:hover { background: #dc3545; color: #fff; }
 .ayuda_veh_empty { font-style: italic; padding: 14px 10px !important; text-align: center; }
 
