@@ -16,7 +16,123 @@ export default {
     ir_a: {
         label: 'Ir al tablero de OT',
         ruta: '/area/enod',
+        ruta_key: 'tablero',
         icono: 'clipboard',
+    },
+
+    /* ---------------- CÓMO ENTRAR ---------------- */
+    acceso: {
+        operador: {
+            texto: 'Estas pantallas no están en el menú lateral: se abren desde el tablero principal, con una OT elegida.',
+            items: [
+                { icono: 'clipboard',  titulo: 'Camino', detalle: 'Menú lateral, "TABLERO PRINCIPAL". Elegí la OT en la tabla y tocá la tarjeta Operadores.' },
+                { icono: 'lock',       titulo: 'Quién puede entrar', detalle: 'La tarjeta Operadores se ve atenuada y no abre si tu usuario no tiene acceso a esa sección.' },
+                { icono: 'edit',       titulo: 'Quién puede modificar', detalle: 'Los selectores y el botón Actualizar solo los ve quien puede modificar los operadores de la OT. Los demás ven la pantalla como consulta.' },
+                { icono: 'list-alt',   titulo: 'Qué OT podés abrir', detalle: 'Las OT en las que tu usuario está asignado. Quien puede ver todas las OT no tiene esa restricción.' },
+            ],
+        },
+        soldador: {
+            texto: 'Esta pantalla no está en el menú lateral: se abre desde el tablero principal, con una OT elegida.',
+            items: [
+                { icono: 'clipboard',  titulo: 'Camino', detalle: 'Menú lateral, "TABLERO PRINCIPAL". Elegí la OT en la tabla y tocá la tarjeta Cuños | Usuarios.' },
+                { icono: 'lock',       titulo: 'Quién puede entrar', detalle: 'La tarjeta Cuños | Usuarios se ve atenuada y no abre si tu usuario no tiene acceso a esa sección.' },
+                { icono: 'edit',       titulo: 'Quién puede modificar', detalle: 'Los selectores y el botón Actualizar solo los ve quien puede modificar los soldadores de la OT. Los demás ven las dos tablas como consulta.' },
+                { icono: 'list-alt',   titulo: 'Qué OT podés abrir', detalle: 'Las OT en las que tu usuario está asignado. Quien puede ver todas las OT no tiene esa restricción.' },
+            ],
+        },
+        vehiculo: {
+            texto: 'Esta pantalla no está en el menú lateral: se abre desde el tablero principal, con una OT elegida.',
+            items: [
+                { icono: 'clipboard',  titulo: 'Camino', detalle: 'Menú lateral, "TABLERO PRINCIPAL". Elegí la OT en la tabla y tocá la tarjeta Vehículos | Doc.' },
+                { icono: 'lock',       titulo: 'Quién puede entrar', detalle: 'La tarjeta Vehículos | Doc. se ve atenuada y no abre si tu usuario no tiene acceso a esa sección.' },
+                { icono: 'edit',       titulo: 'Quién puede modificar', detalle: 'Los selectores y el botón Actualizar solo los ve quien puede modificar la documentación de la OT. Los demás ven la pantalla como consulta.' },
+                { icono: 'list-alt',   titulo: 'Qué OT podés abrir', detalle: 'Las OT en las que tu usuario está asignado. Quien puede ver todas las OT no tiene esa restricción.' },
+            ],
+        },
+        procedimiento: {
+            texto: 'Esta pantalla no está en el menú lateral: se abre desde el tablero principal, con una OT elegida.',
+            items: [
+                { icono: 'clipboard',  titulo: 'Camino', detalle: 'Menú lateral, "TABLERO PRINCIPAL". Elegí la OT en la tabla y tocá la tarjeta Procedimientos.' },
+                { icono: 'lock',       titulo: 'Quién puede entrar', detalle: 'La tarjeta Procedimientos se ve atenuada y no abre si tu usuario no tiene acceso a esa sección.' },
+                { icono: 'edit',       titulo: 'Quién puede modificar', detalle: 'El botón Nuevo, el formulario Procedimientos clientes, el botón Actualizar y los botones Editar y Eliminar de la tabla solo funcionan para quien puede modificar los procedimientos de la OT. Los demás ven la pantalla como consulta.' },
+                { icono: 'list-alt',   titulo: 'Qué OT podés abrir', detalle: 'Las OT en las que tu usuario está asignado. Quien puede ver todas las OT no tiene esa restricción.' },
+            ],
+        },
+    },
+
+    /* ---------------- PASO A PASO ---------------- */
+    pasos: {
+        operador: [
+            { titulo: 'Entrá a Operadores de la OT',
+              detalle: 'En el tablero principal, tocá la fila de la OT y después la tarjeta Operadores.',
+              resultado: 'Se abre la pantalla Operadores con el título de la OT y la cantidad de personas cargadas.' },
+            { titulo: 'Elegí a la persona',
+              detalle: 'En la lista Operador (o en la lista Ayudante, si va como ayudante) elegí a la persona y tocá el botón +.',
+              resultado: 'La persona pasa a la tabla "Operadores asignados a la orden de trabajo" o a la de ayudantes. Si ya estaba cargada en alguna de las dos, aparece el aviso "El operador / ayudante existe en la OT".' },
+            { titulo: 'Quitá a quien ya no corresponda',
+              detalle: 'Tocá el ícono − al lado de su nombre.',
+              resultado: 'La fila desaparece de la tabla, pero todavía no se grabó.' },
+            { titulo: 'Revisá la documentación (opcional)',
+              detalle: 'Tocá el nombre de una persona asignada.',
+              resultado: 'Abajo, en la tabla Documentación, aparecen los documentos de esa persona y los de los equipos que tiene asociados. El botón PDF abre cada uno.' },
+            { titulo: 'Grabá con Actualizar',
+              detalle: 'Tocá el botón "Actualizar".',
+              resultado: 'Aparece el aviso "Operarios actualizados con éxito" y los cambios quedan guardados en la OT.' },
+        ],
+        soldador: [
+            { titulo: 'Entrá a Cuños | Usuarios de la OT',
+              detalle: 'En el tablero principal, tocá la fila de la OT y después la tarjeta Cuños | Usuarios.',
+              resultado: 'Se abre la pantalla con el cuadro CUÑOS | USUARIOS y, abajo, las listas y las tablas de asignados.' },
+            { titulo: 'Sumá soldadores',
+              detalle: 'En la lista Soldadores elegí uno (ves el nombre y el código) y tocá el botón +.',
+              resultado: 'El soldador pasa a la tabla "Soldadores Asignados Orden de Trabajo". Si ya estaba, aparece el aviso "El soldador existe en la OT".' },
+            { titulo: 'Sumá usuarios del cliente',
+              detalle: 'En la lista Usuarios Cliente elegí uno y tocá el botón +.',
+              resultado: 'El usuario pasa a la tabla "Usuarios del Cliente Asignados Orden de Trabajo". Si ya estaba, aparece el aviso "El Usuario existe en la OT".' },
+            { titulo: 'Quitá a quien no corresponda',
+              detalle: 'Tocá el ícono − al lado de la fila.',
+              resultado: 'La fila desaparece de la tabla, pero todavía no se grabó.' },
+            { titulo: 'Grabá con Actualizar',
+              detalle: 'Tocá el botón "Actualizar".',
+              resultado: 'Aparece el aviso "Soldadores/Usuarios actualizados con éxito". Se graban soldadores y usuarios juntos.' },
+        ],
+        vehiculo: [
+            { titulo: 'Entrá a Vehículos | Doc. de la OT',
+              detalle: 'En el tablero principal, tocá la fila de la OT y después la tarjeta Vehículos | Doc.',
+              resultado: 'Se abre la pantalla con el cuadro VEHÍCULO | DOC. y, abajo, las listas y las tablas de asignados.' },
+            { titulo: 'Sumá los vehículos',
+              detalle: 'En la lista Vehículos elegí uno (ves el número interno, la marca y la patente) y tocá el botón +.',
+              resultado: 'El vehículo pasa a la tabla "Vehículos asignados a la orden de trabajo". Si ya estaba, aparece el aviso "El Vehículo existe en la OT".' },
+            { titulo: 'Mirá los documentos de un vehículo (opcional)',
+              detalle: 'Tocá la fila del vehículo en la tabla de asignados.',
+              resultado: 'Abajo, en "Documentaciones del vehículo", aparecen sus documentos (por ejemplo VTV o seguro). Se abren con el ícono de la última columna.' },
+            { titulo: 'Sumá documentación complementaria',
+              detalle: 'En la lista Documentaciones elegí una (ves el título y la descripción) y tocá el botón +.',
+              resultado: 'La documentación pasa a la tabla "Documentaciones asignadas a la orden de trabajo". Si ya estaba, aparece el aviso "El Documento existe en la OT".' },
+            { titulo: 'Quitá lo que no corresponda',
+              detalle: 'Tocá el ícono − al lado de la fila del vehículo o de la documentación.',
+              resultado: 'La fila desaparece de la tabla, pero todavía no se grabó.' },
+            { titulo: 'Grabá con Actualizar',
+              detalle: 'Tocá el botón "Actualizar".',
+              resultado: 'Aparece el aviso "Documentación OT actualizada con éxito". Se graban vehículos y documentaciones juntos.' },
+        ],
+        procedimiento: [
+            { titulo: 'Entrá a Procedimientos de la OT',
+              detalle: 'En el tablero principal, tocá la fila de la OT y después la tarjeta Procedimientos.',
+              resultado: 'Se abre la pantalla con la tabla "Procedimientos Enod" y, si tu usuario puede modificar, el formulario "Procedimientos clientes".' },
+            { titulo: 'Cargá un procedimiento Enod (si corresponde)',
+              detalle: 'Tocá "Nuevo", completá el formulario y adjuntá el archivo. Se guarda desde ese formulario.',
+              resultado: 'El procedimiento aparece en la tabla Procedimientos Enod, donde después se puede abrir con PDF, editar o eliminar.' },
+            { titulo: 'Cargá los datos del cliente',
+              detalle: 'En "Procedimientos clientes" elegí el Tipo Sol., revisá la Obra N°, completá EPS / WPS, PQR y Proc. Reparación y tocá el botón +.',
+              resultado: 'La fila pasa a la tabla que aparece debajo. Si falta algún dato, el + no hace nada y no muestra ningún aviso.' },
+            { titulo: 'Corregí o quitá filas',
+              detalle: 'Tocá una fila para editar EPS, PQR o Proc. Reparación directamente en la tabla, o tocá el ícono − para quitarla.',
+              resultado: 'Los cambios quedan en la pantalla, pero todavía no se grabaron.' },
+            { titulo: 'Grabá con Actualizar',
+              detalle: 'Tocá el botón "Actualizar".',
+              resultado: 'Aparece el aviso "Los tipos soldaduras fueron acualizados con éxito" (así figura en la pantalla) y la tabla del cliente queda guardada.' },
+        ],
     },
 
     /* ---------------- ACCIONES ---------------- */
@@ -188,8 +304,13 @@ export default {
             { modulo: 'Tablero del cliente', efecto: 'Un usuario del cliente ve en su tablero solo las OT donde está asignado. Si lo quitás, deja de ver la OT.', reversible: true },
             { modulo: 'Informes', efecto: 'Los soldadores asignados se ofrecen al cargar soldaduras en los informes de la OT.', reversible: true },
         ],
-        vehiculo: [],
-        procedimiento: [],
+        vehiculo: [
+            { modulo: 'Esta pantalla', efecto: 'Al tocar Actualizar aparece el aviso "Documentación OT actualizada con éxito". Los vehículos y las documentaciones de la OT quedan exactamente como los dejaste en las tablas.', reversible: true },
+        ],
+        procedimiento: [
+            { modulo: 'Informes RI y RD', efecto: 'Los tipos de soldadura y obra cargados en Procedimientos clientes se eligen al cargar informes de radiografía industrial (RI) y radiografía digital (RD), y de ahí se muestran el EPS, el PQR y el Proc. Reparación.', reversible: true },
+            { modulo: 'Esta pantalla', efecto: 'Los procedimientos Enod se guardan desde el formulario de "Nuevo" y la tabla de procedimientos del cliente, al tocar Actualizar. Cada uno se puede volver a cargar o corregir después.', reversible: true },
+        ],
     },
 
     /* ---------------- ERRORES ---------------- */
@@ -249,6 +370,91 @@ export default {
         ],
     },
 
+    /* ---------------- SI NO VES UNA OPCIÓN ---------------- */
+    no_veo_intro: 'Casi siempre se debe a los accesos de tu usuario o a la OT elegida.',
+    no_veo: {
+        operador: [
+            { mensaje: 'La tarjeta Operadores se ve atenuada y no abre',
+              causa: 'Tu usuario no tiene acceso a la sección Operadores de la OT.',
+              solucion: 'Pedile a quien administra los accesos que lo habilite si lo necesitás.' },
+            { mensaje: 'No veo las listas Operador y Ayudante ni el botón Actualizar',
+              causa: 'Tu usuario puede consultar los operadores de la OT pero no modificarlos.',
+              solucion: 'Pedile a quien administra los accesos que lo habilite. Mientras tanto, la pantalla funciona como consulta.' },
+            { mensaje: 'Aparece "No tiene acceso a esta orden de trabajo."',
+              causa: 'Tu usuario no está asignado a esa OT.',
+              solucion: 'Pedile a quien administra la OT que te asigne desde la tarjeta Operadores.' },
+        ],
+        soldador: [
+            { mensaje: 'La tarjeta Cuños | Usuarios se ve atenuada y no abre',
+              causa: 'Tu usuario no tiene acceso a esa sección de la OT.',
+              solucion: 'Pedile a quien administra los accesos que lo habilite si lo necesitás.' },
+            { mensaje: 'No veo las listas ni el botón Actualizar',
+              causa: 'Tu usuario puede consultar los soldadores y usuarios de la OT pero no modificarlos.',
+              solucion: 'Pedile a quien administra los accesos que lo habilite.' },
+            { mensaje: 'Aparece "No tiene acceso a esta orden de trabajo."',
+              causa: 'Tu usuario no está asignado a esa OT.',
+              solucion: 'Pedile a quien administra la OT que te asigne.' },
+        ],
+        vehiculo: [
+            { mensaje: 'La tarjeta Vehículos | Doc. se ve atenuada y no abre',
+              causa: 'Tu usuario no tiene acceso a esa sección de la OT.',
+              solucion: 'Pedile a quien administra los accesos que lo habilite si lo necesitás.' },
+            { mensaje: 'No veo las listas ni el botón Actualizar',
+              causa: 'Tu usuario puede consultar los vehículos y la documentación de la OT pero no modificarlos.',
+              solucion: 'Pedile a quien administra los accesos que lo habilite.' },
+            { mensaje: 'Aparece "No tiene acceso a esta orden de trabajo."',
+              causa: 'Tu usuario no está asignado a esa OT.',
+              solucion: 'Pedile a quien administra la OT que te asigne.' },
+        ],
+        procedimiento: [
+            { mensaje: 'La tarjeta Procedimientos se ve atenuada y no abre',
+              causa: 'Tu usuario no tiene acceso a esa sección de la OT.',
+              solucion: 'Pedile a quien administra los accesos que lo habilite si lo necesitás.' },
+            { mensaje: 'No veo el botón Nuevo, el formulario Procedimientos clientes ni Actualizar',
+              causa: 'Tu usuario puede consultar los procedimientos de la OT pero no modificarlos.',
+              solucion: 'Pedile a quien administra los accesos que lo habilite. Editar y Eliminar se ven pero están deshabilitados.' },
+            { mensaje: 'Aparece "No tiene acceso a esta orden de trabajo."',
+              causa: 'Tu usuario no está asignado a esa OT.',
+              solucion: 'Pedile a quien administra la OT que te asigne.' },
+        ],
+    },
+
+    /* ---------------- PREGUNTAS FRECUENTES ---------------- */
+    faq: {
+        operador: [
+            { p: '¿Puedo cargar a la misma persona como operador y como ayudante?',
+              r: 'No. Una persona solo puede figurar una vez en la OT, en una de las dos tablas. Para cambiarla de tabla, quitala con el − y agregala en la otra.' },
+            { p: '¿Qué ve alguien que no es operador ni ayudante de la OT?',
+              r: 'Si su usuario no puede ver todas las OT, no la ve en el tablero. Por eso asignar a alguien también define qué OT ve.' },
+            { p: '¿Los cambios se guardan solos?',
+              r: 'No. Agregar y quitar solo cambia lo que ves en pantalla; se graba al tocar Actualizar.' },
+        ],
+        soldador: [
+            { p: '¿Para qué sirve asignar usuarios del cliente?',
+              r: 'Cuando el cliente entra con su usuario, ve en su tablero solo las OT donde está asignado. Si lo quitás, deja de ver la OT.' },
+            { p: '¿Por qué solo aparecen algunos soldadores o usuarios?',
+              r: 'Las listas muestran únicamente los soldadores y los usuarios del cliente de la OT.' },
+            { p: '¿Los cambios se guardan solos?',
+              r: 'No. Se graban al tocar Actualizar, y se guardan soldadores y usuarios juntos.' },
+        ],
+        vehiculo: [
+            { p: '¿Dónde se cargan los documentos de un vehículo?',
+              r: 'En la gestión de documentaciones, con tipo Vehículo. Acá solo se consultan, tocando la fila del vehículo asignado.' },
+            { p: '¿Qué diferencia hay entre los documentos del vehículo y las documentaciones de la OT?',
+              r: 'Los primeros son propios de cada vehículo (por ejemplo VTV o seguro) y se ven al tocar su fila. Las documentaciones de la OT son archivos complementarios, de tipo OT, que sumás a la orden de trabajo.' },
+            { p: '¿Los cambios se guardan solos?',
+              r: 'No. Se graban al tocar Actualizar, y se guardan vehículos y documentaciones juntos.' },
+        ],
+        procedimiento: [
+            { p: '¿Cuál es la diferencia entre procedimientos Enod y procedimientos clientes?',
+              r: 'Los Enod son archivos propios que se cargan con "Nuevo" y se guardan desde su formulario. Los del cliente son datos (EPS / WPS, PQR y Proc. Reparación) que se cargan en el formulario Procedimientos clientes y se graban con Actualizar.' },
+            { p: '¿Por qué no puedo cambiar la Obra N°?',
+              r: 'Cuando la OT tiene obra cargada, el campo viene completo y no se edita. Si la OT no tiene obra, tenés que escribirla.' },
+            { p: '¿Cómo corrijo una fila ya cargada?',
+              r: 'Tocá la fila en la tabla y editá el EPS, el PQR o el Proc. Reparación; después tocá Actualizar. Para cambiar el tipo de soldadura o la obra, quitá la fila y cargala de nuevo.' },
+        ],
+    },
+
     /* ---------------- EXTRAS ---------------- */
     secciones_extras: [
         {
@@ -278,5 +484,6 @@ export default {
         { titulo: 'Gestionar vehículos',                       ruta: '/ayuda_gestion_vehiculos' },
         { titulo: 'Gestionar documentaciones',                 ruta: '/ayuda_gestion_documentaciones' },
         { titulo: 'Visualizar documentación de operadores',    ruta: '/visualizar_documentacion_operadores' },
+        { titulo: 'Volver al índice de ayuda',                 ruta: '/ayuda_general' },
     ],
 };

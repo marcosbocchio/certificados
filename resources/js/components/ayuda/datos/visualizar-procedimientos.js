@@ -9,8 +9,34 @@ export default {
     ir_a: {
         label: 'Ir al tablero de OT',
         ruta: '/area/enod',
+        ruta_key: 'tablero',
         icono: 'shield',
     },
+
+    acceso: {
+        texto: 'Esta pantalla no está en el menú lateral: se abre desde el tablero principal, con una OT elegida. Es la misma pantalla Procedimientos de la OT; la ves como consulta cuando tu usuario no puede modificarla.',
+        items: [
+            { icono: 'clipboard', titulo: 'Camino', detalle: 'Menú lateral, "TABLERO PRINCIPAL". Elegí la OT en la tabla y tocá la tarjeta Procedimientos.' },
+            { icono: 'lock',      titulo: 'Quién puede entrar', detalle: 'La tarjeta Procedimientos se ve atenuada y no abre si tu usuario no tiene acceso a esa sección.' },
+            { icono: 'eye',       titulo: 'Qué podés hacer acá', detalle: 'Solo consultar. Sin acceso para modificar no ves el botón Nuevo, el formulario Procedimientos clientes ni Actualizar, y Editar y Eliminar quedan deshabilitados.' },
+            { icono: 'list-alt',  titulo: 'Qué OT podés abrir', detalle: 'Las OT en las que tu usuario está asignado. Quien puede ver todas las OT no tiene esa restricción.' },
+        ],
+    },
+
+    pasos: [
+        { titulo: 'Entrá a Procedimientos de la OT',
+          detalle: 'En el tablero principal, tocá la fila de la OT y después la tarjeta Procedimientos.',
+          resultado: 'Se abre la pantalla con la tabla "Procedimientos Enod".' },
+        { titulo: 'Revisá los procedimientos Enod',
+          detalle: 'Mirá la tabla: tipo, título, descripción y método de ensayo. Si hay muchos, pasá de página con el paginado de abajo.',
+          resultado: 'Ves los procedimientos propios cargados para la OT.' },
+        { titulo: 'Abrí el archivo',
+          detalle: 'Tocá el botón PDF de la fila.',
+          resultado: 'El archivo del procedimiento se abre en una pestaña nueva.' },
+        { titulo: 'Revisá los procedimientos del cliente',
+          detalle: 'Mirá la tabla que aparece debajo, sin título, con Tipo Sol., Obra, EPS, PQR y Proc. Reparación.',
+          resultado: 'Solo aparece si la OT tiene al menos una fila cargada.' },
+    ],
 
     acciones: [
         { icono: 'eye',        titulo: 'Ver los procedimientos Enod',        detalle: 'Tabla con tipo, título, descripción y método de ensayo. Si hay muchos, se pagina debajo de la tabla.' },
@@ -47,14 +73,34 @@ export default {
         { mensaje: 'No veo la tabla de procedimientos del cliente',
           causa: 'La tabla solo aparece cuando la OT tiene al menos una fila cargada.',
           solucion: 'Se cargan en la pantalla "Asignar procedimientos", en la caja Procedimientos clientes.' },
+    ],
+
+    no_veo: [
+        { mensaje: 'La tarjeta Procedimientos se ve atenuada y no abre',
+          causa: 'Tu usuario no tiene acceso a la sección Procedimientos de la OT.',
+          solucion: 'Pedile a quien administra los accesos que lo habilite si lo necesitás.' },
+        { mensaje: 'No veo el botón Nuevo, el formulario Procedimientos clientes ni Actualizar',
+          causa: 'Tu usuario puede consultar los procedimientos de la OT pero no modificarlos.',
+          solucion: 'Si necesitás modificarlos, pedile a quien administra los accesos que lo habilite.' },
         { mensaje: 'Los botones Editar y Eliminar están grises',
           causa: 'Tu usuario puede consultar los procedimientos pero no modificarlos.',
-          solucion: 'Si necesitás modificarlos, pedile a quien administra los accesos que revise tus roles.' },
+          solucion: 'Si necesitás modificarlos, pedile a quien administra los accesos que lo habilite.' },
+        { mensaje: 'Aparece "No tiene acceso a esta orden de trabajo."',
+          causa: 'Tu usuario no está asignado a esa OT.',
+          solucion: 'Pedile a quien administra la OT que te asigne.' },
+    ],
+
+    faq: [
+        { p: '¿Cuál es la diferencia con Asignar procedimientos?',
+          r: 'Es la misma pantalla. Si tu usuario puede modificar, ves además el botón Nuevo, el formulario Procedimientos clientes y el botón Actualizar; si no, ves solo las tablas.' },
+        { p: '¿Qué diferencia hay entre procedimientos Enod y del cliente?',
+          r: 'Los Enod son archivos propios que se abren con PDF. Los del cliente son datos (EPS, PQR y Proc. Reparación) por tipo de soldadura y obra.' },
     ],
 
     relacionados: [
         { titulo: 'Asignar procedimientos',           ruta: '/asignar_procedimientos' },
         { titulo: 'Visualización general de una OT',  ruta: '/visualizar_ot' },
+        { titulo: 'Volver al índice de ayuda',            ruta: '/ayuda_general' },
     ],
 
     demo: 'ayuda-demo-visualizar-procedimientos',

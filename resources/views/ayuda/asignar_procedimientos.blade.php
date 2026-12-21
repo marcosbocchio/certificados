@@ -4,7 +4,7 @@
 
 <div id="app">
     <div class="ayuda_enod">
-        <ayuda-articulo entidad="asignaciones" variante="procedimiento"></ayuda-articulo>
+        <ayuda-articulo entidad="asignaciones" variante="procedimiento" :rutas='@json(["tablero" => route("dashboard")])'></ayuda-articulo>
     </div>
 </div>
 
