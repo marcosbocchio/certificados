@@ -24,13 +24,13 @@
            <div v-show="$can('T_partes_edita')">
                 <a :href="'/area/enod/ot/' + ot_id_data + '/parte-manual' " class="btn btn-enod pull-left"><span class="fa fa-plus-circle"></span> Nuevo</a>
            </div>
-           <button type="button" class="btn btn-enod pull-left" style="margin-left: 8px;" v-show="$can('T_partes_acceder')"
+           <button type="button" class="btn btn-enod pull-right" v-if="tieneManuales" v-show="$can('T_partes_acceder')"
                 :disabled="!puedeExportarManuales" @click="exportarExcelManuales"
-                :title="puedeExportarManuales ? 'Exportar a Excel los partes manuales seleccionados' : 'Seleccioná al menos ' + minimoExportar + ' partes manuales para exportar'">
-                <span class="fa fa-file-excel-o"></span> Exportar Excel
+                :title="puedeExportarManuales ? 'Exportar a Excel los partes manuales seleccionados' : 'Seleccioná al menos ' + minimoExportar + ' parte manual para exportar'">
+                <app-icon img="file-excel-o" color="black" style="display:inline-block;"></app-icon> Exportar Excel
            </button>
         </div>
-        <div class="col-md-12">
+        <div class="col-md-12" v-if="tieneManuales">
             <div class="box box-custom-enod top-buffer">
                 <div class="box-header with-border">
                     <input type="checkbox" ref="chkTodosManuales" class="pull-left" style="margin: 5px 10px 0 0;"
@@ -110,8 +110,8 @@
                     <div class="input-group">
                         <span class="input-group-btn" style="padding-right: 8px;" v-show="$can('T_partes_acceder')">
                             <button type="button" class="btn btn-enod" :disabled="!puedeExportar" @click="exportarExcel"
-                                :title="puedeExportar ? 'Exportar a Excel los partes seleccionados' : 'Seleccioná al menos ' + minimoExportar + ' partes para exportar'">
-                                <span class="fa fa-file-excel-o"></span> Exportar Excel
+                                :title="puedeExportar ? 'Exportar a Excel los partes seleccionados' : 'Seleccioná al menos ' + minimoExportar + ' parte para exportar'">
+                                <app-icon img="file-excel-o" color="black" style="display:inline-block;"></app-icon> Exportar Excel
                             </button>
                         </span>
                         <input type="text" v-model="search" class="form-control" @keyup.enter="getResults(1)" placeholder="Buscar...">
@@ -225,7 +225,7 @@ export default {
       /* Selección de partes manuales (independiente de la de partes normales) */
       seleccionadosManuales: [],
       totalManuales: 0, // cantidad de partes manuales de la OT cuando se seleccionó todo
-      minimoExportar: 2, // el botón Exportar Excel se habilita con esta cantidad o más
+      minimoExportar: 1, // el botón Exportar Excel se habilita con esta cantidad o más
     }
   },
   created : function() {
@@ -252,6 +252,9 @@ export default {
        ...mapState(['url','CantPartes']),
        puedeExportar() {
            return this.seleccionados.length >= this.minimoExportar;
+       },
+       tieneManuales() {
+           return !!(this.partes && this.partes.data && this.partes.data.length > 0);
        },
        puedeExportarManuales() {
            return this.seleccionadosManuales.length >= this.minimoExportar;

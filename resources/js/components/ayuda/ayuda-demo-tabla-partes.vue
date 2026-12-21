@@ -5,8 +5,8 @@
         <div class="row ayuda_demo_barra">
             <div class="col-xs-12">
                 <a class="btn btn-enod"><span class="fa fa-plus-circle"></span> Nuevo</a>
-                <span class="ayuda_demo_excel_manual">
-                    <span class="btn btn-enod" :class="{ disabled: seleccionadasManual < 2 }"><span class="fa fa-file-excel-o"></span> Exportar Excel</span>
+                <span class="ayuda_demo_excel_manual pull-right">
+                    <span class="btn btn-enod" :class="{ disabled: seleccionadasManual < 1 }"><app-icon img="file-excel-o" color="black" style="display:inline-block;"></app-icon> Exportar Excel</span>
                 </span>
             </div>
         </div>
@@ -47,8 +47,8 @@
         </div>
 
         <div class="ayuda_demo_caption">
-            Datos de ejemplo — vista no funcional. Este recuadro solo aparece si el cliente de la OT tiene habilitado el parte manual. Tiene su propia casilla general,
-            sus casillas por fila y su propio botón <strong>Exportar Excel</strong> (a la derecha de <strong>Nuevo</strong>), que se habilita con dos o más seleccionados.
+            Datos de ejemplo — vista no funcional. Este recuadro solo aparece si la OT tiene al menos un parte manual. Tiene su propia casilla general,
+            sus casillas por fila y su propio botón <strong>Exportar Excel</strong> (en la fila de <strong>Nuevo</strong>, a la derecha), que se habilita con uno o más seleccionados.
         </div>
     </div>
 
@@ -62,7 +62,7 @@
             <div class="col-xs-6 col-xs-offset-2">
                 <div class="input-group">
                     <span class="input-group-btn ayuda_demo_excel">
-                        <span class="btn btn-enod" :class="{ disabled: seleccionadas < 2 }"><span class="fa fa-file-excel-o"></span> Exportar Excel</span>
+                        <span class="btn btn-enod" :class="{ disabled: seleccionadas < 1 }"><app-icon img="file-excel-o" color="black" style="display:inline-block;"></app-icon> Exportar Excel</span>
                     </span>
                     <input type="text" class="form-control" placeholder="Buscar..." disabled>
                     <span class="input-group-addon ayuda_demo_lupa"><i class="fa fa-search"></i></span>

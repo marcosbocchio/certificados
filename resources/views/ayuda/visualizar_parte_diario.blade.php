@@ -111,8 +111,8 @@
                 hacés una búsqueda distinta.
             </p>
             <p>
-                El botón amarillo <strong>Exportar Excel</strong>, a la izquierda del campo <strong>Buscar...</strong>, se habilita cuando seleccionás dos
-                o más partes; con uno solo o ninguno queda gris. Al hacer clic se descarga un archivo con los partes elegidos, llamado
+                El botón amarillo <strong>Exportar Excel</strong>, a la izquierda del campo <strong>Buscar...</strong>, se habilita cuando seleccionás al menos
+                un parte; sin ninguno seleccionado queda gris. Al hacer clic se descarga un archivo con los partes elegidos, llamado
                 <strong>partes-ot-</strong> seguido del número de OT y la fecha (por ejemplo, <strong>partes-ot-702-21-12-2026.xlsx</strong>). Tiene el mismo formato
                 que el del reporte de partes: encabezado con el cliente y el número de OT, y una tabla con Fecha, Parte, Cliente, Generador, Obra, Ot y N°Certificado.
             </p>
@@ -123,8 +123,8 @@
             </p>
             <p>
                 Los partes manuales se exportan aparte, desde la sección <strong>Parte manual</strong>: tiene su propia casilla antes del título, una casilla por
-                fila (la selección es independiente de la de los partes comunes) y su propio botón <strong>Exportar Excel</strong>, a la derecha de
-                <strong>Nuevo</strong>, que también se habilita con dos o más seleccionados. La casilla general marca todos los partes manuales de la OT. El archivo se
+                fila (la selección es independiente de la de los partes comunes) y su propio botón <strong>Exportar Excel</strong>, en la misma fila que
+                <strong>Nuevo</strong> pero alineado a la derecha, que también se habilita con uno o más seleccionados. La casilla general marca todos los partes manuales de la OT. El archivo se
                 llama <strong>partes-manuales-ot-</strong> seguido del número de OT y la fecha, y trae Fecha, Parte, Usuario alta, Obra y Ot (no lleva certificado).
             </p>
 
@@ -154,8 +154,7 @@
             <p>
                 En algunas OT, arriba del listado de partes aparece otra sección llamada <strong>Parte manual</strong>, con su propio botón
                 <strong>Nuevo</strong> y una tabla con <strong>Número</strong>, <strong>Usuario alta</strong> y <strong>Fecha</strong>. Cada fila tiene
-                tres botones: editar, informes escaneados y PDF; la primera columna tiene casillas para elegir partes manuales y exportarlos a Excel. Esta sección solo aparece cuando el cliente de la OT lo tiene habilitado; si no la
-                ves, no te falta nada.
+                tres botones: editar, informes escaneados y PDF; la primera columna tiene casillas para elegir partes manuales y exportarlos a Excel. El recuadro con la tabla solo aparece cuando la OT ya tiene al menos un parte manual; mientras no haya ninguno ves únicamente el botón <strong>Nuevo</strong> para crear el primero.
             </p>
         </div>
     </section>
@@ -220,13 +219,13 @@
                     <strong>Los botones Editar, Informes escaneados y Firmar están grises:</strong> es lo mismo. Podés ver, pero no modificar.
                 </li>
                 <li>
-                    <strong>El botón Exportar Excel está gris:</strong> hace falta seleccionar al menos dos partes con las casillas. Cada grupo cuenta por separado:
+                    <strong>El botón Exportar Excel está gris:</strong> hace falta seleccionar al menos un parte con las casillas. Cada grupo cuenta por separado:
                     los partes comunes habilitan el botón de la tabla principal y los manuales, el del recuadro <strong>Parte manual</strong>.
                 </li>
                 <li>
                     <strong>No ves el botón Exportar Excel:</strong> tu usuario no tiene habilitado el acceso a los partes. Pedile a quien administra los accesos que lo revise.
                 </li>
-                <li><strong>No ves la sección Parte manual:</strong> solo aparece en las OT de los clientes que la tienen habilitada.</li>
+                <li><strong>No ves la sección Parte manual:</strong> solo aparece cuando la OT tiene al menos un parte manual cargado. Para cargar el primero usá el botón <strong>Nuevo</strong> que está arriba, siempre que tu usuario pueda crear partes.</li>
             </ul>
         </div>
     </section>
@@ -248,7 +247,7 @@
             <p>Es lo esperado: la selección se borra cuando hacés una búsqueda distinta o cambiás de OT. Se mantiene al cambiar de página.</p>
 
             <h3>¿Los partes manuales salen en el mismo Excel que los demás?</h3>
-            <p>No. Los partes manuales tienen su propia selección y su propio botón <strong>Exportar Excel</strong> en el recuadro <strong>Parte manual</strong>, que solo aparece si el cliente lo tiene habilitado.</p>
+            <p>No. Los partes manuales tienen su propia selección y su propio botón <strong>Exportar Excel</strong> en el recuadro <strong>Parte manual</strong>, que solo aparece cuando la OT tiene al menos un parte manual.</p>
 
             <h3>¿Dónde veo los partes de todas las OT juntas?</h3>
             <p>En el reporte de partes, que lista los partes por cliente, OT, obra y fechas. Está en <strong>Reportes &gt; Partes</strong>.</p>
