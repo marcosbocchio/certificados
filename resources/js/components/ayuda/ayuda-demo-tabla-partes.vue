@@ -1,22 +1,23 @@
 <template>
     <div v-if="manual" class="ayuda_demo_block">
-        <div class="ayuda_demo_label">Ejemplo: recuadro «Parte manual» de una OT</div>
+        <div class="ayuda_demo_label">{{ vacio ? 'Ejemplo: recuadro «Parte manual» sin partes manuales' : 'Ejemplo: recuadro «Parte manual» de una OT' }}</div>
 
         <div class="row ayuda_demo_barra">
             <div class="col-xs-12">
                 <a class="btn btn-enod"><span class="fa fa-plus-circle"></span> Nuevo</a>
-                <span class="ayuda_demo_excel_manual pull-right">
-                    <span class="btn btn-enod" :class="{ disabled: seleccionadasManual < 1 }"><app-icon img="file-excel-o" color="black" style="display:inline-block;"></app-icon> Exportar Excel</span>
+                <span v-if="!vacio" class="ayuda_demo_excel_manual pull-right">
+                    <span class="btn btn-enod" :class="{ disabled: seleccionadasManual < 1 }"><i class="fas fa-file-excel"></i> Exportar Excel</span>
                 </span>
             </div>
         </div>
 
-        <div class="box box-custom-enod ayuda_demo_box">
+        <div class="box box-custom-enod ayuda_demo_box" :class="{ 'collapsed-box': vacio }">
             <div class="box-header with-border">
-                <input type="checkbox" ref="chkTodosManual" class="pull-left ayuda_demo_check_todos" disabled title="Seleccionar todos los partes manuales de la OT">
+                <input v-if="!vacio" type="checkbox" ref="chkTodosManual" class="pull-left ayuda_demo_check_todos" disabled title="Seleccionar todos los partes manuales de la OT">
                 <h3 class="box-title">Parte manual</h3>
+                <div v-if="!vacio" class="box-tools pull-right"><span class="btn btn-box-tool"><i class="fa fa-minus"></i></span></div>
             </div>
-            <div class="box-body">
+            <div v-if="!vacio" class="box-body">
                 <div class="table-responsive">
                     <table class="table table-hover table-striped table-condensed">
                         <thead>
@@ -47,8 +48,10 @@
         </div>
 
         <div class="ayuda_demo_caption">
-            Datos de ejemplo — vista no funcional. Sin partes manuales este recuadro se ve comprimido, solo con el encabezado; la tabla aparece cuando hay al menos uno. Tiene su propia casilla general,
+            <template v-if="vacio">Vista no funcional. Así se ve el recuadro cuando la OT todavía no tiene partes manuales: comprimido, solo con el encabezado y sin tabla ni botón <strong>Exportar Excel</strong>. Con <strong>Nuevo</strong> creás el primero.</template>
+            <template v-else>Datos de ejemplo — vista no funcional. Tiene su propia casilla general,
             sus casillas por fila y su propio botón <strong>Exportar Excel</strong> (en la fila de <strong>Nuevo</strong>, a la derecha), que se habilita con uno o más seleccionados.
+            De izquierda a derecha, los botones de cada fila son: Editar, Informes escaneados y PDF.</template>
         </div>
     </div>
 
@@ -62,7 +65,7 @@
             <div class="col-xs-6 col-xs-offset-2">
                 <div class="input-group">
                     <span class="input-group-btn ayuda_demo_excel">
-                        <span class="btn btn-enod" :class="{ disabled: seleccionadas < 1 }"><app-icon img="file-excel-o" color="black" style="display:inline-block;"></app-icon> Exportar Excel</span>
+                        <span class="btn btn-enod" :class="{ disabled: seleccionadas < 1 }"><i class="fas fa-file-excel"></i> Exportar Excel</span>
                     </span>
                     <input type="text" class="form-control" placeholder="Buscar..." disabled>
                     <span class="input-group-addon ayuda_demo_lupa"><i class="fa fa-search"></i></span>
@@ -111,7 +114,7 @@
         </div>
 
         <div class="ayuda_demo_caption">
-            Datos de ejemplo — vista no funcional. La casilla de arriba selecciona todos los partes y la de cada fila selecciona uno; con dos o más
+            Datos de ejemplo — vista no funcional. La casilla de arriba selecciona todos los partes y la de cada fila selecciona uno; con uno o más
             seleccionados se habilita <strong>Exportar Excel</strong>. De izquierda a derecha, los botones de cada fila son: Editar, Informe original, Informe,
             Informes escaneados y Firmar (que pasa a mostrar la firma cuando el parte ya está firmado).
         </div>
@@ -121,7 +124,7 @@
 <script>
 export default {
     name: 'ayuda-demo-tabla-partes',
-    props: { manual: { type: Boolean, default: false } },
+    props: { manual: { type: Boolean, default: false }, vacio: { type: Boolean, default: false } },
     mounted() {
         const chk = this.manual ? this.$refs.chkTodosManual : this.$refs.chkTodos;
         if (chk) chk.indeterminate = true;

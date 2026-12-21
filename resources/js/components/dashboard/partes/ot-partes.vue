@@ -27,7 +27,7 @@
            <button type="button" class="btn btn-enod pull-right" v-if="tieneManuales" v-show="$can('T_partes_acceder')"
                 :disabled="!puedeExportarManuales" @click="exportarExcelManuales"
                 :title="puedeExportarManuales ? 'Exportar a Excel los partes manuales seleccionados' : 'Seleccioná al menos ' + minimoExportar + ' parte manual para exportar'">
-                <app-icon img="file-excel-o" color="black" style="display:inline-block;"></app-icon> Exportar Excel
+                <i class="fas fa-file-excel"></i> Exportar Excel
            </button>
         </div>
         <div class="col-md-12">
@@ -111,7 +111,7 @@
                         <span class="input-group-btn" style="padding-right: 8px;" v-show="$can('T_partes_acceder')">
                             <button type="button" class="btn btn-enod" :disabled="!puedeExportar" @click="exportarExcel"
                                 :title="puedeExportar ? 'Exportar a Excel los partes seleccionados' : 'Seleccioná al menos ' + minimoExportar + ' parte para exportar'">
-                                <app-icon img="file-excel-o" color="black" style="display:inline-block;"></app-icon> Exportar Excel
+                                <i class="fas fa-file-excel"></i> Exportar Excel
                             </button>
                         </span>
                         <input type="text" v-model="search" class="form-control" @keyup.enter="getResults(1)" placeholder="Buscar...">
