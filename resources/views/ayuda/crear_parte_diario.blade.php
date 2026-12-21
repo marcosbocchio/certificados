@@ -92,7 +92,7 @@
                     Mientras la OT no tenga partes manuales, el recuadro se ve comprimido, solo con el encabezado:
                 </p>
                 <ayuda-demo-tabla-partes manual vacio></ayuda-demo-tabla-partes>
-                <p>Cuando hay al menos uno, aparece la tabla, con la selección propia y su propio botón <strong>Exportar Excel</strong>:</p>
+                <p>Cuando hay al menos uno, aparece la tabla (de a 10 por página, con su paginado; no tiene buscador), con la selección propia y su propio botón <strong>Exportar Excel</strong>:</p>
                 <ayuda-demo-tabla-partes manual></ayuda-demo-tabla-partes>
 
                 <h3>4. Editar un parte</h3>
@@ -155,7 +155,7 @@
                 <h3>Recuadro «Parte manual»</h3>
                 <ul>
                     <li><strong>Numero, Usuario alta y Fecha:</strong> igual que en la tabla anterior.</li>
-                    <li><strong>Botones de la fila:</strong> Editar (lápiz amarillo), Informes escaneados (nube) y PDF.</li>
+                    <li><strong>Botones de la fila:</strong> Editar (lápiz amarillo), Informes escaneados (nube) y PDF. Los tres están siempre activos, aunque tu usuario solo pueda consultar partes.</li>
                     <li><strong>Botón de menos del encabezado:</strong> contrae o expande el recuadro.</li>
                 </ul>
             </div>
@@ -206,7 +206,7 @@
                 <h2>Si no ves una opción</h2>
                 <ul>
                     <li><strong>No ves Nuevo ni Informe original:</strong> tu usuario puede consultar los partes pero no modificarlos.</li>
-                    <li><strong>Editar, Informes escaneados o Firmar están grises:</strong> es lo mismo; podés ver pero no modificar.</li>
+                    <li><strong>Editar, Informes escaneados o Firmar están grises (partes comunes):</strong> es lo mismo; podés ver pero no modificar.</li>
                     <li><strong>No ves el recuadro Parte manual:</strong> el cliente de la OT no tiene habilitado el parte manual.</li>
                     <li><strong>El recuadro Parte manual está comprimido:</strong> la OT todavía no tiene partes manuales; usá su botón <strong>Nuevo</strong> para crear el primero.</li>
                     <li><strong>Exportar Excel está gris:</strong> seleccioná al menos un parte; cada tabla cuenta por separado.</li>
