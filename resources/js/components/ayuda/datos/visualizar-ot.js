@@ -9,8 +9,44 @@ export default {
     ir_a: {
         label: 'Ir al tablero de OT',
         ruta: '/area/enod',
+        ruta_key: 'tablero',
         icono: 'clipboard',
     },
+
+    acceso: {
+        texto:
+            'Entrás desde el menú lateral, en "TABLERO PRINCIPAL". Es la primera opción del menú y la ven todos los usuarios. ' +
+            'Lo que cambia según tu usuario es qué OT aparecen en la tabla y a qué tarjetas y botones podés entrar.',
+        cliente: {
+            texto:
+                'Entrás desde el menú lateral, en "TABLERO PRINCIPAL". Con un usuario de cliente la tabla muestra solo las OT en las que estás asignado como usuario del cliente. ' +
+                'A qué tarjetas y botones podés entrar depende de los accesos que tenga tu usuario.',
+        },
+        items: [
+            { icono: 'list-alt',  titulo: 'Qué OT ves',              detalle: 'Las OT en las que tu usuario está asignado. Los usuarios que pueden ver todas las OT no tienen esa restricción.' },
+            { icono: 'th-large',  titulo: 'A qué secciones entrás',  detalle: 'Cada tarjeta se habilita según los accesos de tu usuario. Las que no tenés se ven atenuadas.' },
+            { icono: 'cogs',      titulo: 'Qué acciones podés hacer', detalle: 'Nueva OT, Editar, el link de documentación y Firmar o Cerrar se habilitan según los permisos de tu usuario.' },
+        ],
+    },
+
+    pasos_intro: 'Para trabajar sobre una OT, seguí este recorrido:',
+    pasos: [
+        { titulo: 'Abrí el tablero principal',
+          detalle: 'Tocá "TABLERO PRINCIPAL" en el menú lateral, o el botón "Ir al tablero de OT" de esta guía.',
+          resultado: 'Ves las 8 tarjetas arriba y la tabla de órdenes de trabajo abajo.' },
+        { titulo: 'Elegí la OT',
+          detalle: 'Tocá su fila en la tabla. Al abrir el tablero ya queda elegida la última OT con la que entraste a una sección o, si es la primera vez, la primera de la lista.',
+          resultado: 'La fila queda resaltada, el título de la pantalla muestra el número y el estado de la OT, y las tarjetas pasan a mostrar sus cantidades.' },
+        { titulo: 'Si no la ves, buscala',
+          detalle: 'Escribí en el buscador y tocá la lupa o Enter. Filtra por número de OT, cliente, proyecto u obra. Si hay más OT que las de una página, pasá de página con los botones de abajo de la tabla.',
+          resultado: 'La tabla muestra solo las OT que coinciden con lo que escribiste.' },
+        { titulo: 'Entrá a la sección que necesitás',
+          detalle: 'Tocá la tarjeta correspondiente: Operadores, Equipos, Procedimientos, Vehículos | Doc., Cuños | Usuarios, Informes, Partes o Certificados.',
+          resultado: 'Se abre la pantalla de esa sección, ya filtrada para la OT elegida. Si no hay ninguna OT elegida, el sistema avisa que no tenés OT asignadas.' },
+        { titulo: 'Usá los botones de la fila para el resto',
+          detalle: 'En la misma fila de la OT tenés los reportes, el link de documentación, Editar, PDF y Firmar o Cerrar.',
+          resultado: 'Cada botón actúa sobre esa OT. Firmar y Cerrar piden confirmación antes de cambiar el estado.' },
+    ],
 
     acciones: [
         { icono: 'hand-pointer-o', titulo: 'Elegir una OT',            detalle: 'Tocá una fila de la tabla. Queda resaltada, las tarjetas muestran los datos de esa OT y el título de la pantalla indica su número y estado.' },
@@ -65,15 +101,36 @@ export default {
         { mensaje: 'No hay órdenes de trabajo para mostrar',
           causa: 'Tu usuario solo ve las OT en las que está asignado: como operador o ayudante, o como usuario del cliente. Los usuarios que pueden ver todas las OT no tienen esa restricción. También puede ser que la búsqueda no encuentre nada.',
           solucion: 'Borrá el texto del buscador y probá de nuevo. Si seguís sin ver la OT, pedile a quien administra la OT que te asigne desde la tarjeta Operadores (personal de Enod) o Cuños | Usuarios (usuarios del cliente).' },
-        { mensaje: 'Una tarjeta se ve atenuada y no abre',
-          causa: 'Tu usuario no tiene acceso a esa sección de la OT.',
-          solucion: 'Pedile a quien administra los accesos que revise los roles de tu usuario. La guía "Si no ves una opción" explica cómo se revisa.' },
         { mensaje: 'No tiene órdenes de trabajo asignadas. Solicite que lo asignen a una OT para acceder.',
           causa: 'Tocaste una tarjeta sin tener ninguna OT elegida en la tabla.',
           solucion: 'Elegí una OT en la tabla. Si la tabla está vacía, seguí los pasos del primer mensaje.' },
+    ],
+
+    no_veo_intro: 'Casi siempre se debe a los accesos de tu usuario o al estado de la OT.',
+    no_veo: [
+        { mensaje: 'No aparece el botón "Nueva OT"',
+          causa: 'Tu usuario no puede crear OT: el botón solo se muestra a quien tiene ese acceso.',
+          solucion: 'Pedile a quien administra los accesos que lo habilite si lo necesitás.' },
+        { mensaje: 'Una tarjeta se ve atenuada y no abre',
+          causa: 'Tu usuario no tiene acceso a esa sección de la OT.',
+          solucion: 'Pedile a quien administra los accesos que revise los roles de tu usuario. La guía "Si no ves una opción" explica cómo se revisa.' },
         { mensaje: 'Editar, el link de documentación o Firmar/Cerrar aparecen grises',
           causa: 'Tu usuario no tiene permiso para esa acción.',
           solucion: 'Pedile a quien administra los accesos que lo habilite si lo necesitás.' },
+        { mensaje: 'No encuentro el botón Firmar o Cerrar',
+          causa: 'Firmar aparece solo con la OT en estado EDITANDO y Cerrar solo con la OT en estado ACTIVA. Con la OT cerrada queda un botón con el tilde, deshabilitado.',
+          solucion: 'Mirá la columna Estado de la fila: según el estado de la OT te corresponde uno u otro.' },
+    ],
+
+    faq: [
+        { p: '¿Puedo trabajar con más de una OT a la vez?',
+          r: 'No. La tabla tiene una sola OT elegida por vez, y las tarjetas muestran los datos de esa. Para cambiar de OT, tocá otra fila.' },
+        { p: '¿El sistema recuerda la OT que elegí?',
+          r: 'Sí, en el mismo navegador. Cuando entrás a una sección desde una tarjeta, el tablero guarda la OT elegida, la búsqueda y la página de la tabla, y las recupera al volver.' },
+        { p: '¿Qué significa el número de cada tarjeta?',
+          r: 'Cuántos elementos tiene cargados la OT elegida en esa sección. Las tarjetas dobles muestran dos números, uno por cada nombre.' },
+        { p: '¿Dónde veo el estado de la OT elegida?',
+          r: 'En la columna Estado de la tabla y en el título de la pantalla, junto al número de OT.' },
     ],
 
     secciones_extras: [

@@ -9,7 +9,7 @@
                 <!-- Hero -->
                 <header class="ayuda_articulo_hero">
                     <div class="ayuda_articulo_hero_text">
-                        <h2>{{ heroData.titulo }}</h2>
+                        <h1>{{ heroData.titulo }}</h1>
                         <p v-if="heroData.descripcion">{{ heroData.descripcion }}</p>
                     </div>
                     <a v-if="irA" :href="irA.ruta" class="ayuda_ir_sistema_btn">
@@ -38,7 +38,7 @@
                 </ayuda-callout>
 
                 <!-- ¿Qué podés hacer? -->
-                <ayuda-seccion v-if="acciones.length" titulo="¿Qué podés hacer en esta pantalla?" id="acciones">
+                <ayuda-seccion v-if="acciones.length" :titulo="titulo('acciones')" id="acciones">
                     <ul class="ayuda_acciones">
                         <li v-for="(a, i) in acciones" :key="i">
                             <i :class="'fa fa-' + (a.icono || 'check')"></i>
@@ -50,10 +50,48 @@
                     </ul>
                 </ayuda-seccion>
 
+                <ayuda-seccion v-for="(d, i) in demosDe('acciones')" :key="'demo-acciones-' + i" :titulo="d.titulo || titulo('demo')" :id="'demo-acciones-' + i">
+                    <component :is="d.componente" v-bind="d.props || {}"></component>
+                </ayuda-seccion>
+
                 <!-- Antes de empezar -->
-                <ayuda-seccion v-if="dependencias.length" titulo="Antes de empezar" id="dependencias">
+                <ayuda-seccion v-if="dependencias.length" :titulo="titulo('dependencias')" id="dependencias">
                     <p v-if="datos.dependencias_intro">{{ datos.dependencias_intro }}</p>
                     <ayuda-tabla-dependencias :items="dependencias"></ayuda-tabla-dependencias>
+                </ayuda-seccion>
+
+                <ayuda-seccion v-for="(d, i) in demosDe('dependencias')" :key="'demo-dependencias-' + i" :titulo="d.titulo || titulo('demo')" :id="'demo-dependencias-' + i">
+                    <component :is="d.componente" v-bind="d.props || {}"></component>
+                </ayuda-seccion>
+
+                <!-- Cómo entrar y quién puede verlo -->
+                <ayuda-seccion v-if="acceso" :titulo="titulo('acceso')" id="acceso">
+                    <p v-if="acceso.texto">{{ acceso.texto }}</p>
+                    <ul v-if="acceso.items && acceso.items.length" class="ayuda_acciones">
+                        <li v-for="(it, i) in acceso.items" :key="i">
+                            <i :class="'fa fa-' + (it.icono || 'check')"></i>
+                            <div>
+                                <strong>{{ it.titulo }}</strong>
+                                <span v-if="it.detalle">— {{ it.detalle }}</span>
+                            </div>
+                        </li>
+                    </ul>
+                    <ayuda-callout v-for="(co, i) in (acceso.callouts || [])" :key="'ac-' + i" :tipo="co.tipo" :titulo="co.titulo">
+                        {{ co.texto }}
+                    </ayuda-callout>
+                </ayuda-seccion>
+
+                <ayuda-seccion v-for="(d, i) in demosDe('acceso')" :key="'demo-acceso-' + i" :titulo="d.titulo || titulo('demo')" :id="'demo-acceso-' + i">
+                    <component :is="d.componente" v-bind="d.props || {}"></component>
+                </ayuda-seccion>
+
+                <!-- Cómo usarlo paso a paso -->
+                <ayuda-seccion v-if="pasos.length" :titulo="titulo('pasos')" id="pasos">
+                    <ayuda-guia-pasos :intro="datos.pasos_intro || ''" :pasos="pasos" :callouts="datos.pasos_callouts || []"></ayuda-guia-pasos>
+                </ayuda-seccion>
+
+                <ayuda-seccion v-for="(d, i) in demosDe('pasos')" :key="'demo-pasos-' + i" :titulo="d.titulo || titulo('demo')" :id="'demo-pasos-' + i">
+                    <component :is="d.componente" v-bind="d.props || {}"></component>
                 </ayuda-seccion>
 
                 <!-- Secciones destacadas (explicación central, antes de los campos) -->
@@ -67,7 +105,7 @@
                 </ayuda-seccion>
 
                 <!-- Lo que cargás en la pantalla (agrupado por bloques) -->
-                <ayuda-seccion v-if="bloques.length" :titulo="tituloBloques" id="bloques">
+                <ayuda-seccion v-if="bloques.length" :titulo="titulo('bloques')" id="bloques">
                     <p v-if="datos.bloques_intro">{{ datos.bloques_intro }}</p>
                     <div class="ayuda_bloques">
                         <div v-for="(b, i) in bloques" :key="i" class="ayuda_bloque">
@@ -92,13 +130,17 @@
                     </p>
                 </ayuda-seccion>
 
+                <ayuda-seccion v-for="(d, i) in demosDe('bloques')" :key="'demo-bloques-' + i" :titulo="d.titulo || titulo('demo')" :id="'demo-bloques-' + i">
+                    <component :is="d.componente" v-bind="d.props || {}"></component>
+                </ayuda-seccion>
+
                 <!-- Vista previa de la pantalla -->
-                <ayuda-seccion v-if="demoActivo" titulo="Así se ve la pantalla" id="vista">
+                <ayuda-seccion v-if="demoActivo" :titulo="titulo('demo')" id="vista">
                     <component :is="demoActivo" v-bind="demoProps"></component>
                 </ayuda-seccion>
 
                 <!-- Botones disponibles -->
-                <ayuda-seccion v-if="botones.length" titulo="Botones y qué hace cada uno" id="botones">
+                <ayuda-seccion v-if="botones.length" :titulo="titulo('botones')" id="botones">
                     <ul class="ayuda_botones">
                         <li v-for="(b, i) in botones" :key="i">
                             <span class="ayuda_boton_demo" :class="b.estilo || ''">
@@ -110,19 +152,27 @@
                     </ul>
                 </ayuda-seccion>
 
+                <ayuda-seccion v-for="(d, i) in demosDe('botones')" :key="'demo-botones-' + i" :titulo="d.titulo || titulo('demo')" :id="'demo-botones-' + i">
+                    <component :is="d.componente" v-bind="d.props || {}"></component>
+                </ayuda-seccion>
+
                 <!-- Estados -->
-                <ayuda-seccion v-if="datos.estados && datos.estados.length" titulo="¿Cuándo podés editar?" id="estados">
+                <ayuda-seccion v-if="datos.estados && datos.estados.length" :titulo="titulo('estados')" id="estados">
                     <p v-if="datos.estados_intro">{{ datos.estados_intro }}</p>
                     <ayuda-tabla-estados :estados="datos.estados" :transiciones="datos.transiciones || []"></ayuda-tabla-estados>
                 </ayuda-seccion>
 
                 <!-- Errores -->
-                <ayuda-seccion v-if="errores.length" titulo="Si te pasa esto…" id="errores">
+                <ayuda-seccion v-if="errores.length" :titulo="titulo('errores')" id="errores">
                     <ayuda-tabla-errores :errores="errores"></ayuda-tabla-errores>
                 </ayuda-seccion>
 
+                <ayuda-seccion v-for="(d, i) in demosDe('errores')" :key="'demo-errores-' + i" :titulo="d.titulo || titulo('demo')" :id="'demo-errores-' + i">
+                    <component :is="d.componente" v-bind="d.props || {}"></component>
+                </ayuda-seccion>
+
                 <!-- Cálculos automáticos -->
-                <ayuda-seccion v-if="calculos.length" titulo="Lo que el sistema hace solo" id="calculos">
+                <ayuda-seccion v-if="calculos.length" :titulo="titulo('calculos')" id="calculos">
                     <ul class="ayuda_calc_list">
                         <li v-for="(c, i) in calculos" :key="i">
                             <strong>{{ c.que }}</strong> — {{ c.como }}
@@ -131,7 +181,7 @@
                 </ayuda-seccion>
 
                 <!-- Edición -->
-                <ayuda-seccion v-if="edicion" titulo="Modificar después de guardar" id="edicion">
+                <ayuda-seccion v-if="edicion" :titulo="titulo('edicion')" id="edicion">
                     <p v-if="edicion.texto">{{ edicion.texto }}</p>
                     <ayuda-callout
                         v-for="(co, i) in (edicion.callouts || [])"
@@ -143,7 +193,7 @@
                 </ayuda-seccion>
 
                 <!-- Impacto -->
-                <ayuda-seccion v-if="impacto.length" titulo="Qué cambia después de guardar" id="impacto">
+                <ayuda-seccion v-if="impacto.length" :titulo="titulo('impacto')" id="impacto">
                     <ayuda-tabla-impacto :impactos="impacto"></ayuda-tabla-impacto>
                 </ayuda-seccion>
 
@@ -157,10 +207,28 @@
                     <div v-else v-html="extra.html"></div>
                 </ayuda-seccion>
 
+                <!-- Si no ves una opción -->
+                <ayuda-seccion v-if="noVeo.length" :titulo="titulo('no_veo')" id="no-veo">
+                    <p v-if="datos.no_veo_intro">{{ datos.no_veo_intro }}</p>
+                    <ayuda-tabla-errores :errores="noVeo"></ayuda-tabla-errores>
+                </ayuda-seccion>
+
+                <ayuda-seccion v-for="(d, i) in demosDe('no_veo')" :key="'demo-no_veo-' + i" :titulo="d.titulo || titulo('demo')" :id="'demo-no_veo-' + i">
+                    <component :is="d.componente" v-bind="d.props || {}"></component>
+                </ayuda-seccion>
+
+                <!-- Preguntas frecuentes -->
+                <ayuda-seccion v-if="faq.length" :titulo="titulo('faq')" id="faq">
+                    <details v-for="(f, i) in faq" :key="i" class="ayuda_faq_item">
+                        <summary>{{ f.p }}</summary>
+                        <p>{{ f.r }}</p>
+                    </details>
+                </ayuda-seccion>
+
                 <!-- Relacionados -->
                 <ayuda-seccion
                     v-if="relacionados.length"
-                    titulo="También te puede interesar"
+                    :titulo="titulo('relacionados')"
                     id="relacionados">
                     <ayuda-relacionados :items="relacionados"></ayuda-relacionados>
                 </ayuda-seccion>
@@ -189,11 +257,32 @@
 <script>
 import datos from '../datos/index.js';
 
+// Textos fijos de cada sección (se pueden cambiar por ayuda con "titulos" en los datos).
+const TITULOS = {
+    acciones: '¿Qué podés hacer en esta pantalla?',
+    dependencias: 'Antes de empezar',
+    acceso: 'Cómo entrar y quién puede verlo',
+    pasos: 'Cómo usarlo paso a paso',
+    bloques: 'Lo que cargás en la pantalla',
+    demo: 'Así se ve la pantalla',
+    botones: 'Botones y qué hace cada uno',
+    estados: '¿Cuándo podés editar?',
+    errores: 'Si te pasa esto…',
+    calculos: 'Lo que el sistema hace solo',
+    edicion: 'Modificar después de guardar',
+    impacto: 'Qué cambia después de guardar',
+    no_veo: 'Si no ves una opción',
+    faq: 'Preguntas frecuentes',
+    relacionados: 'También te puede interesar',
+};
+
 export default {
     name: 'ayuda-articulo',
     props: {
         entidad: { type: String, required: true },
         variante: { type: String, default: '' },
+        // Rutas resueltas en Blade con route(): { clave: url }. Se usan con "ruta_key" en ir_a y relacionados.
+        rutas: { type: Object, default: () => ({}) },
     },
     data() { return { varianteActiva: '' }; },
     created() {
@@ -215,18 +304,22 @@ export default {
         irA() {
             const ir = this.datos.ir_a;
             if (!ir) return null;
-            return this.visibles([ir]).length ? ir : null;
+            return this.visibles([ir]).length ? this.conRuta(ir) : null;
         },
+        // Perfil del usuario actual: el mismo dato que ya expone el layout (window.Laravel.es_cliente).
+        esCliente() { return !!(window.Laravel && window.Laravel.es_cliente); },
+        acceso()        { const a = this.resolverObj('acceso'); return a ? this.adaptar(a) : null; },
+        pasos()         { return this.resolver('pasos', []); },
+        faq()           { return this.resolver('faq', []); },
+        noVeo()         { return this.visibles(this.resolver('no_veo', [])); },
         acciones()      { return this.resolver('acciones', []); },
         dependencias()  { return this.resolver('dependencias', []); },
-        bloques()       { return this.resolver('bloques', []); },
+        bloques()       { return this.resolver('bloques', []).map(b => (b.campos ? Object.assign({}, b, { campos: this.porPerfil(b.campos) }) : b)); },
         botones()       { return this.resolver('botones', []); },
-        // Título de la sección de campos: configurable con titulos.bloques (opcional).
-        tituloBloques() { return (this.datos.titulos && this.datos.titulos.bloques) || 'Lo que cargás en la pantalla'; },
         // La leyenda "* Obligatorio" solo sale si algún campo lo es.
         hayObligatorios() { return this.bloques.some(b => (b.campos || []).some(c => c.obligatorio)); },
         errores()       { return this.visibles(this.resolver('errores', [])); },
-        relacionados()  { return this.visibles(this.datos.relacionados); },
+        relacionados()  { return this.visibles(this.datos.relacionados).map(r => this.conRuta(r)); },
         ocultas() {
             const total = (this.datos.secciones_destacadas || []).length + (this.datos.secciones_extras || []).length
                 + this.resolver('errores', []).length;
@@ -251,6 +344,32 @@ export default {
         demoProps()     { return (this.variante_obj && this.variante_obj.demoProps) || this.datos.demoProps || {}; },
     },
     methods: {
+        // Título de cada sección: configurable con titulos.<clave>; si falta, se usa el texto fijo de siempre.
+        titulo(clave) {
+            const t = this.datos.titulos && this.datos.titulos[clave];
+            return t || TITULOS[clave] || '';
+        },
+        // Si el ítem trae "ruta_key" y Blade pasó esa ruta, se usa; si no, queda la ruta escrita en los datos.
+        conRuta(it) {
+            if (it && it.ruta_key && this.rutas[it.ruta_key]) return Object.assign({}, it, { ruta: this.rutas[it.ruta_key] });
+            return it;
+        },
+        // Demos extra ubicadas después de una sección: demos: [{ despues_de, componente, props, titulo, variante }].
+        demosDe(seccion) {
+            return this.visibles((this.datos.demos || []).filter(d => d.despues_de === seccion
+                && (!d.variante || d.variante === this.varianteActiva)));
+        },
+        // Un ítem con "perfil" ('cliente' / 'interno', o lista) solo se muestra a ese perfil.
+        // Un ítem con "cliente: {...}" cambia esos campos cuando quien lee es un usuario cliente.
+        adaptar(it) {
+            return (this.esCliente && it && it.cliente) ? Object.assign({}, it, it.cliente) : it;
+        },
+        porPerfil(lista) {
+            const miPerfil = this.esCliente ? 'cliente' : 'interno';
+            return (lista || [])
+                .filter(it => !it || !it.perfil || [].concat(it.perfil).indexOf(miPerfil) !== -1)
+                .map(it => this.adaptar(it));
+        },
         // Un elemento con "permiso" (texto o lista) solo se muestra si el usuario tiene alguno de ellos.
         visibles(lista) {
             return (lista || []).filter(it => {
@@ -262,18 +381,18 @@ export default {
         resolver(key, fallback) {
             const base = this.datos[key];
             if (!base) return fallback;
-            if (Array.isArray(base)) return base;
+            if (Array.isArray(base)) return this.porPerfil(base);
             if (typeof base === 'object') {
-                if (this.varianteActiva && base[this.varianteActiva]) return base[this.varianteActiva];
+                if (this.varianteActiva && base[this.varianteActiva]) return this.porPerfil(base[this.varianteActiva]);
                 const keys = Object.keys(base);
-                return keys.length ? base[keys[0]] : fallback;
+                return keys.length ? this.porPerfil(base[keys[0]]) : fallback;
             }
             return fallback;
         },
         resolverObj(key) {
             const base = this.datos[key];
             if (!base) return null;
-            if (typeof base === 'object' && !Array.isArray(base) && !base.texto && !base.callouts) {
+            if (typeof base === 'object' && !Array.isArray(base) && !base.texto && !base.callouts && !base.items) {
                 if (this.varianteActiva && base[this.varianteActiva]) return base[this.varianteActiva];
                 const keys = Object.keys(base);
                 return keys.length ? base[keys[0]] : null;
@@ -312,7 +431,7 @@ export default {
     border-bottom: 1px solid #eef0f3;
 }
 .ayuda_articulo_hero_text { flex: 1; min-width: 260px; }
-.ayuda_articulo_hero h2 {
+.ayuda_articulo_hero h1 {
     margin: 0 0 8px;
     font-size: 22px;
     font-weight: 700;
@@ -486,6 +605,25 @@ export default {
 .ayuda_boton_demo.rojo { background: #dc3545; color: #fff; border-color: #dc3545; }
 .ayuda_boton_demo.negro { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
 .ayuda_boton_desc { color: #4c5661; font-size: 13px; }
+
+/* Preguntas frecuentes */
+.ayuda_faq_item {
+    background: #fafbfc;
+    border: 1px solid #eef0f3;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    padding: 0 14px;
+}
+.ayuda_faq_item summary {
+    cursor: pointer;
+    padding: 10px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1a1a1a;
+    outline: none;
+}
+.ayuda_faq_item[open] summary { border-bottom: 1px dashed #eef0f3; }
+.ayuda_faq_item p { margin: 8px 0 10px; font-size: 13.5px; line-height: 1.55; color: #4c5661; }
 
 /* Cálculos */
 .ayuda_calc_list { list-style: none; padding: 0; margin: 8px 0 4px; }

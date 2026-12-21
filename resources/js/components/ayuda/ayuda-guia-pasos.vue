@@ -7,6 +7,10 @@
                 <div>
                     <strong>{{ p.titulo }}</strong>
                     <span v-if="p.detalle">{{ p.detalle }}</span>
+                    <span v-if="p.resultado" class="ayuda_guia_resultado"><i class="fa fa-check-circle"></i> {{ p.resultado }}</span>
+                    <div v-if="p.demo" class="ayuda_guia_demo">
+                        <component :is="p.demo.componente" v-bind="p.demo.props || {}"></component>
+                    </div>
                 </div>
             </li>
         </ol>
@@ -47,6 +51,10 @@ export default {
 }
 .ayuda_guia_lista li strong { display: block; color: #1a1a1a; }
 .ayuda_guia_lista li span:not(.ayuda_guia_num) { color: #4c5661; }
+.ayuda_guia_lista li > div { min-width: 0; flex: 1; }
+.ayuda_guia_lista li .ayuda_guia_resultado { display: block; margin-top: 4px; font-size: 12.5px; color: #2f7d32; }
+.ayuda_guia_lista li .ayuda_guia_resultado i { margin-right: 3px; }
+.ayuda_guia_demo { margin-top: 10px; }
 .ayuda_guia_num {
     flex-shrink: 0;
     width: 24px;
