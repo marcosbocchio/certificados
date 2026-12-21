@@ -23,7 +23,6 @@ Convenciones de este documento:
 
 - Aplica a las páginas de ayuda de pantallas, reportes y guías que se sirven desde `routes/ayuda.php` (72 rutas, todas bajo el grupo `auth`, `routes/ayuda.php:3`; REL 1).
 - **Base de las ayudas: artículo `ayuda-articulo` con datos en `datos/*.js`** (sección 3).
-- **Base de las ayudas: artículo `ayuda-articulo` con datos en `datos/*.js`** (sección 3).
 - Aplica a toda ayuda **nueva** y a toda ayuda que se **corrija** a partir de la auditoría (AUD 8).
 - Las ayudas en otros formatos se migran **por etapas** (3.3); las de partes quedan en formato A hasta estabilizarse. Mientras no se migren, siguen como están.
 - No define: cambios en permisos del sistema, cambios en el menú, ni nuevos componentes visuales. Esos puntos quedan en la sección 11.
@@ -173,6 +172,7 @@ Se usa la clave `ir_a` del artículo: `{ label, ruta, ruta_key, icono, permiso }
 ### 4.5 Avisos destacados
 
 - `ayuda-callout` (tipos `info`, `tip`, `warning`, `error`, `irreversible`; `comunes/ayuda-callout.vue`). En el artículo se usan dentro de `acceso.callouts`, `pasos_callouts` y `edicion.callouts`; el aviso "Algunas partes de esta guía no se muestran" lo genera el componente.
+- Campos de cada aviso: `{ tipo, titulo, texto }` en `acceso.callouts` y `pasos_callouts` (texto plano); `{ tipo, titulo, contenido }` en `edicion.callouts` (acepta HTML puntual como `<strong>`). No se mezclan.
 - Un aviso va **solo** cuando hace falta (acción que no se deshace, dato que se borra). Si todo es importante, nada lo es.
 - No se usa `.ayuda_notice` de la hoja global (sin uso).
 
