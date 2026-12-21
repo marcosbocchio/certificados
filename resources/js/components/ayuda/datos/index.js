@@ -14,6 +14,12 @@ import equipoEnInforme from './equipo-en-informe.js';
 import gestionarRoles from './gestionar-roles.js';
 import guiaAccesoUsuario from './guia-acceso-usuario.js';
 import guiaNoVeo from './guia-no-veo.js';
+import generarInformes from './generar-informes.js';
+import visualizarInformes from './visualizar-informes.js';
+import informeRi from './informe-ri.js';
+import informePm from './informe-pm.js';
+import informeLp from './informe-lp.js';
+import informeUs from './informe-us.js';
 
 export default {
     asignaciones,
@@ -28,4 +34,10 @@ export default {
     'gestionar-roles': gestionarRoles,
     'guia-acceso-usuario': guiaAccesoUsuario,
     'guia-no-veo': guiaNoVeo,
+    'generar-informes': generarInformes,
+    'visualizar-informes': visualizarInformes,
+    'informe-ri': informeRi,
+    'informe-pm': informePm,
+    'informe-lp': informeLp,
+    'informe-us': informeUs,
 };

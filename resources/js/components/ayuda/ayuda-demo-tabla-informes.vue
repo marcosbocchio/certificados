@@ -7,7 +7,7 @@
                     <tr>
                         <th>Tipo</th>
                         <th>N°</th>
-                        <th class="text-center">N° Rev.</th>
+                        <th class="text-center">Nº Rev.</th>
                         <th>Obra</th>
                         <th>Usuario alta</th>
                         <th class="text-center">Fecha</th>
@@ -37,18 +37,20 @@
                                     <li><a>Clonado Completo</a></li>
                                 </ul>
                             </div>
+                            <button v-if="inf.tipo === 'RI' || inf.tipo === 'US'" class="btn btn-default btn-sm" title="Digitalización"><span class="fa fa-picture-o"></span></button>
                             <button class="btn btn-default btn-sm" title="Informe"><span class="fa fa-file-pdf-o"></span></button>
+                            <button class="btn btn-default btn-sm" title="Informes escaneados"><span class="fa fa-cloud-upload"></span></button>
                             <button class="btn btn-default btn-sm" title="Firmar"><span class="glyphicon glyphicon-pencil"></span></button>
                             <button class="btn btn-default btn-sm" title="Revisiones"><span class="fa fa-table"></span></button>
-                            <button class="btn btn-default btn-sm" title="Anular"><i class="fa fa-times"></i></button>
+                            <button class="btn btn-default btn-sm" :title="inf.anulado ? 'Desanular' : 'Anular'"><i class="fa" :class="inf.anulado ? 'fa-check' : 'fa-times'"></i></button>
                         </td>
                     </tr>
                 </tbody>
             </table>
         </div>
         <div class="ayuda_demo_caption">
-            La columna <strong>N° Rev.</strong> muestra la revisión vigente. Editar un informe firmado genera una nueva revisión y conserva la trazabilidad.
-            Los informes <strong>anulados</strong> quedan marcados con un check y solo se pueden desanular.
+            La columna <strong>Nº Rev.</strong> muestra el número de revisión. Editar un informe firmado genera una revisión nueva.
+            Los informes <strong>anulados</strong> quedan marcados con un check en la columna Anulado y se pueden desanular.
         </div>
     </div>
 </template>

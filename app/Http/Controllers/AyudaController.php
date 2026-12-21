@@ -29,27 +29,6 @@ public function __construct()
   private function bloqueEquipoPara($clave)
   {
       $bloques = [
-          'ayuda.generar_informes' => ['Equipo: de donde sale', [
-              'El selector Equipo ofrece los internos activos de equipos que tengan el metodo del informe, sea el principal o uno adicional.',
-              'Si falta uno, se revisa en Internos de equipos que este activo y en Equipos que tenga el metodo. Vale tambien para RD, que se explica en esta misma pagina.',
-          ]],
-          'ayuda.generar_informes_ri' => ['Equipo y fuente', [
-              'Al elegir el interno se completan solos la fuente, el foco y la actividad. El kV y el mA se cargan en el informe.',
-              'Un equipo con RI y RD aparece en los dos informes.',
-          ]],
-          'ayuda.generar_informes_pm' => ['Equipo e instrumento de medicion', [
-              'El equipo comun y el instrumento de medicion (luxometro o lampara UV) se eligen en selectores separados.',
-              'Un equipo con instrumento cargado se ofrece en el selector de instrumento, no en el de equipo.',
-          ]],
-          'ayuda.generar_informes_lp' => ['Que equipo ofrece LP', [
-              'En LP el selector no mira el metodo del equipo. Ofrece lamparas de luz UV con metodo Fluorescente o luxometros de luz blanca con metodo Visible, segun el instrumento de medicion cargado.',
-          ]],
-          'ayuda.generar_informes_us' => ['Equipo y palpador', [
-              'El equipo US y el palpador se eligen por separado. Un equipo marcado como palpador no se ofrece como equipo: aparece en el selector de palpadores.',
-          ]],
-          'ayuda.visualizacion_infomres' => ['Que equipo muestra el PDF', [
-              'El PDF muestra el interno que se eligio al guardar el informe. Agregarle un metodo al equipo no modifica los informes ya hechos.',
-          ]],
           'ayuda.creacion_remito' => ['Equipos en el remito', [
               'En el remito se eligen internos de equipo, es decir la unidad concreta, no el equipo del maestro.',
           ]],
@@ -439,189 +418,31 @@ public function __construct()
 
   }
 
-  public function generarInformes(){
-
-    return $this->returnAyudaView('ayuda.generar_informes', 'Ayuda', '', [
-        'functionalSummaryTitle' => 'Resumen funcional',
-        'functionalSummarySections' => $this->legacyFunctionalSummary(
-            [
-                'El listado muestra informes de la OT con metodo, numero, revision, obra, usuario y fecha.',
-            ],
-            [
-                'Cada formulario pide encabezado tecnico, datos del metodo y detalle del ensayo segun el tipo de informe.',
-            ],
-            [
-                'Crear informes nuevos por metodo habilitado en la OT.',
-                'Editar revisiones existentes.',
-                'Clonar informes para acelerar cargas similares.',
-                'Firmar, anular, desanular y abrir PDF del informe.',
-            ],
-            [
-                'Nuevo: crea un informe del metodo seleccionado.',
-                'Editar: corrige el informe; si esta firmado, genera nueva revision.',
-                'Clonar: replica encabezado o contenido segun el tipo de clonacion.',
-                'PDF: abre la revision actual.',
-                'Firmar: cierra la revision actual.',
-                'Anular: marca el informe como anulado.',
-            ],
-            [
-                'Se entra desde la OT, se elige el metodo habilitado y se trabaja sobre el listado para crear, corregir o firmar revisiones.',
-            ],
-            [
-                'Depende de una OT bien configurada, servicios correctos y asignaciones previas de operadores, procedimientos o soldadores segun metodo.',
-            ],
-            [
-                'Que la revision a firmar o usar en partes sea la correcta.',
-            ],
-            'La OT queda con informes tecnicos trazables, listos para PDF, partes diarios y reportes.',
-            [],
-            [
-                'OT > Informes > Nuevo / Editar / Clonar segun el metodo.',
-            ],
-            [
-                'Encabezado tecnico y los datos obligatorios propios del metodo elegido.',
-            ],
-            [
-                'Editar puede quedar bloqueado si el informe ya fue firmado, pasando a trabajar por revision nueva.',
-                'Firmar, anular o desanular dependen del estado del informe y del permiso del usuario.',
-            ]
-        )
-    ]);
-
+  public function generarInformes()
+  {
+      return $this->returnAyudaView('ayuda.generar_informes', 'Ayuda', '');
   }
 
 
 
-  public function generarInformesRi(){
-
-    return $this->returnAyudaView('ayuda.generar_informes_ri', 'Ayuda', '', [
-        'functionalSummaryTitle' => 'Resumen funcional',
-        'functionalSummarySections' => $this->legacyFunctionalSummary(
-            [],
-            [
-                'Encabezado principal, obra, tipo Planta o Ducto, PK y tipo de soldadura cuando aplica.',
-                'Espesor, EPS, PQR, equipo, tecnica, modelos 3D, costuras, indicaciones y pasadas de soldadores.',
-            ],
-            [
-                'Crear informes RI de planta o ducto.',
-                'Cargar costuras, indicaciones, rechazos y pasadas manuales o por archivo.',
-            ],
-            [
-                'Guardar: registra el informe RI.',
-                'Agregar costura: suma posiciones inspeccionadas.',
-                'Agregar indicacion: registra indicaciones o rechazos.',
-                'Importar pasadas: carga soldadores desde archivo cuando corresponde.',
-            ],
-            [
-                'Se usa cuando el metodo habilitado es RI y la OT ya tiene servicios, procedimientos y soldadores preparados.',
-            ],
-            [
-                'Depende de soldadores, procedimientos, equipos y tipos de soldadura disponibles en la OT.',
-            ],
-            [
-                'Que el encabezado sea correcto y que las costuras/pasadas correspondan al trabajo real.',
-            ],
-            'El informe RI queda listo para revision, PDF y trazabilidad posterior.'
-        )
-    ]);
-
+  public function generarInformesRi()
+  {
+      return $this->returnAyudaView('ayuda.generar_informes_ri', 'Ayuda', '');
   }
 
-  public function generarInformesUs(){
-
-    return $this->returnAyudaView('ayuda.generar_informes_us', 'Ayuda', '', [
-        'functionalSummaryTitle' => 'Resumen funcional',
-        'functionalSummarySections' => $this->legacyFunctionalSummary(
-            [],
-            [
-                'Encabezado del informe US, tecnica, equipo, calibraciones, mediciones y modelos 3D cuando aplica.',
-            ],
-            [
-                'Crear informes de ultrasonido convencional, phase array o medicion de espesores.',
-                'Cargar calibraciones y mediciones segun la tecnica elegida.',
-            ],
-            [
-                'Guardar: registra el informe US.',
-                'Agregar calibracion: suma una calibracion al informe.',
-                'Agregar medicion: incorpora una medicion o matriz segun tecnica.',
-            ],
-            [
-                'Se selecciona la tecnica y luego se completa la calibracion y el detalle medido correspondiente.',
-            ],
-            [
-                'Depende de equipos US, palpadores, procedimientos y OT correctamente configurada.',
-            ],
-            [
-                'Que tecnica, calibraciones y mediciones coincidan con el trabajo real.',
-            ],
-            'El informe US queda listo para revision, PDF y uso documental posterior.'
-        )
-    ]);
-
+  public function generarInformesUs()
+  {
+      return $this->returnAyudaView('ayuda.generar_informes_us', 'Ayuda', '');
   }
 
-  public function generarInformesPm(){
-
-    return $this->returnAyudaView('ayuda.generar_informes_pm', 'Ayuda', '', [
-        'functionalSummaryTitle' => 'Resumen funcional',
-        'functionalSummarySections' => $this->legacyFunctionalSummary(
-            [],
-            [
-                'Encabezado PM, configuracion tecnica, equipo, instrumento de medicion, particulas y elementos inspeccionados.',
-            ],
-            [
-                'Crear informes de particulas magneticas.',
-                'Cargar configuracion tecnica y elementos inspeccionados con su estado.',
-            ],
-            [
-                'Guardar: registra el informe PM.',
-                'Agregar elemento: suma una pieza o sector inspeccionado.',
-            ],
-            [
-                'Se completa primero el encabezado y luego los elementos inspeccionados junto con su configuracion tecnica.',
-            ],
-            [
-                'Depende de equipos PM, procedimientos y configuracion correcta de la OT.',
-            ],
-            [
-                'Que el equipo, particulas y elementos cargados correspondan al ensayo real.',
-            ],
-            'El informe PM queda listo para revision, PDF y trazabilidad.'
-        )
-    ]);
-
+  public function generarInformesPm()
+  {
+      return $this->returnAyudaView('ayuda.generar_informes_pm', 'Ayuda', '');
   }
 
-  public function generarInformesLp(){
-
-    return $this->returnAyudaView('ayuda.generar_informes_lp', 'Ayuda', '', [
-        'functionalSummaryTitle' => 'Resumen funcional',
-        'functionalSummarySections' => $this->legacyFunctionalSummary(
-            [],
-            [
-                'Encabezado LP, metodo de trabajo, instrumento, liquidos, reveladores, removedores y elementos inspeccionados.',
-            ],
-            [
-                'Crear informes de liquidos penetrantes.',
-                'Cargar configuracion tecnica y elementos inspeccionados.',
-            ],
-            [
-                'Guardar: registra el informe LP.',
-                'Agregar elemento: suma una pieza o sector inspeccionado.',
-            ],
-            [
-                'Se completa el encabezado tecnico y luego se registran los elementos inspeccionados del ensayo.',
-            ],
-            [
-                'Depende de procedimientos, configuracion tecnica y maestros de la OT.',
-            ],
-            [
-                'Que el metodo de trabajo y los insumos seleccionados sean los correctos.',
-            ],
-            'El informe LP queda listo para revision, PDF y uso documental posterior.'
-        )
-    ]);
-
+  public function generarInformesLp()
+  {
+      return $this->returnAyudaView('ayuda.generar_informes_lp', 'Ayuda', '');
   }
   public function asignarVehiculos(){
 
@@ -1646,42 +1467,7 @@ public function __construct()
 
   public function visualizarInformes()
   {
-      return $this->returnAyudaView('ayuda.visualizacion_infomres', 'Ayuda', '', [
-          'functionalSummaryTitle' => 'Resumen funcional',
-          'functionalSummarySections' => $this->legacyFunctionalSummary(
-              [
-                  'Muestra metodo, numero, revision, obra, usuario de alta y fecha de cada informe de la OT.',
-              ],
-              [],
-              [
-                  'Consultar el historial documental de informes de una OT.',
-                  'Abrir PDF, editar, clonar, revisar antecedentes y ver escaneados segun el caso.',
-              ],
-              [
-                  'Editar: reabre el informe o genera nueva revision si estaba firmado.',
-                  'Clonar: replica encabezado o contenido del informe.',
-                  'PDF: abre la revision actual.',
-                  'Revisiones: consulta versiones anteriores.',
-                  'Escaneados: abre documentacion complementaria.',
-              ],
-            [
-                'Se usa para verificar que revision esta vigente antes de compartir PDF o seguir con partes diarios.',
-            ],
-            [
-                'Depende de informes previamente generados dentro de la OT.',
-            ],
-            [],
-            'La OT queda con un punto de consulta central para revisar revisiones y salidas PDF de informes.',
-            [],
-            [
-                'OT > Informes > Listado.',
-            ],
-            [],
-            [
-                'Editar, clonar, firmar o abrir ciertos adjuntos depende del estado del informe y de los permisos del usuario.',
-            ]
-        )
-    ]);
+      return $this->returnAyudaView('ayuda.visualizacion_infomres', 'Ayuda', '');
   }
 
   public function crearParteDiario()
