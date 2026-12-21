@@ -181,7 +181,7 @@ import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import PieChart from '../chart.js/PieChart.js'
 import html2canvas from 'html2canvas-render-offscreen';
-import ExcelJS from 'exceljs';
+import { exportarExcelPartes } from './excel-partes';
 export default {
 
     components: {
@@ -231,6 +231,7 @@ export default {
             seleccionados: [],
             totalResultados: 0,
             totalClaves: 0, // cantidad de claves únicas cuando se seleccionó todo
+            busqueda: null, // snapshot de los filtros de la última búsqueda (botón Buscar)
 
             /* Tabla CERTIFICADOS */
             tablaCertificados: {},
@@ -270,8 +271,17 @@ export default {
 
     methods: {
 
+        /* Filtros de la última búsqueda ejecutada (si todavía no se buscó, los del formulario) */
+        filtrosBusqueda() {
+            return this.busqueda || {
+                cliente: this.cliente, generador: this.generador, ot: this.ot, obra: this.obra,
+                fecha_desde: this.fecha_desde, fecha_hasta: this.fecha_hasta, filtrado_sn: this.filtrado_sn,
+            };
+        },
+
         urlPartes(paginado, page) {
-            return 'reporte-partes' + '/cliente/' + (this.cliente ? this.cliente.id : 'null') + '/user/' + (this.generador ? this.generador.id : 'null') + '/ot/' + (this.ot ? this.ot.id : 'null') + '/obra/' + (this.obra ? this.obra.obra.replace('/', '--') : 'null') + '/fecha_desde/' + this.fecha_desde + '/fecha_hasta/' + this.fecha_hasta + '/filtrado/' + this.filtrado_sn + '/paginado_sn/' + paginado + '?' + (page ? 'page=' + page + '&' : '') + 'api_token=' + Laravel.user.api_token;
+            const f = this.filtrosBusqueda();
+            return 'reporte-partes' + '/cliente/' + (f.cliente ? f.cliente.id : 'null') + '/user/' + (f.generador ? f.generador.id : 'null') + '/ot/' + (f.ot ? f.ot.id : 'null') + '/obra/' + (f.obra ? f.obra.obra.replace('/', '--') : 'null') + '/fecha_desde/' + f.fecha_desde + '/fecha_hasta/' + f.fecha_hasta + '/filtrado/' + f.filtrado_sn + '/paginado_sn/' + paginado + '?' + (page ? 'page=' + page + '&' : '') + 'api_token=' + Laravel.user.api_token;
         },
 
         toggleFila(numero, marcado) {
@@ -304,78 +314,22 @@ export default {
             try {
                 let res = await axios.get(this.urlPartes(0));
                 const filas = res.data.filter(i => this.seleccionados.indexOf(i.numero) !== -1);
+                const f = this.filtrosBusqueda();
 
-                const amarillo = { style: 'medium', color: { argb: 'FFFFCC00' } };
-                const fino = { style: 'thin', color: { argb: 'FF000000' } };
-                const wb = new ExcelJS.Workbook();
-                const ws = wb.addWorksheet('Partes');
-                ws.columns = [
-                    { width: 14 }, { width: 18 }, { width: 32 }, { width: 28 },
-                    { width: 28 }, { width: 14 }, { width: 18 },
-                ];
-
-                // Encabezado: logo, título y fecha
-                ws.getRow(1).height = 30;
-                ws.mergeCells('C1:E1');
-                ws.getCell('C1').value = 'Reporte Partes';
-                ws.getCell('C1').font = { bold: true, size: 18 };
-                ws.getCell('C1').alignment = { horizontal: 'center', vertical: 'middle' };
-                ws.getCell('F1').value = 'FECHA:';
-                ws.getCell('F1').font = { bold: true };
-                ws.getCell('F1').alignment = { horizontal: 'right', vertical: 'middle' };
-                ws.getCell('G1').value = this.fecha_actual;
-                ws.getCell('G1').font = { italic: true };
-                ws.getCell('G1').alignment = { vertical: 'middle' };
-                const idLogo = wb.addImage({ base64: imgDataLogo.replace(/^data:image\/\w+;base64,/, ''), extension: 'jpeg' });
-                ws.addImage(idLogo, { tl: { col: 0.1, row: 0.1 }, ext: { width: 130, height: 40 } });
-                ws.getRow(1).height = 36;
-
-                // Línea amarilla
-                for (let c = 1; c <= 8; c++) ws.getCell(2, c).border = { top: amarillo };
-
-                // Filtros (mismos valores que el PDF)
-                const etiqueta = (celda, texto) => { ws.getCell(celda).value = texto; ws.getCell(celda).font = { bold: true }; };
-                const valor = (celda, texto) => { ws.getCell(celda).value = texto; ws.getCell(celda).font = { italic: true }; };
-                etiqueta('A3', 'Cliente:'); valor('B3', this.cliente ? this.cliente.nombre_fantasia : '');
-                etiqueta('C3', 'OT Nº:'); valor('D3', this.ot ? this.ot.numero.toString() : '');
-                etiqueta('E3', 'Desde:'); valor('F3', this.fecha_desde ? moment(this.fecha_desde).format('DD/MM/YYYY') : '');
-                etiqueta('G3', 'Hasta:'); valor('H3', this.fecha_hasta ? moment(this.fecha_hasta).format('DD/MM/YYYY') : '');
-                etiqueta('A4', 'Generador:'); valor('B4', this.generador ? this.generador.name : '');
-                etiqueta('C4', 'Obra:'); valor('D4', this.obra ? this.obra.obra : '');
-                etiqueta('E4', 'Solo sin certificado:'); valor('F4', this.filtrado_sn ? 'SI' : 'NO');
-                ws.getColumn(8).width = 14;
-                ws.getColumn(5).width = 28;
-                for (let c = 1; c <= 8; c++) ws.getCell(5, c).border = { top: amarillo };
-
-                // Tabla
-                const cab = ws.getRow(6);
-                ['Fecha', 'Parte', 'Cliente', 'Generador', 'Obra', 'Ot', 'N°Certificado'].forEach((t, i) => {
-                    const cel = cab.getCell(i + 1);
-                    cel.value = t;
-                    cel.font = { bold: true };
-                    cel.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE7E6E6' } };
-                    cel.border = { top: fino, left: fino, bottom: fino, right: fino };
-                    cel.alignment = { horizontal: 'center', vertical: 'middle' };
+                await exportarExcelPartes({
+                    filas,
+                    fechaActual: this.fecha_actual,
+                    nombreArchivo: 'reporte-partes-' + this.fecha_actual + '.xlsx',
+                    filtros: {
+                        cliente: f.cliente ? f.cliente.nombre_fantasia : '',
+                        ot: f.ot ? f.ot.numero.toString() : '',
+                        desde: f.fecha_desde,
+                        hasta: f.fecha_hasta,
+                        generador: f.generador ? f.generador.name : '',
+                        obra: f.obra ? f.obra.obra : '',
+                        sinCertificado: f.filtrado_sn,
+                    },
                 });
-                filas.forEach((f, n) => {
-                    const fila = ws.getRow(7 + n);
-                    [f.fecha, f.numero_formateado, f.cliente, f.generador, f.obra, f.ot, f.certificado_formateado].forEach((v, i) => {
-                        const cel = fila.getCell(i + 1);
-                        cel.value = v === null || v === undefined ? '' : v;
-                        cel.border = { top: fino, left: fino, bottom: fino, right: fino };
-                        cel.alignment = { horizontal: 'left', vertical: 'middle' };
-                    });
-                });
-
-                const buffer = await wb.xlsx.writeBuffer();
-                const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-                const link = document.createElement('a');
-                link.href = URL.createObjectURL(blob);
-                link.download = 'reporte-partes-' + this.fecha_actual + '.xlsx';
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                URL.revokeObjectURL(link.href);
             } catch (error) {
                 console.error(error);
             } finally { this.$store.commit('loading', false); }
@@ -388,7 +342,7 @@ export default {
 
             try {
                 console.log('entra al try')
-                let url8 = 'reporte-partes' + '/cliente/' + (this.cliente ? this.cliente.id : 'null') + '/user/' + (this.generador ? this.generador.id : 'null') + '/ot/' + (this.ot ? this.ot.id : 'null') + '/obra/' + (this.obra ? this.obra.obra.replace('/', '--') : 'null') + '/fecha_desde/' + this.fecha_desde + '/fecha_hasta/' + this.fecha_hasta + '/filtrado/' + this.filtrado_sn + '/paginado_sn/' + 0 + '?api_token=' + Laravel.user.api_token;;
+                let url8 = this.urlPartes(0);
                 let res8 = await axios.get(url8);
                 console.log(res8)
                 tablaPartesPdf = res8.data;
@@ -468,13 +422,14 @@ export default {
                 doc.setFont("normal");
                 doc.setFont("italic");
 
-                doc.text(this.ot ? this.ot.numero.toString() : '', 112, 30)
-                doc.text((this.fecha_desde ? moment(this.fecha_desde).format("DD/MM/YYYY") : ' '), 192, 30)
-                doc.text((this.fecha_hasta ? moment(this.fecha_hasta).format("DD/MM/YYYY") : ' '), 255, 30)
-                doc.text(this.cliente ? this.cliente.nombre_fantasia : '', 32, 30)
-                doc.text(this.generador ? this.generador.name : '', 32, 38)
-                doc.text(this.obra ? this.obra.obra : '', 112, 38)
-                doc.text(this.filtrado_sn ? 'SI' : 'NO', 210, 38)
+                const f = this.filtrosBusqueda();
+                doc.text(f.ot ? f.ot.numero.toString() : '', 112, 30)
+                doc.text((f.fecha_desde ? moment(f.fecha_desde).format("DD/MM/YYYY") : ' '), 192, 30)
+                doc.text((f.fecha_hasta ? moment(f.fecha_hasta).format("DD/MM/YYYY") : ' '), 255, 30)
+                doc.text(f.cliente ? f.cliente.nombre_fantasia : '', 32, 30)
+                doc.text(f.generador ? f.generador.name : '', 32, 38)
+                doc.text(f.obra ? f.obra.obra : '', 112, 38)
+                doc.text(f.filtrado_sn ? 'SI' : 'NO', 210, 38)
 
                 /* linea amarilla */
 
@@ -533,13 +488,17 @@ export default {
             this.$store.commit('loading', true);
             this.tablaPartes = {};
             if (nueva) {
+                this.busqueda = {
+                    cliente: this.cliente, generador: this.generador, ot: this.ot, obra: this.obra,
+                    fecha_desde: this.fecha_desde, fecha_hasta: this.fecha_hasta, filtrado_sn: this.filtrado_sn,
+                };
                 this.seleccionados = [];
                 this.totalResultados = 0;
                 this.totalClaves = 0;
             }
 
             try {
-                let url4 = 'reporte-partes' + '/cliente/' + (this.cliente ? this.cliente.id : 'null') + '/user/' + (this.generador ? this.generador.id : 'null') + '/ot/' + (this.ot ? this.ot.id : 'null') + '/obra/' + (this.obra ? this.obra.obra.replace('/', '--') : 'null') + '/fecha_desde/' + this.fecha_desde + '/fecha_hasta/' + this.fecha_hasta + '/filtrado/' + this.filtrado_sn + '/paginado_sn/' + 1 + '?page=' + page + '&api_token=' + Laravel.user.api_token;
+                let url4 = this.urlPartes(1, page);
                 let res4 = await axios.get(url4);
                 this.tablaPartes = res4.data;
                 this.totalResultados = res4.data.total || 0;

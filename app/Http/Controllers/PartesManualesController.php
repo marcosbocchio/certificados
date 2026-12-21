@@ -126,7 +126,8 @@ class PartesManualesController extends Controller
                 'parte_manual.id',
                 'parte_manual.usuario_alta_id',
                 'users.name as nombre_usuario',
-                \DB::raw("DATE_FORMAT(parte_manual.fecha, '%d/%m/%Y') as fecha_formateada")
+                \DB::raw("DATE_FORMAT(parte_manual.fecha, '%d/%m/%Y') as fecha_formateada"),
+                'parte_manual.obra'
             );
     
         // Filtra por ot_id si se proporciona
@@ -135,9 +136,15 @@ class PartesManualesController extends Controller
         }
     
         // Ordena primero por fecha de manera descendente y luego por id de manera descendente
-        $partes = $query->orderBy('parte_manual.fecha', 'desc')
-                         ->orderBy('parte_manual.id', 'desc')
-                         ->paginate(10);
+        $query->orderBy('parte_manual.fecha', 'desc')
+              ->orderBy('parte_manual.id', 'desc');
+
+        // sin_paginar=1: devuelve todos los partes manuales de la OT (para exportar a Excel)
+        if ($request->query('sin_paginar') == 1) {
+            return $query->get();
+        }
+
+        $partes = $query->paginate(10);
     
         return $partes;
     }

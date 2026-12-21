@@ -68,7 +68,7 @@ class PartesController extends Controller
         // Si no existe, el valor por defecto será null.
         $search = $request->input('search');
 
-        return DB::table('partes')
+        $query = DB::table('partes')
             ->join('users', 'users.id', '=', 'partes.user_id')
             ->where('ot_id', '=', $ot_id)
             // Usamos when() para aplicar los filtros de búsqueda solo si $search tiene un valor.
@@ -83,8 +83,14 @@ class PartesController extends Controller
                 });
             })
             ->selectRaw('partes.id as id, ot_id, DATE_FORMAT(partes.fecha,"%d/%m/%Y") as fecha, tipo_servicio, firma, LPAD(partes.id, 8, "0") as numero_formateado, users.name')
-            ->orderBy('id', 'DESC')
-            ->paginate(10);
+            ->orderBy('id', 'DESC');
+
+        // sin_paginar=1: devuelve todos los partes que coinciden con la búsqueda (para "seleccionar todos")
+        if ($request->input('sin_paginar') == 1) {
+            return $query->get();
+        }
+
+        return $query->paginate(10);
     }
 
     public function getPartesOt($ot_id){
