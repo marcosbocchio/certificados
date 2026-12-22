@@ -276,6 +276,32 @@ const MAESTROS = {
         notaListado: 'El buscador filtra por código, descripción o método, no por unidad.',
         notaForm: 'La descripción es opcional, pero conviene cargarla: en la OT el servicio se elige por ella.',
     },
+    fuentes: {
+        nombre: 'fuentes',
+        columnas: ['Código', 'Descripción'],
+        filas: [['DEMO-F1', 'Fuente de ejemplo 1'], ['DEMO-F2', 'Fuente de ejemplo 2']],
+        campos: [
+            { label: 'Código *', valor: 'DEMO-F1' },
+            { label: 'Descripción', valor: 'Fuente de ejemplo 1' },
+            { label: 'T 1/2', valor: '74' },
+        ],
+        notaListado: 'El T 1/2 no se ve en la tabla. Esta pantalla no tiene buscador.',
+        notaForm: 'T 1/2 también es obligatorio, aunque la pantalla no lo marque con asterisco.',
+    },
+    'interno-fuentes': {
+        nombre: 'internos de fuente',
+        columnas: ['N° Serie', 'Fuente', 'Actividad', 'Activo S/N'],
+        filas: [['DEMO-0002', 'DEMO-F1', '50 Ci', 'SI'], ['DEMO-0001', 'DEMO-F2', '12.5 Ci', 'NO']],
+        campos: [
+            { label: 'N° Serie *', valor: 'DEMO-0002', casilla: 'ACTIVO', tildada: true },
+            { label: 'Fecha Evaluación *', valor: '15-01-2026', col: 6 },
+            { label: 'Actividad', valor: '100', col: 6 },
+            { label: 'Foco *', valor: '2.5', col: 6 },
+            { label: 'Fuente *', valor: 'DEMO-F1', lista: true },
+        ],
+        notaListado: 'La actividad es la calculada para hoy. Esta pantalla no tiene buscador.',
+        notaForm: 'La Actividad es la que tenía la fuente en la Fecha Evaluación.',
+    },
 };
 
 const METODO = { label: 'Método de Ensayo', valor: 'RI', lista: true };

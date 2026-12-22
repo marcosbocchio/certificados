@@ -38,6 +38,11 @@ import unidadesMedida from './unidades-medida.js';
 import materiales from './materiales.js';
 import productos from './productos.js';
 import servicios from './servicios.js';
+import fuentes from './fuentes.js';
+import internoFuentes from './interno-fuentes.js';
+import asistencia from './asistencia.js';
+import epp from './epp.js';
+import historialOperadores from './historial-operadores.js';
 
 export default {
     asignaciones,
@@ -76,4 +81,9 @@ export default {
     materiales,
     productos,
     servicios,
+    fuentes,
+    'interno-fuentes': internoFuentes,
+    asistencia,
+    epp,
+    'historial-operadores': historialOperadores,
 };
