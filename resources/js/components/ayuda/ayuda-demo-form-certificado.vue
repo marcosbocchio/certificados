@@ -1,6 +1,6 @@
 <template>
     <div class="ayuda_demo_block">
-        <div class="ayuda_demo_label">Formulario de nuevo certificado</div>
+        <div class="ayuda_demo_label">Ejemplo: formulario de certificado (botón Nuevo)</div>
 
         <!-- Cabecera del certificado (certificado-header) -->
         <div class="box box-custom-enod ayuda_real_box">
@@ -9,25 +9,25 @@
                     <div class="col-sm-6">
                         <div class="form-group">
                             <label>Cliente</label>
-                            <input type="text" class="form-control" value="Techint S.A." disabled />
+                            <input type="text" class="form-control" value="Cliente Demo SA" disabled />
                         </div>
                     </div>
                     <div class="col-sm-6">
                         <div class="form-group">
                             <label>Proyecto</label>
-                            <input type="text" class="form-control" value="Gasoducto NEA" disabled />
+                            <input type="text" class="form-control" value="Proyecto de ejemplo" disabled />
                         </div>
                     </div>
                     <div class="col-sm-6">
                         <div class="form-group">
                             <label>Obra N°</label>
-                            <input type="text" class="form-control" value="T12" disabled />
+                            <input type="text" class="form-control" value="777" disabled />
                         </div>
                     </div>
                     <div class="col-sm-6">
                         <div class="form-group">
                             <label>Orden de Trabajo N°</label>
-                            <input type="text" class="form-control" value="1542" disabled />
+                            <input type="text" class="form-control" value="1001" disabled />
                         </div>
                     </div>
                 </div>
@@ -41,7 +41,7 @@
                     <div class="col-sm-3">
                         <div class="form-group">
                             <label>Fecha <span class="ayuda_req">*</span></label>
-                            <input type="text" class="form-control" value="25-06-2026" disabled />
+                            <input type="text" class="form-control" value="16-01-2026" disabled />
                         </div>
                     </div>
                     <div class="col-sm-3">
@@ -53,7 +53,7 @@
                     <div class="col-sm-3">
                         <div class="form-group">
                             <label>Título</label>
-                            <input type="text" class="form-control" value="25-06-2026 - 25-06-2026" disabled />
+                            <input type="text" class="form-control" :value="titulo" disabled />
                         </div>
                     </div>
                 </div>
@@ -61,7 +61,7 @@
                     <div class="col-sm-12">
                         <div class="form-group">
                             <label>Información adicional</label>
-                            <textarea class="form-control" rows="2" disabled>Certificación semanal de servicios NDT del tramo 12.</textarea>
+                            <textarea class="form-control" rows="2" disabled>Texto de ejemplo.</textarea>
                         </div>
                     </div>
                 </div>
@@ -72,6 +72,9 @@
         <div class="box box-custom-enod ayuda_real_box">
             <div class="box-header with-border">
                 <h3 class="box-title">Partes sin certificados</h3>
+                <div class="box-tools pull-right">
+                    <button type="button" class="btn btn-default btn-sm" title="Limpiar Todo" @click="limpiar"><i class="fa fa-trash"></i></button>
+                </div>
             </div>
             <div class="box-body">
                 <div class="ayuda_table_wrap">
@@ -86,7 +89,7 @@
                         </thead>
                         <tbody>
                             <tr v-for="(p, i) in partes" :key="i" :class="{ 'ayuda_row_selected': p.sel }">
-                                <td class="text-center"><input type="checkbox" v-model="p.sel" /></td>
+                                <td class="text-center"><input type="checkbox" v-model="p.sel" @change="tildar(i)" /></td>
                                 <td><strong>{{ p.numero }}</strong></td>
                                 <td>{{ p.obra }}</td>
                                 <td>{{ p.fecha }}</td>
@@ -94,12 +97,12 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="ayuda_hint"><i class="fa fa-info-circle"></i> Se tildan los partes diarios pendientes; al seleccionarlos se cargan sus servicios y productos. La selección incluye automáticamente los partes anteriores.</p>
+                <p class="ayuda_hint"><i class="fa fa-info-circle"></i> Probá tildar el último: se tildan también todos los que están más arriba. Al destildar, se saca solo ese.</p>
             </div>
         </div>
 
         <!-- Box Servicios -->
-        <div class="box box-custom-enod ayuda_real_box">
+        <div v-if="serviciosVisibles.length" class="box box-custom-enod ayuda_real_box">
             <div class="box-header with-border">
                 <h3 class="box-title">Servicios</h3>
             </div>
@@ -113,47 +116,46 @@
                                 <th>Servicio</th>
                                 <th>Descripción</th>
                                 <th>Fecha</th>
-                                <th class="text-center">Combinación</th>
+                                <th class="text-center" colspan="2">Combinación</th>
                                 <th class="text-center">Cantidad</th>
                                 <th style="width:42px;"></th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="(s, i) in servicios" :key="i">
+                            <tr v-for="(s, i) in serviciosVisibles" :key="i">
                                 <td>{{ s.parte }}</td>
                                 <td>{{ s.obra }}</td>
                                 <td>{{ s.servicio }}</td>
                                 <td>{{ s.descripcion }}</td>
                                 <td>{{ s.fecha }}</td>
-                                <td class="text-center">{{ s.combinacion }}</td>
+                                <td class="text-center ayuda_comb">
+                                    <template v-if="s.nro">{{ s.nro }} <span class="btn btn-default btn-xs">X</span></template>
+                                    <span v-else class="btn btn-default btn-xs" title="Volver a combinación"><i class="fa fa-undo"></i></span>
+                                </td>
+                                <td>{{ s.combinacion }}</td>
                                 <td class="text-center"><strong>{{ s.cantidad }}</strong></td>
                                 <td class="text-center"><i class="fa fa-minus-circle"></i></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
-                <p class="ayuda_hint"><i class="fa fa-info-circle"></i> Los servicios que caen el mismo día se pueden <strong>combinar</strong> (ej. RI + PM). El botón de combinación permite separarlos o volver a combinarlos.</p>
+                <p class="ayuda_hint"><i class="fa fa-info-circle"></i> En el primer parte, RI y PM son del mismo día y se combinan: comparten el número 1. La X los separa.</p>
             </div>
         </div>
 
-        <!-- Box Productos (según modalidad de cobro) -->
-        <div class="box box-custom-enod ayuda_real_box">
+        <!-- Box Productos (la pantalla elige sola entre Placas/CM y Costuras/Pulgadas) -->
+        <div v-if="productosVisibles.length" class="box box-custom-enod ayuda_real_box">
             <div class="box-header with-border">
                 <h3 class="box-title">Productos</h3>
             </div>
             <div class="box-body">
-                <div class="ayuda_modo_switch">
-                    <button class="btn btn-xs" :class="modo === 'PLACAS' ? 'btn-enod' : 'btn-default'" @click="modo = 'PLACAS'">Modalidad PLACAS</button>
-                    <button class="btn btn-xs" :class="modo === 'COSTURAS' ? 'btn-enod' : 'btn-default'" @click="modo = 'COSTURAS'">Modalidad COSTURAS</button>
-                </div>
-
-                <div class="ayuda_table_wrap" v-if="modo === 'PLACAS'">
+                <div class="ayuda_table_wrap">
                     <table class="table table-hover table-striped table-condensed ayuda_real_table">
                         <thead>
                             <tr><th>Parte N°</th><th>Placas</th><th>CM</th></tr>
                         </thead>
                         <tbody>
-                            <tr v-for="(pr, i) in productosPlacas" :key="i">
+                            <tr v-for="(pr, i) in productosVisibles" :key="i">
                                 <td>{{ pr.parte }}</td>
                                 <td>{{ pr.placas }}</td>
                                 <td>{{ pr.cm }}</td>
@@ -161,33 +163,16 @@
                         </tbody>
                     </table>
                 </div>
-
-                <div class="ayuda_table_wrap" v-else>
-                    <table class="table table-hover table-striped table-condensed ayuda_real_table">
-                        <thead>
-                            <tr><th>Parte N°</th><th>Costuras</th><th>Pulgadas</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr v-for="(pr, i) in productosCosturas" :key="i">
-                                <td>{{ pr.parte }}</td>
-                                <td>{{ pr.costuras }}</td>
-                                <td>{{ pr.pulgadas }}</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <p class="ayuda_hint"><i class="fa fa-info-circle"></i> La tabla de productos depende de la <strong>modalidad de cobro</strong> de la OT: por <strong>PLACAS</strong> (placas / CM) o por <strong>COSTURAS</strong> (costuras / pulgadas). Se muestra una u otra, nunca las dos.</p>
+                <p class="ayuda_hint"><i class="fa fa-info-circle"></i> En las OT que se cobran por costura, esta tabla muestra Costuras y Pulgadas. El sistema lo decide solo.</p>
             </div>
         </div>
 
         <div class="enod-form-actions enod-form-actions--end">
-            <button class="btn btn-enod" disabled><i class="fa fa-save"></i>&nbsp; Guardar</button>
+            <button type="button" class="btn btn-enod" disabled>Guardar</button>
         </div>
 
         <div class="ayuda_demo_caption">
-            El certificado consolida los <strong>servicios</strong> y <strong>productos</strong> de los partes seleccionados.
-            El N° de certificado es numérico con relleno de ceros (ej. 00000212). Probá cambiar la modalidad de cobro para ver
-            cómo cambia la tabla de productos.
+            Datos de ejemplo. Las tablas Servicios y Productos aparecen cuando hay partes tildados.
         </div>
     </div>
 </template>
@@ -197,26 +182,40 @@ export default {
     name: 'ayuda-demo-form-certificado',
     data() {
         return {
-            modo: 'PLACAS',
             partes: [
-                { numero: '00000089', obra: 'T12', fecha: '25-06-2026', sel: true },
-                { numero: '00000088', obra: 'T12', fecha: '24-06-2026', sel: true },
-                { numero: '00000087', obra: 'T12', fecha: '20-06-2026', sel: false },
+                { numero: '00000087', obra: '777', fecha: '13/01/2026', sel: true },
+                { numero: '00000088', obra: '777', fecha: '14/01/2026', sel: true },
+                { numero: '00000089', obra: '777', fecha: '15/01/2026', sel: false },
             ],
+            titulo: '13/01/2026 - 14/01/2026',
             servicios: [
-                { parte: '00000089', obra: 'T12', servicio: 'RI', descripcion: 'Radiografía industrial', fecha: '25-06-2026', combinacion: 'PM + RI', cantidad: 18 },
-                { parte: '00000089', obra: 'T12', servicio: 'PM', descripcion: 'Partículas magnéticas',   fecha: '25-06-2026', combinacion: 'PM + RI', cantidad: 22 },
-                { parte: '00000088', obra: 'T12', servicio: 'US', descripcion: 'Ultrasonido',             fecha: '24-06-2026', combinacion: 'US',      cantidad: 8 },
+                { parte: '00000087', obra: '777', servicio: 'PM', descripcion: 'Servicio de ejemplo PM', fecha: '13/01/2026', nro: 1, combinacion: 'RI + PM', cantidad: '1.00' },
+                { parte: '00000087', obra: '777', servicio: 'RI', descripcion: 'Servicio de ejemplo RI', fecha: '13/01/2026', nro: 1, combinacion: 'RI + PM', cantidad: '1.00' },
+                { parte: '00000088', obra: '777', servicio: 'US', descripcion: 'Servicio de ejemplo US', fecha: '14/01/2026', nro: 0, combinacion: 'US',      cantidad: '1.00' },
+                { parte: '00000089', obra: '777', servicio: 'RI', descripcion: 'Servicio de ejemplo RI', fecha: '15/01/2026', nro: 0, combinacion: 'RI',      cantidad: '1.00' },
             ],
-            productosPlacas: [
-                { parte: '00000089', placas: 18, cm: 350 },
-                { parte: '00000088', placas: 12, cm: 240 },
-            ],
-            productosCosturas: [
-                { parte: '00000089', costuras: 6, pulgadas: 48 },
-                { parte: '00000088', costuras: 4, pulgadas: 32 },
+            productos: [
+                { parte: '00000087', placas: 18, cm: 24 },
+                { parte: '00000089', placas: 12, cm: 24 },
             ],
         };
+    },
+    computed: {
+        tildados() { return this.partes.filter(p => p.sel).map(p => p.numero); },
+        serviciosVisibles() { return this.servicios.filter(s => this.tildados.indexOf(s.parte) !== -1); },
+        productosVisibles() { return this.productos.filter(p => this.tildados.indexOf(p.parte) !== -1); },
+    },
+    methods: {
+        // Igual que en la pantalla: tildar un parte tilda también los anteriores; destildar saca solo ese.
+        tildar(i) {
+            if (!this.partes[i].sel) return;
+            this.partes.forEach((p, x) => { p.sel = x <= i; });
+            this.titulo = this.partes[0].fecha + ' - ' + this.partes[i].fecha;
+        },
+        limpiar() {
+            this.partes.forEach(p => { p.sel = false; });
+            this.titulo = '';
+        },
     },
 };
 </script>
@@ -260,8 +259,7 @@ export default {
 .ayuda_real_table .fa-minus-circle { color: #9aa1a9; }
 .ayuda_row_selected { background: #fffdf5 !important; }
 
-.ayuda_modo_switch { margin-bottom: 10px; }
-.ayuda_modo_switch .btn { margin-right: 6px; }
+.ayuda_comb { white-space: nowrap; }
 
 .ayuda_hint { margin: 10px 0 0; font-size: 12px; color: #6b7280; }
 .ayuda_hint i { color: #d4a800; margin-right: 4px; }

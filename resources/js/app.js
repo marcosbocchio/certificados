@@ -363,6 +363,7 @@ Vue.component('ayuda-demo-abm-form',              require('./components/ayuda/ay
 /* Ayuda - Bloque 6 (Cierre) */
 Vue.component('ayuda-demo-cambio-clave',          require('./components/ayuda/ayuda-demo-cambio-clave.vue').default);
 Vue.component('ayuda-demo-buscador',              require('./components/ayuda/ayuda-demo-buscador.vue').default);
+Vue.component('ayuda-demo-usuarios',              require('./components/ayuda/ayuda-demo-usuarios.vue').default);
 
 /* Ayuda: equipos, internos y su recorrido hasta el informe */
 Vue.component('ayuda-demo-equipos',               require('./components/ayuda/ayuda-demo-equipos.vue').default);

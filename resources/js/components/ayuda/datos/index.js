@@ -20,6 +20,12 @@ import informeRi from './informe-ri.js';
 import informePm from './informe-pm.js';
 import informeLp from './informe-lp.js';
 import informeUs from './informe-us.js';
+import creacionRemito from './creacion-remito.js';
+import crearCertificados from './crear-certificados.js';
+import buscar from './buscar.js';
+import cambiarClave from './cambiar-clave.js';
+import perfil from './perfil.js';
+import gestionUsuarios from './gestion-usuarios.js';
 
 export default {
     asignaciones,
@@ -40,4 +46,10 @@ export default {
     'informe-pm': informePm,
     'informe-lp': informeLp,
     'informe-us': informeUs,
+    'creacion-remito': creacionRemito,
+    'crear-certificados': crearCertificados,
+    buscar,
+    'cambiar-clave': cambiarClave,
+    perfil,
+    'gestion-usuarios': gestionUsuarios,
 };

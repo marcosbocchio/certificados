@@ -1,40 +1,35 @@
 <template>
     <div class="ayuda_demo_block">
-        <div class="ayuda_demo_label">Formulario de cambio de contraseña</div>
+        <div class="ayuda_demo_label">Ejemplo: pantalla Perfil</div>
         <div class="box box-custom-enod ayuda_real_box">
-            <div class="box-header with-border">
-                <h3 class="box-title">
-                    <i class="fa fa-key"></i>&nbsp; Cambiar contraseña
-                </h3>
-            </div>
             <div class="box-body">
-                <div class="row">
-                    <div class="col-sm-8 col-sm-offset-2">
-                        <div class="form-group">
-                            <label>Contraseña <span class="ayuda_req">*</span></label>
-                            <input type="password" class="form-control" v-model="actual" />
+                <div class="form-horizontal">
+                    <div v-for="c in campos" :key="c.label" class="form-group">
+                        <label class="col-sm-3 control-label">{{ c.label }}</label>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control" :value="c.valor" disabled />
                         </div>
-
-                        <div class="form-group">
-                            <label>Nueva Contraseña</label>
-                            <input type="password" class="form-control" v-model="nueva" />
+                    </div>
+                    <div class="ayuda_perfil_claves" :class="{ 'is-destacado': destacar_clave }">
+                        <div v-for="c in claves" :key="c.label" class="form-group">
+                            <label class="col-sm-3 control-label">{{ c.label }}</label>
+                            <div class="col-sm-9">
+                                <input type="password" class="form-control" :value="c.valor" disabled />
+                            </div>
                         </div>
-
-                        <div class="form-group">
-                            <label>Repetir contraseña</label>
-                            <input type="password" class="form-control" v-model="repetir" />
-                        </div>
-
-                        <div class="enod-form-actions enod-form-actions--end">
-                            <button class="btn btn-enod" disabled>Guardar</button>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-sm-offset-3 col-sm-9">
+                            <button type="button" class="btn btn-primary" disabled>Guardar</button>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
         <div class="ayuda_demo_caption">
-            Esta función se accede desde <strong>Perfil</strong>. Se ingresa la contraseña actual, la nueva y su repetición;
-            la validación se hace en el servidor al guardar.
+            Datos de ejemplo.
+            <template v-if="destacar_clave">Los tres campos marcados son los que se usan para cambiar la contraseña.</template>
+            <template v-else>Un usuario de cliente ve el campo Cliente en lugar de Film.</template>
         </div>
     </div>
 </template>
@@ -42,12 +37,29 @@
 <script>
 export default {
     name: 'ayuda-demo-cambio-clave',
+    props: {
+        // Marca los tres campos de contraseña (ayuda "Cambiar contraseña").
+        destacar_clave: { type: Boolean, default: false },
+    },
     data() {
         return {
-            actual: '',
-            nueva: '',
-            repetir: '',
+            campos: [
+                { label: 'Nombre *', valor: 'Usuario de ejemplo' },
+                { label: 'Email *',  valor: 'usuario@ejemplo.com' },
+                { label: 'DNI *',    valor: '00000000' },
+                { label: 'Film',     valor: '000' },
+            ],
         };
+    },
+    computed: {
+        claves() {
+            const nueva = this.destacar_clave ? 'ejemplo-nueva' : '';
+            return [
+                { label: 'Contraseña *',       valor: 'ejemplo1' },
+                { label: 'Nueva Contraseña',   valor: nueva },
+                { label: 'Repetir contraseña', valor: nueva },
+            ];
+        },
     },
 };
 </script>
@@ -65,14 +77,9 @@ export default {
     border-radius: 4px;
     box-shadow: none;
 }
-.ayuda_real_box .box-header { border-bottom: 1px solid #eef0f3; padding: 10px 14px; }
-.ayuda_real_box .box-title { font-size: 14px; font-weight: 700; color: #1a1a1a; }
-.ayuda_real_box .box-title i { color: #FFCC00; }
 .ayuda_real_box .box-body { padding: 14px; }
 .ayuda_real_box label { font-size: 12px; color: #4c5661; margin-bottom: 4px; }
-.ayuda_req { color: #dc3545; font-weight: 700; }
 
-.enod-form-actions { border-top: 1px solid #eef0f3; padding-top: 12px; margin-top: 14px; }
 
 .ayuda_demo_caption {
     margin-top: 8px;
@@ -80,4 +87,6 @@ export default {
     color: #6b7280;
     font-style: italic;
 }
+.ayuda_perfil_claves { border: 1px solid transparent; border-radius: 4px; padding-top: 10px; margin-bottom: 12px; }
+.ayuda_perfil_claves.is-destacado { background: #fffdf5; border-color: #f0df9a; }
 </style>

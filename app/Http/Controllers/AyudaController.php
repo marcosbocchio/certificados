@@ -24,14 +24,11 @@ public function __construct()
   /*
    * Bloque "Equipo" que se suma a las secciones de ayuda donde aparece un equipo.
    * La explicacion completa esta en "Como llega un equipo a un informe".
-   * La clave es el nombre de la vista (paginas con resumen funcional) o el titulo (paginas de introduccion).
+   * La clave es el titulo de la pagina (paginas de introduccion).
    */
   private function bloqueEquipoPara($clave)
   {
       $bloques = [
-          'ayuda.creacion_remito' => ['Equipos en el remito', [
-              'En el remito se eligen internos de equipo, es decir la unidad concreta, no el equipo del maestro.',
-          ]],
           'QR y documentacion asociada' => ['Metodo del equipo', [
               'La tabla muestra todos los metodos del equipo, una etiqueta por metodo, con el principal primero. El filtro por tipo de equipamiento y la busqueda siguen funcionando igual.',
           ]],
@@ -51,14 +48,6 @@ public function __construct()
       $user = auth()->user();
       $header_titulo = $titulo;
       $header_descripcion = $descripcion;
-
-      $bloqueEquipo = $this->bloqueEquipoPara($viewName);
-      if ($bloqueEquipo && isset($viewData['functionalSummarySections'])) {
-          $viewData['functionalSummarySections'][] = ['title' => $bloqueEquipo[0], 'paragraphs' => $bloqueEquipo[1]];
-          $viewData['functionalSummaryRelated'] = array_merge($viewData['functionalSummaryRelated'] ?? [], [
-              ['href' => route('ayuda-equipo-en-informe'), 'label' => 'Como llega un equipo a un informe'],
-          ]);
-      }
 
       return view($viewName, array_merge(
           compact('user', 'header_titulo', 'header_descripcion'),
@@ -284,65 +273,14 @@ public function __construct()
 
   }
 
-  public function cambiarClave(){
-
-    return $this->returnAyudaView('ayuda.cambiar_clave', 'Ayuda', '', [
-        'functionalSummaryTitle' => 'Resumen funcional',
-        'functionalSummarySections' => $this->legacyFunctionalSummary(
-            [],
-            [
-                'Clave actual, nueva clave y confirmacion de la nueva clave.',
-            ],
-            [
-                'Permite cambiar la contrasena del usuario autenticado.',
-                'Valida que la clave actual sea correcta y que la nueva quede confirmada.',
-            ],
-            [
-                'Guardar: aplica el cambio de contrasena.',
-            ],
-            [
-                'Se usa cuando el usuario necesita renovar su clave o corregir un acceso comprometido.',
-            ],
-            [],
-            [
-                'Que la nueva clave quede bien escrita y confirmada.',
-            ],
-            'La cuenta queda con una nueva contrasena y el usuario puede seguir operando con acceso actualizado.'
-        ),
-        'functionalSummaryRelated' => [
-            ['href' => route('ayuda-perfil'), 'label' => 'Perfil de usuario'],
-            ['href' => route('ayuda-gestion-usuario'), 'label' => 'Gestionar usuarios'],
-        ],
-    ]);
-
+  public function cambiarClave()
+  {
+      return $this->returnAyudaView('ayuda.cambiar_clave', 'Ayuda', '');
   }
 
-  public function BuscarFormularios(){
-
-    return $this->returnAyudaView('ayuda.buscar_formularios', 'Ayuda', '', [
-        'functionalSummaryTitle' => 'Resumen funcional',
-        'functionalSummarySections' => $this->legacyFunctionalSummary(
-            [
-                'Filtra listados por cualquiera de los datos visibles en la grilla activa.',
-            ],
-            [
-                'No carga un formulario nuevo: usa el campo de busqueda ya visible en la parte superior derecha del listado.',
-            ],
-            [
-                'Buscar registros parciales o exactos dentro de listados como OT, maestros y otras tablas del sistema.',
-            ],
-            [
-                'Buscar: filtra la tabla segun el texto ingresado.',
-            ],
-            [
-                'Se escribe el dato a localizar y el listado se acota sin recorrer manualmente todas las filas.',
-            ],
-            [],
-            [],
-            'El usuario encuentra mas rapido registros dentro de tablas extensas sin salir del modulo actual.'
-        )
-    ]);
-
+  public function BuscarFormularios()
+  {
+      return $this->returnAyudaView('ayuda.buscar_formularios', 'Ayuda', '');
   }
 
   public function VisualizarDocOperadores(){
@@ -351,48 +289,9 @@ public function __construct()
 
   }
 
-  public function VisualizarGestionUsuario(){
-
-    return $this->returnAyudaView('ayuda.gestion_usuario', 'Ayuda', '', [
-        'functionalSummaryTitle' => 'Resumen funcional',
-        'functionalSummarySections' => $this->legacyFunctionalSummary(
-            [
-                'Muestra el listado de usuarios del sistema con sus datos base y perfil asignado.',
-            ],
-            [
-                'Datos de usuario, correo, perfil o rol y otros datos de acceso segun el formulario disponible.',
-            ],
-            [
-                'Crear usuarios nuevos.',
-                'Editar usuarios existentes.',
-                'Asignar o corregir perfiles, accesos y datos visibles.',
-                'Eliminar o desactivar usuarios segun permisos del sistema.',
-            ],
-            [
-                'Nuevo: crea un usuario.',
-                'Editar: corrige datos o accesos.',
-                'Eliminar: quita o da de baja un usuario.',
-                'Buscar: filtra el listado.',
-            ],
-            [
-                'Se usa cuando hay que habilitar acceso, corregir datos de cuenta o revisar permisos de un usuario.',
-            ],
-            [
-                'Depende del maestro de roles y permisos para definir el alcance real de cada cuenta.',
-            ],
-            [
-                'Que el rol asignado refleje el alcance real del usuario.',
-            ],
-            'El usuario queda listo para operar con el acceso, perfil y datos correctos dentro del sistema.'
-        ),
-        'functionalSummaryRelated' => [
-            ['href' => route('ayuda-gestionar-roles'), 'label' => 'Gestionar roles'],
-            ['href' => route('ayuda-gestion-permisos'), 'label' => 'Gestionar permisos'],
-            ['href' => route('ayuda-guia-acceso-usuario'), 'label' => 'Dar acceso a un usuario, paso a paso'],
-            ['href' => route('ayuda-perfil'), 'label' => 'Perfil de usuario'],
-        ],
-    ]);
-
+  public function VisualizarGestionUsuario()
+  {
+      return $this->returnAyudaView('ayuda.gestion_usuario', 'Ayuda', '');
   }
 
   public function visualizarOt(){
@@ -470,88 +369,7 @@ public function __construct()
 
   public function creacionRemito()
   {
-      return $this->returnAyudaView('ayuda.creacion_remito', 'Ayuda', '', [
-          'functionalSummaryTitle' => 'Resumen funcional',
-        'functionalSummarySections' => $this->legacyFunctionalSummary(
-              [
-                  'En el listado de remitos se ven origen, destino, numero, estado y acciones por fila.',
-              ],
-              [
-                  'Cabecera del remito: prefijo, numero, fecha, frente origen, frente destino, receptor y destino.',
-                  'Productos con medida y cantidad.',
-                  'Internos de equipos a trasladar y observaciones.',
-                  'Opcion para guardar como borrador.',
-              ],
-              [
-                  'Crear remitos nuevos.',
-                  'Editar remitos existentes.',
-                  'Emitir PDF o imprimir.',
-                  'Anular o desanular remitos.',
-                  'Registrar traslados de productos e internos entre frentes.',
-              ],
-              [
-                  'Nuevo: abre un remito nuevo.',
-                  'Editar: corrige cabecera, productos o internos.',
-                  'EPP: abre el enlace de asignacion cuando el remito ya no esta en borrador.',
-                  'PDF: abre el remito en PDF.',
-                  'Imprimir: abre la salida de impresion.',
-                  'Anular: deja sin efecto un remito.',
-                  'Desanular: restablece un remito anulado.',
-                  'Guardar: registra el remito en borrador o definitivo.',
-              ],
-              [
-                  'Se define origen y destino, luego se cargan productos o internos involucrados y finalmente se guarda como borrador o definitivo segun el estado del movimiento.',
-              ],
-              [
-                  'Depende de frentes, productos, medidas, internos de equipo y stock previamente configurados.',
-              ],
-              [
-                  'Que origen, destino, cantidades e internos reflejen el movimiento real antes de guardarlo como definitivo.',
-              ],
-              'El movimiento queda trazado en remitos y puede impactar en stock o ubicacion de equipos segun su contenido.',
-              [
-                  'Que muestra la tabla' => [
-                      'caption' => 'Ejemplo del listado principal de remitos.',
-                      'columns' => ['Origen', 'Destino', 'Numero', 'Estado', 'Acciones'],
-                      'rows' => [
-                          [
-                              'Planta central',
-                              'Frente Norte',
-                              'R-000145',
-                              ['type' => 'badge', 'text' => 'Definitivo', 'class' => 'ayuda_demo_badge--success'],
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Editar', 'style' => 'warning', 'icon' => 'fa fa-edit'],
-                                  ['label' => 'EPP', 'style' => 'default', 'icon' => 'fa fa-shield'],
-                                  ['label' => 'PDF', 'style' => 'default', 'icon' => 'fa fa-file-pdf-o'],
-                                  ['label' => 'Imprimir', 'style' => 'default', 'icon' => 'fa fa-print'],
-                              ]],
-                          ],
-                          [
-                              'Frente Oeste',
-                              'Deposito auxiliar',
-                              'R-000146',
-                              ['type' => 'badge', 'text' => 'Borrador', 'class' => 'ayuda_demo_badge--warning'],
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Editar', 'style' => 'warning', 'icon' => 'fa fa-edit'],
-                                  ['label' => 'PDF', 'style' => 'default', 'icon' => 'fa fa-file-pdf-o'],
-                                  ['label' => 'Anular', 'style' => 'default', 'icon' => 'fa fa-ban'],
-                              ]],
-                          ],
-                      ],
-                  ],
-              ],
-              [
-                  'Operacion interna > Remitos > Listado / Nuevo / Editar.',
-              ],
-              [
-                  'Origen, destino, fecha y al menos un producto o interno para reflejar el movimiento real.',
-              ],
-              [
-                  'Editar, asignar EPP o cambiar estado puede quedar bloqueado si el remito ya no esta en borrador o si el usuario no tiene permiso de edicion.',
-                  'Anular y desanular solo aparecen cuando el estado del remito lo permite.',
-              ]
-          )
-      ]);
+      return $this->returnAyudaView('ayuda.creacion_remito', 'Ayuda', '');
   }
 
   public function gestionNormas()
@@ -1548,73 +1366,7 @@ public function __construct()
 
   public function crearCertificados()
   {
-      return $this->returnAyudaView('ayuda.crear_certificados', 'Ayuda', '', [
-          'functionalSummaryTitle' => 'Resumen funcional',
-          'functionalSummarySections' => $this->legacyFunctionalSummary(
-              [
-                  'Durante la carga se muestra una tabla de partes pendientes de certificado y tablas de servicios o productos consolidados.',
-              ],
-              [
-                  'Datos generales del certificado y seleccion de partes que lo componen.',
-                  'Servicios, productos por placa o costura y consolidaciones resultantes del certificado.',
-              ],
-              [
-                  'Crear certificados a partir de partes diarios ya existentes.',
-                  'Consolidar servicios y productos del trabajo certificado.',
-                  'Guardar el documento para PDF y trazabilidad final.',
-              ],
-              [
-                  'Limpiar todo: reinicia la seleccion y los calculos cargados.',
-                  'Guardar: registra el certificado.',
-                  'PDF: abre la salida final u opciones agrupadas cuando corresponda.',
-              ],
-              [
-                  'Se seleccionan partes ya consolidados y luego se revisa la combinacion final antes de guardar el certificado.',
-              ],
-              [
-                  'Depende de partes diarios ya cargados y disponibles para seleccion dentro de la OT.',
-              ],
-              [
-                  'Que los partes seleccionados y las cantidades consolidadas reflejen exactamente el alcance certificado.',
-              ],
-              'La OT queda con un certificado final trazable, listo para PDF y control documental.',
-              [
-                  'Que muestra la tabla' => [
-                      'caption' => 'Ejemplo de la tabla de partes disponibles para integrar en el certificado.',
-                      'columns' => ['Sel.', 'Numero', 'Obra', 'Fecha', 'Accion'],
-                      'rows' => [
-                          [
-                              ['type' => 'badge', 'text' => 'Si', 'class' => 'ayuda_demo_badge--success'],
-                              'PD-00124',
-                              'Planta compresora',
-                              '18/03/2026',
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Integrado', 'style' => 'default', 'icon' => 'fa fa-check-square-o'],
-                              ]],
-                          ],
-                          [
-                              ['type' => 'badge', 'text' => 'No', 'class' => 'ayuda_demo_badge--muted'],
-                              'PD-00125',
-                              'Planta compresora',
-                              '19/03/2026',
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Seleccionar', 'style' => 'default', 'icon' => 'fa fa-square-o'],
-                              ]],
-                          ],
-                      ],
-                  ],
-              ],
-              [
-                  'OT > Certificados > Nuevo.',
-              ],
-              [
-                  'Datos generales del certificado y al menos un parte seleccionado para consolidar la salida final.',
-              ],
-              [
-                  'Guardar puede quedar bloqueado si no se seleccionan partes o si la consolidacion no deja una salida documental valida.',
-              ]
-          )
-      ]);
+      return $this->returnAyudaView('ayuda.crear_certificados', 'Ayuda', '');
   }
 
   public function visualizarCertificados()
@@ -1624,44 +1376,7 @@ public function __construct()
 
   public function perfil()
   {
-      return $this->returnAyudaIntroView(
-          'Perfil de usuario',
-          [
-              'Esta seccion concentra las acciones personales del usuario dentro del sistema: revisar sus datos, mantener la cuenta actualizada y validar informacion de uso diario.',
-              'No es solo una vista informativa. Desde aqui se consultan datos propios, se editan campos disponibles y se corrigen inconsistencias que impactan en acceso o identificacion.',
-          ],
-          $this->functionalSections(
-              [
-                  'Datos personales y de identificacion visibles para la cuenta.',
-                  'Informacion de contacto y datos que otros circuitos usan como referencia.',
-                  'Configuraciones basicas asociadas al usuario actual.',
-              ],
-              [
-                  'Consultar la informacion personal cargada en la cuenta.',
-                  'Editar datos disponibles desde el propio perfil.',
-                  'Validar que la informacion visible y de contacto este actualizada.',
-              ],
-              [
-                  'Se usa al ingresar por primera vez o cuando cambia algun dato personal relevante.',
-                  'Tambien sirve para revisar si la cuenta esta alineada con el uso real antes de analizar un problema de acceso o identificacion.',
-              ],
-              'El usuario deja su cuenta actualizada y reduce inconsistencias en modulos que dependen de sus datos.',
-              [],
-              [
-                  'Editar perfil: permite modificar datos disponibles de la cuenta.',
-                  'Guardar: aplica los cambios cargados en el perfil.',
-              ]
-          ),
-          [
-              ['href' => route('ayuda-cambiar-clave'), 'label' => 'Como cambiar o restablecer la contrasena'],
-              ['href' => route('ayuda-buscar-formularios'), 'label' => 'Buscar en los formularios de la aplicacion'],
-              ['href' => route('ayuda-gestion-usuario'), 'label' => 'Gestionar usuarios'],
-          ],
-          [
-              'Captura del acceso al perfil desde el menu principal.',
-              'GIF corto de edicion de datos personales y guardado.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.perfil', 'Ayuda', '');
   }
 
   public function gestionProveedores()
