@@ -21,22 +21,6 @@ public function __construct()
 
 }
 
-  /*
-   * Bloque "Equipo" que se suma a las secciones de ayuda donde aparece un equipo.
-   * La explicacion completa esta en "Como llega un equipo a un informe".
-   * La clave es el titulo de la pagina (paginas de introduccion).
-   */
-  private function bloqueEquipoPara($clave)
-  {
-      $bloques = [
-          'QR y documentacion asociada' => ['Metodo del equipo', [
-              'La tabla muestra todos los metodos del equipo, una etiqueta por metodo, con el principal primero. El filtro por tipo de equipamiento y la busqueda siguen funcionando igual.',
-          ]],
-      ];
-
-      return $bloques[$clave] ?? null;
-  }
-
   private function returnAyudaView($viewName, $titulo = "Ayuda", $descripcion = '', array $viewData = [])
   {
       $user = auth()->user();
@@ -47,133 +31,6 @@ public function __construct()
           compact('user', 'header_titulo', 'header_descripcion'),
           $viewData
       ));
-  }
-
-  private function returnAyudaIntroView($title, array $summary = [], array $sections = [], array $related = [], array $visuals = [], array $meta = [])
-  {
-      $user = auth()->user();
-      $header_titulo = $title;
-      $header_descripcion = '';
-
-      $bloqueEquipo = $this->bloqueEquipoPara($title);
-      if ($bloqueEquipo) {
-          $sections[] = ['title' => $bloqueEquipo[0], 'paragraphs' => $bloqueEquipo[1]];
-          $related[] = ['href' => route('ayuda-equipo-en-informe'), 'label' => 'Como llega un equipo a un informe'];
-      }
-
-      return view('ayuda.intro_simple', compact(
-          'user',
-          'header_titulo',
-          'header_descripcion',
-          'title',
-          'summary',
-          'sections',
-          'related',
-          'visuals',
-          'meta'
-      ));
-  }
-
-  private function functionalSections(array $managedData, array $actions, array $usage, $result, array $checks = [], array $buttons = [], array $dependencies = [], array $demoTables = [], array $routeUsage = [], array $requiredFields = [], array $blockedActions = [])
-  {
-      $tableItems = [];
-      $fieldItems = [];
-      $generalItems = [];
-
-      foreach ($managedData as $item) {
-          $normalized = mb_strtolower($item);
-
-          if (str_contains($normalized, 'en la tabla') || str_contains($normalized, 'en el listado') || str_contains($normalized, 'la tabla')) {
-              $tableItems[] = $item;
-          } elseif (str_contains($normalized, 'en el formulario') || str_contains($normalized, 'se cargan') || str_contains($normalized, 'se carga')) {
-              $fieldItems[] = $item;
-          } else {
-              $generalItems[] = $item;
-          }
-      }
-
-      $sections = [];
-
-      if (!empty($routeUsage)) {
-          $sections[] = [
-              'title' => 'Ruta de uso',
-              'items' => $routeUsage,
-          ];
-      }
-
-      if (!empty($fieldItems)) {
-          $sections[] = [
-              'title' => 'Que campos se cargan',
-              'items' => $fieldItems,
-          ];
-      }
-
-      if (!empty($requiredFields)) {
-          $sections[] = [
-              'title' => 'Campos obligatorios',
-              'items' => $requiredFields,
-          ];
-      }
-
-      if (!empty($generalItems)) {
-          $sections[] = [
-              'title' => 'Que datos se cargan o gestionan',
-              'items' => $generalItems,
-          ];
-      }
-
-      $sections[] = [
-          'title' => 'Que acciones permite',
-          'items' => $actions,
-      ];
-
-      if (!empty($buttons)) {
-          $sections[] = [
-              'title' => 'Botones y acciones disponibles',
-              'items' => $buttons,
-          ];
-      }
-
-      if (!empty($blockedActions)) {
-          $sections[] = [
-              'title' => 'Acciones bloqueadas por estado o permiso',
-              'items' => $blockedActions,
-          ];
-      }
-
-      if (!empty($tableItems)) {
-          $sections[] = [
-              'title' => 'Que muestra la tabla',
-              'items' => $tableItems,
-              'demo_table' => $demoTables['Que muestra la tabla'] ?? null,
-          ];
-      }
-
-      $sections[] = [
-          'title' => 'Como se usa en la practica',
-          'items' => $usage,
-      ];
-
-      if (!empty($dependencies)) {
-          $sections[] = [
-              'title' => 'De que depende',
-              'items' => $dependencies,
-          ];
-      }
-
-      if (!empty($checks)) {
-          $sections[] = [
-              'title' => 'Que revisar antes de guardar o cerrar',
-              'items' => $checks,
-          ];
-      }
-
-      $sections[] = [
-          'title' => 'Que deja listo',
-          'paragraphs' => is_array($result) ? $result : [$result],
-      ];
-
-      return $sections;
   }
 
   private function legacyFunctionalSummary(array $table = [], array $fields = [], array $actions = [], array $buttons = [], array $usage = [], array $dependencies = [], array $checks = [], $result = null, array $demoTables = [], array $routeUsage = [], array $requiredFields = [], array $blockedActions = [])
@@ -659,162 +516,22 @@ public function __construct()
 
   public function multimediaGestion()
   {
-      return $this->returnAyudaIntroView(
-          'Gestion de multimedia',
-          [
-              'La gestion de multimedia concentra la administracion del contenido que luego se publica para consulta de usuarios.',
-              'Incluye la organizacion por categorias o subcategorias y la carga de piezas disponibles para visualizacion.',
-          ],
-          $this->functionalSections(
-              [
-                  'Categorias, subcategorias y contenido multimedia publicado.',
-                  'Estructura de navegacion que despues ve el usuario final.',
-                  'Piezas disponibles para visualizacion posterior.',
-              ],
-              [
-                  'Consultar contenido y estructura publicada.',
-                  'Crear o reorganizar categorias y subcategorias.',
-                  'Dar de alta, retirar o reordenar contenido multimedia.',
-              ],
-              [
-                  'Se usa cuando hace falta cargar material nuevo o reorganizar la forma en que se presenta.',
-              ],
-              'El contenido queda clasificado y listo para su posterior consulta desde la vista de visualizacion.',
-              [],
-              [
-                  'Nuevo: crea categorias, subcategorias o contenido nuevo.',
-                  'Editar o reordenar: ajusta estructura y posicion del contenido publicado.',
-                  'Eliminar: retira material que ya no debe quedar visible.',
-              ]
-          ),
-          [
-              ['href' => route('ayuda-multimedia-visualizacion'), 'label' => 'Visualizacion de multimedia'],
-              ['href' => route('ayuda-modelos-3d'), 'label' => 'Modelos 3D'],
-          ],
-          [
-              'GIF de alta y organizacion de contenido multimedia.',
-              'Captura de categorias y subcategorias.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.multimedia_gestion', 'Ayuda', '');
   }
 
   public function multimediaVisualizacion()
   {
-      return $this->returnAyudaIntroView(
-          'Visualizacion de multimedia',
-          [
-              'Esta vista permite recorrer el contenido multimedia ya publicado y consumido por el usuario final.',
-              'A diferencia de la gestion, aqui el foco esta en navegar, filtrar y abrir contenido disponible.',
-          ],
-          $this->functionalSections(
-              [
-                  'Contenido multimedia ya publicado.',
-                  'Categorias y subcategorias para navegar el material.',
-                  'Piezas disponibles para apertura y consulta.',
-              ],
-              [
-                  'Consultar el listado de contenido disponible.',
-                  'Navegar por categoria o subcategoria.',
-                  'Abrir y recorrer el material publicado.',
-              ],
-              [
-                  'Se usa cuando un usuario necesita encontrar material ya cargado sin entrar al modulo de administracion.',
-              ],
-              'El usuario llega al contenido correcto sin depender del modulo de administracion.',
-              [],
-              [
-                  'Buscar o navegar: recorre contenido por categoria o subcategoria.',
-                  'Abrir: muestra el material multimedia publicado.',
-              ]
-          ),
-          [
-              ['href' => route('ayuda-multimedia-gestion'), 'label' => 'Gestion de multimedia'],
-              ['href' => route('ayuda-modelos-3d'), 'label' => 'Modelos 3D'],
-          ],
-          [
-              'GIF de navegacion por categorias y apertura del detalle.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.multimedia_visualizacion', 'Ayuda', '');
   }
 
   public function notificaciones()
   {
-      return $this->returnAyudaIntroView(
-          'Notificaciones y alarmas',
-          [
-              'Esta seccion agrupa los avisos del sistema, las alarmas configuradas y los receptores que participan del circuito de notificacion.',
-              'Su objetivo es que el usuario entienda que eventos requieren seguimiento y como se distribuyen esas alertas.',
-          ],
-          $this->functionalSections(
-              [
-                  'Notificaciones recibidas, alarmas activas y destinatarios relacionados.',
-                  'Eventos del sistema que requieren lectura o seguimiento.',
-                  'Base de consulta para entender el circuito de avisos.',
-              ],
-              [
-                  'Consultar avisos pendientes.',
-                  'Revisar alarmas o configuraciones relacionadas.',
-                  'Entender quien recibe una alerta y por que motivo.',
-              ],
-              [
-                  'Se usa cuando aparece una notificacion, cuando hace falta investigar una alerta o cuando se valida la distribucion de avisos.',
-              ],
-              'El usuario comprende que eventos debe seguir y que configuraciones sostienen ese circuito de avisos.',
-              [],
-              [
-                  'Ver notificacion: abre el aviso o contexto relacionado.',
-                  'Consultar alarmas: revisa el origen y estado de una alerta.',
-              ]
-          ),
-          [
-              ['href' => route('ayuda-perfil'), 'label' => 'Perfil de usuario'],
-              ['href' => route('ayuda-gestion-usuario'), 'label' => 'Gestionar usuarios'],
-          ],
-          [
-              'Captura del listado de notificaciones y alarmas.',
-              'GIF de lectura o seguimiento de una alerta.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.notificaciones', 'Ayuda', '');
   }
 
   public function modelos3d()
   {
-      return $this->returnAyudaIntroView(
-          'Modelos 3D',
-          [
-              'El modulo de modelos 3D permite gestionar o consultar representaciones visuales dentro del sistema.',
-              'Su documentacion tiene sentido separada porque mezcla carga de contenido con visualizacion interactiva.',
-          ],
-          $this->functionalSections(
-              [
-                  'Listado de modelos disponibles.',
-                  'Acceso al visualizador 3D.',
-                  'Material o referencia asociada al modelo cuando aplica.',
-              ],
-              [
-                  'Consultar modelos disponibles.',
-                  'Abrir el visualizador 3D.',
-                  'Usar el modulo como apoyo visual o tecnico segun el contenido publicado.',
-              ],
-              [
-                  'Se usa para localizar una representacion visual y abrirla sin depender de rutas internas del sistema.',
-              ],
-              'El usuario puede localizar el modelo correcto y abrir su visualizacion sin depender de rutas internas no documentadas.',
-              [],
-              [
-                  'Consultar listado: permite revisar los modelos disponibles.',
-                  'Abrir visualizador: muestra el modelo 3D seleccionado.',
-              ]
-          ),
-          [
-              ['href' => route('ayuda-multimedia-gestion'), 'label' => 'Gestion de multimedia'],
-              ['href' => route('ayuda-multimedia-visualizacion'), 'label' => 'Visualizacion de multimedia'],
-          ],
-          [
-              'Captura del listado de modelos.',
-              'GIF del acceso al visualizador 3D.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.modelos_3d', 'Ayuda', '');
   }
 
 }

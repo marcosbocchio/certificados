@@ -43,6 +43,10 @@ import internoFuentes from './interno-fuentes.js';
 import asistencia from './asistencia.js';
 import epp from './epp.js';
 import historialOperadores from './historial-operadores.js';
+import multimediaGestion from './multimedia-gestion.js';
+import multimediaVisualizacion from './multimedia-visualizacion.js';
+import notificaciones from './notificaciones.js';
+import modelos3d from './modelos-3d.js';
 
 export default {
     asignaciones,
@@ -86,4 +90,8 @@ export default {
     asistencia,
     epp,
     'historial-operadores': historialOperadores,
+    'multimedia-gestion': multimediaGestion,
+    'multimedia-visualizacion': multimediaVisualizacion,
+    notificaciones,
+    'modelos-3d': modelos3d,
 };

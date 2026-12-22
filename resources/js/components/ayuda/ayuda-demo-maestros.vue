@@ -302,6 +302,18 @@ const MAESTROS = {
         notaListado: 'La actividad es la calculada para hoy. Esta pantalla no tiene buscador.',
         notaForm: 'La Actividad es la que tenía la fuente en la Fecha Evaluación.',
     },
+    'modelos-3d': {
+        nombre: 'modelos 3D',
+        columnas: ['Código', 'Descripción'],
+        filas: [['DEMO-3D-2', 'Modelo de ejemplo 2'], ['DEMO-3D-1', 'Modelo de ejemplo 1']],
+        campos: [
+            { label: 'Nombre *', valor: 'DEMO-3D-1' },
+            { label: 'Descripción', valor: 'Modelo de ejemplo 1' },
+            { label: 'Archivo', valor: 'Elegir archivo', ayuda: 'Formatos: obj, json, stl, dae, ply, ctm, fbx, gltf' },
+        ],
+        notaListado: 'Esta pantalla no tiene buscador ni botón para abrir el visualizador.',
+        notaForm: 'Cuando el archivo termina de subir, debajo aparecen el modelo y el botón Captura.',
+    },
 };
 
 const METODO = { label: 'Método de Ensayo', valor: 'RI', lista: true };

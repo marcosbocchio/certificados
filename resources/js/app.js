@@ -368,6 +368,8 @@ Vue.component('ayuda-demo-maestros',              require('./components/ayuda/ay
 Vue.component('ayuda-demo-asistencia',            require('./components/ayuda/ayuda-demo-asistencia.vue').default);
 Vue.component('ayuda-demo-epp',                   require('./components/ayuda/ayuda-demo-epp.vue').default);
 Vue.component('ayuda-demo-historial-operadores',  require('./components/ayuda/ayuda-demo-historial-operadores.vue').default);
+Vue.component('ayuda-demo-multimedia',            require('./components/ayuda/ayuda-demo-multimedia.vue').default);
+Vue.component('ayuda-demo-notificaciones',        require('./components/ayuda/ayuda-demo-notificaciones.vue').default);
 
 /* Ayuda: equipos, internos y su recorrido hasta el informe */
 Vue.component('ayuda-demo-equipos',               require('./components/ayuda/ayuda-demo-equipos.vue').default);
