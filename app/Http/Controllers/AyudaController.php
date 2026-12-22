@@ -32,9 +32,6 @@ public function __construct()
           'QR y documentacion asociada' => ['Metodo del equipo', [
               'La tabla muestra todos los metodos del equipo, una etiqueta por metodo, con el principal primero. El filtro por tipo de equipamiento y la busqueda siguen funcionando igual.',
           ]],
-          'Gestionar documentaciones' => ['Documentacion de equipos', [
-              'La documentacion de equipo se asocia al interno, no al equipo. La columna Metodo muestra todos los metodos del equipo.',
-          ]],
           'Gestionar internos de fuente' => ['Donde se usa la fuente', [
               'La fuente de un interno de equipo RI o RD se elige entre los internos de fuente cargados aca. Cambiarla queda anotado en el historial de fuentes del interno.',
           ]],
@@ -586,88 +583,7 @@ public function __construct()
 
   public function gestionCliente()
   {
-      return $this->returnAyudaIntroView(
-          'Gestionar clientes',
-          [
-              'Esta seccion administra el maestro de clientes que despues se reutiliza en OT, plantas, usuarios cliente y circuitos documentales.',
-              'La UI actual combina un listado con busqueda y un formulario modal donde se cargan datos administrativos, ubicacion, logo y contactos del cliente.',
-          ],
-          $this->functionalSections(
-              [
-                  'En la tabla se muestran nombre, razon social, email y localidad para ubicar rapidamente cada cliente.',
-                  'En el formulario se cargan codigo, nombre, razon social, provincia, localidad, codigo postal, direccion, telefono, email y logo.',
-                  'Tambien se cargan contactos asociados con nombre, cargo, telefono y correo para usar como referencia operativa o administrativa.',
-              ],
-              [
-                  'Consultar el listado de clientes existentes y localizar registros por el buscador general del maestro.',
-                  'Crear un cliente nuevo con sus datos generales y uno o varios contactos.',
-                  'Editar un cliente para corregir razon social, ubicacion, telefono, email, logo o contactos.',
-                  'Eliminar clientes desde la tabla cuando el perfil lo permite y el registro no esta bloqueado por relaciones posteriores.',
-                  'Usar el maestro como base para OT, plantas y otras secciones que piden cliente.',
-              ],
-              [
-                  'Primero se revisa el listado para evitar duplicar clientes ya existentes.',
-                  'Cuando hace falta uno nuevo, se usa Nuevo y se completan datos generales, ubicacion y contactos en el mismo modal.',
-                  'Desde la tabla se puede volver a editar el registro si cambia razon social, localidad, email o personas de contacto.',
-              ],
-              'El cliente queda listo para seleccionarse en OT, plantas, usuarios cliente y otros circuitos donde se necesite una referencia comercial estable.',
-              [
-                  'Que nombre, razon social y localidad no dupliquen otro cliente ya cargado.',
-                  'Que al menos los contactos principales y el correo de referencia esten vigentes.',
-              ],
-              [
-                  'Nuevo: abre el modal para cargar datos generales, logo y contactos del cliente.',
-                  'Agregar contacto: suma una fila de contacto dentro del formulario antes de guardar.',
-                  'Editar: modifica datos administrativos, ubicacion, logo o contactos desde la tabla.',
-                  'Eliminar: quita un cliente del maestro si no tiene restricciones por uso en otros circuitos.',
-                  'Buscar: filtra el listado por nombre, razon social, email o localidad.',
-              ],
-              [
-                  'Plantas y usuarios cliente dependen de que el cliente exista previamente en este maestro.',
-                  'Las OT y cabeceras documentales consumen estos datos para no volver a cargarlos manualmente.',
-              ],
-              [
-                  'Que muestra la tabla' => [
-                      'caption' => 'Ejemplo del listado de clientes con sus acciones principales.',
-                      'columns' => ['Nombre', 'Razon social', 'Email', 'Localidad', 'Acciones'],
-                      'rows' => [
-                          [
-                              'ENOD',
-                              'ENOD S.A.',
-                              'contacto@enod.com',
-                              'Neuquen',
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Editar', 'description' => '', 'icon' => 'fa fa-edit', 'class' => 'btn btn-warning btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                                  ['label' => 'Eliminar', 'description' => '', 'icon' => 'fa fa-trash', 'class' => 'btn btn-enod-danger btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                              ]],
-                          ],
-                          [
-                              'Sierra Chata',
-                              'Sierra Chata S.R.L.',
-                              'obras@sierrachata.com',
-                              'Añelo',
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Editar', 'description' => '', 'icon' => 'fa fa-edit', 'class' => 'btn btn-warning btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                              ]],
-                          ],
-                      ],
-                  ],
-              ]
-          ),
-          [
-              ['href' => route('ayuda-crear-ot'), 'label' => 'Como crear una OT'],
-              ['href' => route('ayuda-gestion-comitente'), 'label' => 'Gestionar comitentes'],
-              ['href' => route('ayuda-gestion-usuario'), 'label' => 'Gestionar usuarios'],
-              ['href' => route('ayuda-visualizar-ot'), 'label' => 'Visualizacion general de la OT'],
-          ],
-          [
-              'Captura del listado con buscador y acciones.',
-              'GIF de alta o edicion de cliente.',
-          ],
-          [
-              'audience' => 'Operacion comercial y administracion ENOD',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.gestion_cliente', 'Ayuda', '');
   }
 
   public function gestionComitente()
@@ -677,91 +593,7 @@ public function __construct()
 
   public function gestionDocumentaciones()
   {
-      return $this->returnAyudaIntroView(
-          'Gestionar documentaciones',
-          [
-              'Esta seccion administra la documentacion digital del sistema y permite cargar archivos, asociarlos a usuarios, equipos, fuentes, vehiculos u OT, y mantener sus datos vigentes.',
-              'La UI actual tiene filtros de tipo, busqueda, opcion para ver vencidos, seleccion multiple y un formulario modal que cambia segun el tipo documental elegido.',
-          ],
-          $this->functionalSections(
-              [
-                  'En la tabla se ve tipo, titulo, descripcion, metodo, usuario, interno asociado, caducidad y baja del equipo cuando aplica.',
-                  'En el formulario se cargan tipo, titulo, descripcion, fecha de caducidad, visibilidad y archivo PDF o imagen.',
-                  'Segun el tipo se asocia usuario, tipo de documento de usuario, metodo de ensayo, interno de equipo, interno de fuente, vehiculo u OT.',
-              ],
-              [
-                  'Consultar el listado documental y ubicar registros por texto, tipo o estado de vencimiento.',
-                  'Crear documentos nuevos con archivo adjunto y asociacion al item correcto.',
-                  'Editar documentos para corregir datos, archivo, vencimiento o entidad asociada.',
-                  'Eliminar documentos cuando ya no corresponden.',
-                  'Seleccionar varios registros y descargar un ZIP con la documentacion marcada.',
-              ],
-              [
-                  'Se usa el filtro por tipo y el buscador para ubicar rapidamente documentacion institucional, de usuario, equipo, fuente o vehiculo.',
-                  'Cuando falta un archivo, se usa Nuevo, se selecciona el tipo correcto y el formulario pide solo los datos necesarios para esa relacion.',
-                  'Desde la tabla se puede editar el registro o seleccionar varios documentos para descargarlos juntos.',
-                  'Si un vencimiento cambia o un archivo debe reemplazarse, se corrige desde el mismo modulo para mantener controles y consultas actualizados.',
-              ],
-              'La documentacion queda clasificada, accesible y alineada con equipos, vehiculos, usuarios u OT que dependen de ella.',
-              [
-                  'Que el tipo de documento y la entidad asociada sean los correctos.',
-                  'Que el archivo cargado sea el definitivo y el vencimiento este bien informado cuando aplica control documental.',
-              ],
-              [
-                  'Nuevo: abre el modal para cargar un documento y adjuntar el archivo correspondiente.',
-                  'Editar: corrige tipo, descripcion, vencimiento, entidad asociada o archivo del documento.',
-                  'Eliminar: quita documentacion cuando ya no debe permanecer en el sistema.',
-                  'Buscar y filtrar: localiza documentos por texto, tipo o vencimiento.',
-                  'Descargar: genera un ZIP con los documentos seleccionados en la tabla.',
-              ],
-              [
-                  'Depende de que existan usuarios, internos de equipo, internos de fuente o vehiculos para poder asociar documentacion especifica.',
-                  'La documentacion cargada despues se consulta desde QR, visualizaciones tecnicas y otros modulos que muestran vigencias.',
-              ],
-              [
-                  'Que muestra la tabla' => [
-                      'caption' => 'Ejemplo del listado documental con filtros y acciones por fila.',
-                      'columns' => ['Tipo', 'Titulo', 'Entidad', 'Caducidad', 'Estado', 'Acciones'],
-                      'rows' => [
-                          [
-                              'Vehiculo',
-                              'Seguro flota',
-                              'Camion 14',
-                              '12/06/2026',
-                              ['type' => 'badge', 'text' => 'Vigente', 'class' => 'ayuda_demo_badge--success'],
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Editar', 'description' => '', 'icon' => 'fa fa-edit', 'class' => 'btn btn-warning btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                                  ['label' => 'Eliminar', 'description' => '', 'icon' => 'fa fa-trash', 'class' => 'btn btn-enod-danger btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                                  ['label' => 'Descargar', 'description' => '', 'icon' => 'fa fa-download', 'class' => 'btn btn-default btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                              ]],
-                          ],
-                          [
-                              'Usuario',
-                              'Apto fisico',
-                              'Juan Perez',
-                              '04/04/2025',
-                              ['type' => 'badge', 'text' => 'Vencido', 'class' => 'ayuda_demo_badge--warning'],
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Editar', 'description' => '', 'icon' => 'fa fa-edit', 'class' => 'btn btn-warning btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                                  ['label' => 'Eliminar', 'description' => '', 'icon' => 'fa fa-trash', 'class' => 'btn btn-enod-danger btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                              ]],
-                          ],
-                      ],
-                  ],
-              ]
-          ),
-          [
-              ['href' => route('ayuda-gestion-vehiculos'), 'label' => 'Gestionar vehiculos'],
-              ['href' => route('ayuda-visualizar-vehiculos'), 'label' => 'Visualizar vehiculos y documentacion complementaria'],
-              ['href' => route('ayuda-gestion-equipos'), 'label' => 'Gestionar equipos'],
-          ],
-          [
-              'Captura del listado de documentaciones.',
-          ],
-          [
-              'audience' => 'Operacion tecnica y control documental',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.gestion_documentaciones', 'Ayuda', '');
   }
 
   public function gestionEquipos()
@@ -1131,78 +963,7 @@ public function __construct()
 
   public function gestionSoldadores()
   {
-      return $this->returnAyudaIntroView(
-          'Gestionar soldadores',
-          [
-              'Esta seccion administra el maestro de soldadores que despues puede asignarse a OT e informes cuando el circuito lo necesita.',
-              'Desde el listado se consultan soldadores existentes, se crean nuevos registros, se editan datos visibles y se eliminan referencias cuando corresponde.',
-          ],
-          $this->functionalSections(
-              [
-                  'En la tabla se muestran codigo y nombre del soldador.',
-                  'En el formulario se cargan codigo y nombre como referencia operativa del soldador.',
-                  'El maestro se usa como base para asignaciones posteriores en OT o informes cuando el circuito lo pide.',
-              ],
-              [
-                  'Consultar soldadores cargados en el maestro.',
-                  'Buscar por nombre, codigo o datos visibles si la pantalla lo permite.',
-                  'Crear nuevos soldadores.',
-                  'Editar datos existentes para mantenerlos actualizados.',
-                  'Eliminar registros cuando ya no deban estar disponibles.',
-              ],
-              [
-                  'Se revisa primero si el soldador ya existe antes de cargarlo nuevamente.',
-                  'Si falta en el maestro, se registra para que quede disponible en asignaciones y formularios dependientes.',
-                  'Cuando cambian datos identificatorios, se corrige desde el maestro para no arrastrar diferencias en informes.',
-              ],
-              'El soldador queda listo para seleccionarse en OT y para sostener trazabilidad en los modulos que lo utilizan.',
-              [],
-              [
-                  'Nuevo: abre el modal para cargar codigo y nombre del soldador.',
-                  'Editar: actualiza datos identificatorios del soldador.',
-                  'Eliminar: quita una referencia que ya no debe usarse.',
-                  'Buscar: ayuda a ubicar soldadores dentro del listado.',
-              ],
-              [
-                  'Las asignaciones de soldadores en OT e informes dependen de que el registro exista previamente en este maestro.',
-              ],
-              [
-                  'Que muestra la tabla' => [
-                      'caption' => 'Ejemplo del listado de soldadores disponibles.',
-                      'columns' => ['Codigo', 'Nombre', 'Acciones'],
-                      'rows' => [
-                          [
-                              'S-101',
-                              'Carlos Ruiz',
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Editar', 'description' => '', 'icon' => 'fa fa-edit', 'class' => 'btn btn-warning btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                                  ['label' => 'Eliminar', 'description' => '', 'icon' => 'fa fa-trash', 'class' => 'btn btn-enod-danger btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                              ]],
-                          ],
-                          [
-                              'S-118',
-                              'Mariano Sosa',
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Editar', 'description' => '', 'icon' => 'fa fa-edit', 'class' => 'btn btn-warning btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                              ]],
-                          ],
-                      ],
-                  ],
-              ]
-          ),
-          [
-              ['href' => route('ayuda-asignar-soldadores-y-usuarios'), 'label' => 'Asignar soldadores y usuarios de cliente'],
-              ['href' => route('ayuda-generar-informes'), 'label' => 'Creacion de informes'],
-              ['href' => route('ayuda-visualizar-ot'), 'label' => 'Visualizacion general de la OT'],
-          ],
-          [
-              'Captura del listado de soldadores.',
-              'GIF de alta o edicion del maestro.',
-          ],
-          [
-              'audience' => 'Operacion tecnica',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.gestion_soldadores', 'Ayuda', '');
   }
 
   public function gestionUnidadesDeMedida()
@@ -1381,51 +1142,7 @@ public function __construct()
 
   public function gestionProveedores()
   {
-      return $this->returnAyudaIntroView(
-          'Gestionar proveedores',
-          [
-              'Esta seccion administra los proveedores vinculados al circuito de productos, stock y movimientos internos.',
-              'La pantalla permite consultar proveedores existentes, crear nuevos, editar datos de contacto o razon social y eliminar registros cuando corresponde.',
-          ],
-          $this->functionalSections(
-              [
-                  'En la tabla se muestran razon social, CUIT, email y telefono del proveedor.',
-                  'En el formulario se cargan CUIT, razon social, email y telefono.',
-                  'El proveedor funciona como referencia reutilizable para compras, stock o movimientos asociados.',
-              ],
-              [
-                  'Consultar el listado de proveedores cargados.',
-                  'Crear proveedores nuevos.',
-                  'Editar razon social, telefono, email u otros datos visibles.',
-                  'Eliminar proveedores cuando ya no deben seguir activos y no hay relaciones bloqueantes.',
-              ],
-              [
-                  'Se revisa el listado antes de crear un proveedor para evitar duplicados.',
-                  'Si el abastecimiento o el movimiento necesita asociar origen, el proveedor debe quedar cargado previamente.',
-                  'Cuando cambia un dato de contacto o razon social, se ajusta desde este modulo para no replicar errores en otras pantallas.',
-              ],
-              'El proveedor queda disponible como referencia operativa y administrativa para stock, movimientos y consultas posteriores.',
-              [],
-              [
-                  'Nuevo: abre el modal para cargar CUIT, razon social, email y telefono.',
-                  'Editar: corrige razon social, telefono, email u otros datos visibles.',
-                  'Eliminar: quita un proveedor que ya no debe estar activo.',
-                  'Buscar: ayuda a localizar proveedores dentro del listado.',
-              ],
-              [
-                  'El circuito de stock depende de este maestro para asociar origen o proveedor a cada ingreso.',
-              ]
-          ),
-          [
-              ['href' => route('ayuda-stock'), 'label' => 'Gestion de stock'],
-              ['href' => route('ayuda-gestion-productos'), 'label' => 'Gestionar productos'],
-              ['href' => route('ayuda-creacion-remito'), 'label' => 'Remitos'],
-          ],
-          [
-              'Captura del listado con filtros y acciones principales.',
-              'GIF de alta y edicion de un proveedor.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.gestion_proveedores', 'Ayuda', '');
   }
 
   public function gestionFrentes()
@@ -1435,123 +1152,12 @@ public function __construct()
 
   public function gestionVehiculos()
   {
-      return $this->returnAyudaIntroView(
-          'Gestionar vehiculos',
-          [
-              'Esta seccion administra los vehiculos disponibles para la operacion y su informacion base antes de asignarlos a una OT.',
-              'Desde aqui se consultan vehiculos existentes, se crean nuevos, se editan sus datos y se elimina un registro cuando ya no debe formar parte del circuito.',
-          ],
-          $this->functionalSections(
-              [
-                  'En la tabla se muestran numero interno, marca, modelo, patente y tipo.',
-                  'En el formulario se cargan numero interno, marca, modelo, patente, tipo, chasis, motor y estado activo.',
-                  'El registro sirve como base para asignacion, control documental y seguimiento posterior.',
-              ],
-              [
-                  'Consultar el listado de vehiculos cargados.',
-                  'Crear vehiculos nuevos.',
-                  'Editar informacion existente o documentacion asociada.',
-                  'Eliminar registros cuando ya no deben estar disponibles.',
-              ],
-              [
-                  'Se usa este maestro antes de asignar un vehiculo a una OT.',
-                  'Cuando cambia la documentacion o la identificacion del vehiculo, se corrige aqui para que la OT use datos vigentes.',
-              ],
-              'El vehiculo queda listo para asignacion y consulta posterior con una referencia consistente dentro del sistema.',
-              [],
-              [
-                  'Nuevo: abre el modal para cargar identificacion, datos tecnicos y estado activo del vehiculo.',
-                  'Editar: actualiza identificacion, datos o documentacion asociada.',
-                  'Eliminar: quita vehiculos que ya no deben seguir disponibles.',
-                  'Buscar: ayuda a ubicar rapidamente el vehiculo dentro del listado.',
-              ],
-              [
-                  'Las asignaciones de vehiculos y la documentacion complementaria dependen de que el vehiculo exista en este maestro.',
-              ],
-              [
-                  'Que muestra la tabla' => [
-                      'caption' => 'Ejemplo del listado de vehiculos con sus acciones base.',
-                      'columns' => ['Interno', 'Patente', 'Descripcion', 'Estado', 'Acciones'],
-                      'rows' => [
-                          [
-                              'VH-14',
-                              'AB123CD',
-                              'Camion con hidrogrua',
-                              ['type' => 'badge', 'text' => 'Activo', 'class' => 'ayuda_demo_badge--success'],
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Editar', 'description' => '', 'icon' => 'fa fa-edit', 'class' => 'btn btn-warning btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                                  ['label' => 'Eliminar', 'description' => '', 'icon' => 'fa fa-trash', 'class' => 'btn btn-enod-danger btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                              ]],
-                          ],
-                          [
-                              'VH-22',
-                              'AE456FG',
-                              'Utilitario',
-                              ['type' => 'badge', 'text' => 'Baja', 'class' => 'ayuda_demo_badge--warning'],
-                              ['type' => 'actions', 'items' => [
-                                  ['label' => 'Editar', 'description' => '', 'icon' => 'fa fa-edit', 'class' => 'btn btn-warning btn-sm ayuda_btn_demo', 'mode' => 'icon', 'text' => ''],
-                              ]],
-                          ],
-                      ],
-                  ],
-              ]
-          ),
-          [
-              ['href' => route('ayuda-asignar-vehiculos'), 'label' => 'Asignar vehiculos y documentacion complementaria'],
-              ['href' => route('ayuda-visualizar-vehiculos'), 'label' => 'Visualizar vehiculos y documentacion complementaria'],
-              ['href' => route('ayuda-visualizar-ot'), 'label' => 'Visualizacion general de la OT'],
-          ],
-          [
-              'GIF de alta y edicion de vehiculos.',
-              'Captura de vigencias o documentacion asociada.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.gestion_vehiculos', 'Ayuda', '');
   }
 
   public function gestionPlantas()
   {
-      return $this->returnAyudaIntroView(
-          'Gestionar plantas',
-          [
-              'Esta seccion administra plantas o sedes que despues pueden asociarse a clientes, operaciones u otras referencias del sistema.',
-              'La pantalla permite consultar plantas existentes, crear nuevas, editar datos visibles y eliminar registros cuando dejan de ser necesarios.',
-          ],
-          $this->functionalSections(
-              [
-                  'En la tabla se muestran codigo y nombre de cada planta.',
-                  'En el formulario se cargan codigo y nombre para asociar la planta a un cliente determinado.',
-                  'La planta funciona como referencia de ubicacion o sede para clientes y operaciones relacionadas.',
-              ],
-              [
-                  'Consultar el listado de plantas.',
-                  'Crear plantas nuevas.',
-                  'Editar registros existentes.',
-                  'Eliminar plantas cuando ya no corresponden.',
-              ],
-              [
-                  'Se carga una planta cuando hace falta distinguir sedes o ubicaciones concretas en otros circuitos.',
-                  'Tambien se usa para ordenar filtros o referencias visibles en pantallas relacionadas.',
-              ],
-              'La planta queda disponible como referencia estable para seleccion y filtrado en modulos relacionados.',
-              [],
-              [
-                  'Nuevo: abre el modal para cargar codigo y nombre de la planta.',
-                  'Editar: modifica datos visibles de la planta.',
-                  'Eliminar: quita una planta que ya no debe usarse.',
-              ],
-              [
-                  'Depende de un cliente seleccionado, porque las plantas se cargan dentro del contexto de ese cliente.',
-              ]
-          ),
-          [
-              ['href' => route('ayuda-gestion-cliente'), 'label' => 'Gestionar clientes'],
-              ['href' => route('ayuda-gestion-comitente'), 'label' => 'Gestionar comitentes'],
-              ['href' => route('ayuda-general'), 'label' => 'Ayuda general'],
-          ],
-          [
-              'Captura del listado y formulario de planta.',
-          ]
-      );
+      return $this->returnAyudaView('ayuda.gestion_plantas', 'Ayuda', '');
   }
 
   public function gestionContratistas()

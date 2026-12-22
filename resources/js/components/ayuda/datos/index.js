@@ -26,6 +26,12 @@ import buscar from './buscar.js';
 import cambiarClave from './cambiar-clave.js';
 import perfil from './perfil.js';
 import gestionUsuarios from './gestion-usuarios.js';
+import clientes from './clientes.js';
+import proveedores from './proveedores.js';
+import plantas from './plantas.js';
+import vehiculos from './vehiculos.js';
+import documentaciones from './documentaciones.js';
+import soldadores from './soldadores.js';
 
 export default {
     asignaciones,
@@ -52,4 +58,10 @@ export default {
     'cambiar-clave': cambiarClave,
     perfil,
     'gestion-usuarios': gestionUsuarios,
+    clientes,
+    proveedores,
+    plantas,
+    vehiculos,
+    documentaciones,
+    soldadores,
 };
