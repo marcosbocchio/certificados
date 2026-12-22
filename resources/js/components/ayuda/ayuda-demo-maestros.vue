@@ -11,6 +11,7 @@
             <div class="ayuda_maestros_barra">
                 <span class="btn btn-enod"><i class="fa fa-plus-circle"></i> Nuevo</span>
                 <select v-if="esDoc" class="form-control ayuda_maestros_tipo" disabled><option>TODOS</option></select>
+                <select v-if="conf.filtros" class="form-control ayuda_maestros_tipo ayuda_maestros_filtros" disabled><option>Filtros</option></select>
                 <div v-if="conf.buscador" class="ayuda_maestros_buscar">
                     <label v-if="esDoc" class="ayuda_maestros_vencida">Documentación vencida <input type="checkbox" disabled /></label>
                     <div class="input-group">
@@ -36,6 +37,7 @@
                                 <td v-if="esDoc"><input type="checkbox" :value="i" v-model="tildados" /></td>
                                 <td v-for="(v, j) in f" :key="j">{{ v }}</td>
                                 <td class="ayuda_maestros_acciones">
+                                    <span v-if="conf.detalles" class="btn btn-warning btn-sm" :class="{ disabled: !conf.detalles[i] }" title="Ver Detalles"><i class="fa fa-list"></i></span>
                                     <span class="btn btn-warning btn-sm" title="Editar"><i class="fa fa-edit"></i></span>
                                     <span class="btn btn-danger btn-sm" title="Eliminar"><i class="fa fa-trash"></i></span>
                                 </td>
@@ -115,6 +117,15 @@ const CODIGO_NOMBRE = (codigo, nombre) => [
     { label: 'Código *', valor: codigo },
     { label: 'Nombre *', valor: nombre },
 ];
+
+const NORMAS = (nombre, buscador) => ({
+    nombre, buscador,
+    columnas: ['Código', 'Descripción'],
+    filas: [['DEMO-N1', 'Norma de ejemplo 1'], ['DEMO-N2', 'Norma de ejemplo 2']],
+    campos: [{ label: 'Código *', valor: 'DEMO-N1' }, { label: 'Descripción', valor: 'Norma de ejemplo 1' }],
+    notaListado: buscador ? 'El buscador filtra por código o descripción.' : 'Esta pantalla no tiene buscador.',
+    notaForm: 'La descripción es opcional.',
+});
 
 // Cada entrada replica las columnas, los campos y el orden de la pantalla real.
 const MAESTROS = {
@@ -202,6 +213,69 @@ const MAESTROS = {
         notaListado: 'Tildá uno o más documentos para que se habilite Descargar.',
         notaForm: 'Cambiá el Tipo Documento para ver qué campos pide cada uno.',
     },
+    'norma-ensayos': NORMAS('normas de ensayo', false),
+    'norma-evaluaciones': NORMAS('normas de evaluación', false),
+    'normas-fabricacion': NORMAS('normas de fabricación', true),
+    medidas: {
+        nombre: 'medidas',
+        columnas: ['Código', 'Descripción', 'Unidad medida'],
+        filas: [['10 x 24', 'Medida de ejemplo 1', 'Cm'], ['10 x 48', 'Medida de ejemplo 2', 'Cm']],
+        campos: [
+            { label: 'Código *', valor: '10 x 24' },
+            { label: 'Descripción', valor: 'Medida de ejemplo 1' },
+            { label: 'Unidad Medida *', valor: 'Cm', lista: true },
+        ],
+        notaListado: 'Esta pantalla no tiene buscador.',
+        notaForm: 'La unidad define con qué productos se ofrece la medida.',
+    },
+    'unidades-medida': {
+        nombre: 'unidades de medida',
+        columnas: ['Código', 'Descripción'],
+        filas: [['Cm', 'Unidad de ejemplo 1'], ['Metro', 'Unidad de ejemplo 2']],
+        campos: [{ label: 'Código *', valor: 'Cm' }, { label: 'Descripción', valor: 'Unidad de ejemplo 1' }],
+        notaListado: 'Esta pantalla no tiene buscador.',
+        notaForm: 'La descripción es opcional.',
+    },
+    materiales: {
+        nombre: 'materiales', buscador: true,
+        columnas: ['Código', 'Descripción'],
+        filas: [['DEMO-M2', 'Material de ejemplo 2'], ['DEMO-M1', 'Material de ejemplo 1']],
+        campos: [{ label: 'Código *', valor: 'DEMO-M1' }, { label: 'Descripción *', valor: 'Material de ejemplo 1' }],
+        notaListado: 'El buscador filtra por código o descripción.',
+        notaForm: 'Los dos campos son obligatorios.',
+    },
+    productos: {
+        // "detalles": por fila, si el producto lleva stock (habilita Ver Detalles).
+        nombre: 'productos', buscador: true, filtros: true, detalles: [true, false],
+        columnas: ['Código', 'Descripción', 'Unidad Medida', 'Visible OT', 'Stock'],
+        filas: [
+            ['DEMO-P1', 'Producto de ejemplo 1', 'Cm', 'SI', '120'],
+            ['DEMO-P2', 'Producto de ejemplo 2', 'Metro', 'NO', '-'],
+        ],
+        campos: [
+            { label: 'Opciones', valor: 'VISIBLE OT, STOCK', lista: true },
+            { label: 'Código *', valor: 'DEMO-P1' },
+            { label: 'Descripción', valor: 'Producto de ejemplo 1' },
+            { label: 'Grupo', valor: 'Grupo de ejemplo', lista: true },
+            { label: 'Metros Totales', valor: '10' },
+            { label: 'Unidad Medida *', valor: 'Cm', lista: true },
+        ],
+        notaListado: 'El segundo producto no lleva stock: muestra un guion y Ver Detalles está en gris.',
+        notaForm: 'Metros Totales también es obligatorio, aunque la pantalla no lo marque con asterisco.',
+    },
+    servicios: {
+        nombre: 'servicios', buscador: true,
+        columnas: ['Código', 'Descripción', 'Unidad Medida', 'Método ensayo'],
+        filas: [['DM01', 'Servicio de ejemplo 1', 'Metro', 'RI'], ['DM02', 'Servicio de ejemplo 2', 'Dia', 'US']],
+        campos: [
+            { label: 'Código *', valor: 'DM01' },
+            { label: 'Descripción', valor: 'Servicio de ejemplo 1' },
+            { label: 'Unidad Medida *', valor: 'Metro', lista: true },
+            { label: 'Método Ensayo *', valor: 'RI', lista: true },
+        ],
+        notaListado: 'El buscador filtra por código, descripción o método, no por unidad.',
+        notaForm: 'La descripción es opcional, pero conviene cargarla: en la OT el servicio se elige por ella.',
+    },
 };
 
 const METODO = { label: 'Método de Ensayo', valor: 'RI', lista: true };
@@ -220,7 +294,7 @@ const POR_TIPO = {
 export default {
     name: 'ayuda-demo-maestros',
     props: {
-        // clientes, proveedores, plantas, soldadores, vehiculos o documentaciones
+        // Una de las claves de MAESTROS
         entidad: { type: String, required: true },
         // 'listado' o 'formulario'
         vista: { type: String, default: 'listado' },
@@ -279,6 +353,7 @@ export default {
 .ayuda_maestros_barra { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
 .ayuda_maestros_barra .btn { pointer-events: none; }
 .ayuda_maestros_tipo { width: 200px; max-width: 100%; }
+.ayuda_maestros_filtros { margin-left: auto; }
 .ayuda_maestros_buscar { width: 240px; max-width: 100%; }
 .ayuda_maestros_vencida { display: block; text-align: right; font-size: 12px; color: #4c5661; }
 .ayuda_maestros_lupa { background: #F9CA33; color: #1a1a1a; }

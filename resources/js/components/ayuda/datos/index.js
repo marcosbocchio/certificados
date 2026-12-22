@@ -32,6 +32,12 @@ import plantas from './plantas.js';
 import vehiculos from './vehiculos.js';
 import documentaciones from './documentaciones.js';
 import soldadores from './soldadores.js';
+import normas from './normas.js';
+import medidas from './medidas.js';
+import unidadesMedida from './unidades-medida.js';
+import materiales from './materiales.js';
+import productos from './productos.js';
+import servicios from './servicios.js';
 
 export default {
     asignaciones,
@@ -64,4 +70,10 @@ export default {
     vehiculos,
     documentaciones,
     soldadores,
+    normas,
+    medidas,
+    'unidades-medida': unidadesMedida,
+    materiales,
+    productos,
+    servicios,
 };
