@@ -16,8 +16,8 @@ use App\OtOperarios;
 use App\OperadorControl;
 use App\Partes;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\File;
 use Carbon\Carbon;
+use App\Services\FeriadosService;
 
 class AsistenciaController extends Controller
 {
@@ -896,26 +896,7 @@ public function getAsistenciaPagosServicios(Request $request)
 
     function getFeriados($year)
     {
-        $path = public_path('feriados/feriados.json');
-        if (!File::exists($path)) {
-            return [];
-        }
-
-        $json = File::get($path);
-        $data = json_decode($json, true);
-
-        // Verificar si el año existe en el JSON
-        if (!isset($data[$year])) {
-            return [];
-        }
-
-        // Filtrar los feriados por año y transformar el formato de los feriados
-        $feriadosAnuales = $data[$year];
-        $feriadosArray = array_map(function($feriado) use ($year) {
-            return Carbon::create($year, $feriado['mes'], $feriado['dia'])->toDateString();
-        }, $feriadosAnuales);
-
-        return $feriadosArray;
+        return (new FeriadosService())->getFeriados($year);
     }
 
 
